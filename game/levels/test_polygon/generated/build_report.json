@@ -1,6 +1,6 @@
 {
   "level_id": "test_polygon",
-  "input_hash": "22f3d7e7a8ba5b5b319698f163edb52ea25c434aed501a01f3ef35981efc3c67",
+  "input_hash": "eaf7444b58067302e390db3fbaefb83418fa41255e0da8de6a5185a4abc3b0c4",
   "inputs": [
     "res://assets/kit_facade/kit_manifest.json",
     "res://data/levels/test_polygon/buildings/mq_b1.toml",
