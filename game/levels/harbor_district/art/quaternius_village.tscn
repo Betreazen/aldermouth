@@ -1,0 +1,891 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/level_kit/art_variant.gd" id="1_3sj22"]
+[ext_resource type="Material" path="res://levels/harbor_district/materials/brick.tres" id="2_mgj0o"]
+[ext_resource type="Script" path="res://features/level_kit/kit_assembler.gd" id="3_3w8uc"]
+[ext_resource type="Script" path="res://features/level_kit/kit_piece.gd" id="4_e0l0n"]
+[ext_resource type="Material" path="res://levels/harbor_district/materials/window_lit.tres" id="5_exidn"]
+[ext_resource type="Material" path="res://levels/harbor_district/materials/plaster.tres" id="6_tl3k2"]
+[ext_resource type="Material" path="res://levels/harbor_district/materials/patch.tres" id="7_i3px1"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_wdvse"]
+size = Vector3(13.580002, 9, 22)
+
+[sub_resource type="Resource" id="Resource_8pbno"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Window_Wide_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, 35), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, 31), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, 25), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, 23), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, 31), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, 25), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, 21), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, 19), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, 17), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, 15), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, 31), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, 29), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, 27), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, 23), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, 21), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, 17), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, 15)])
+
+[sub_resource type="Resource" id="Resource_d41oo"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Wide_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 0, 35), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 0, 31), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 0, 25), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 0, 23), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 3, 25), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 3, 21), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 3, 19), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 3, 17), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 3, 15), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 6, 29), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 6, 27)])
+
+[sub_resource type="Resource" id="Resource_vv6jx"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Door_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, 33), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, 27), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, 21), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, 15)])
+
+[sub_resource type="Resource" id="Resource_0rqk4"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Door_1_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, 33.53), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, 27.53), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, 21.53), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, 15.53)])
+
+[sub_resource type="Resource" id="Resource_rara2"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/WindowShutters_Wide_Round_Open.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 0.4439313, 0, 1, 0, -1, 0, 0, -35.07, 0, 31), Transform3D(0, 0, 0.4439313, 0, 1, 0, -1, 0, 0, -35.07, 0, 23), Transform3D(0, 0, 0.4439313, 0, 1, 0, -1, 0, 0, -35.07, 3, 21), Transform3D(0, 0, 0.4439313, 0, 1, 0, -1, 0, 0, -35.07, 3, 15)])
+
+[sub_resource type="Resource" id="Resource_bm7r6"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Window_Thin_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, 29), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, 17), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, 35), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, 33), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, 29), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, 27), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, 35), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, 33), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, 25), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, 19)])
+
+[sub_resource type="Resource" id="Resource_2amh1"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Thin_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, 29), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, 17), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, 35), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, 29), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, 27), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, 35), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, 25)])
+
+[sub_resource type="Resource" id="Resource_n40k2"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/WindowShutters_Thin_Round_Open.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 0.57404596, 0, 1, 0, -1, 0, 0, -35.07, 0, 29), Transform3D(0, 0, 0.57404596, 0, 1, 0, -1, 0, 0, -35.07, 3, 35), Transform3D(0, 0, 0.57404596, 0, 1, 0, -1, 0, 0, -35.07, 6, 35)])
+
+[sub_resource type="Resource" id="Resource_ic72i"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Straight.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, 19), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, 23)])
+
+[sub_resource type="Resource" id="Resource_ielvl"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Thin_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, 33), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, 33), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, 19)])
+glass_override = ExtResource("5_exidn")
+
+[sub_resource type="Resource" id="Resource_cd0rt"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Wide_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 3, 31), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 6, 31), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 6, 23), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 6, 21), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 6, 17), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 6, 15)])
+glass_override = ExtResource("5_exidn")
+
+[sub_resource type="Resource" id="Resource_2o0bm"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Roof_RoundTiles_8x12.gltf"
+transforms = Array[Transform3D]([Transform3D(1.4067532, 0, 0, 0, 1.3, 0, 0, 0, 1.5567299, -42, 9, 25.079447)])
+
+[sub_resource type="Resource" id="Resource_kc2j0"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Prop_Chimney.gltf"
+transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.8, 10, 25)])
+
+[sub_resource type="BoxMesh" id="BoxMesh_ca8b3"]
+size = Vector3(13.580002, 12, 24)
+
+[sub_resource type="Resource" id="Resource_3itnw"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_Plaster_Window_Thin_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, 13), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -1), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -9), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, 13), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, 5), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, 1), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, -5), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, -7), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 9, 11), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 9, 9), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 9, 1), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 9, -1), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 9, -3), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 9, -5)])
+
+[sub_resource type="Resource" id="Resource_xt12s"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Thin_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, 13), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -1), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -9), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, 5), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, -5), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 9, 1), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 9, -3)])
+glass_override = ExtResource("5_exidn")
+
+[sub_resource type="Resource" id="Resource_jccrg"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_Plaster_Window_Wide_Flat.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, 11), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, 7), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, 5), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, 3), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -3), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -5), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, 11), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, 7), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, 5), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, 1), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, -1), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, -3), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, -5), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, -7), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, -9), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, 11), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, 9), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, -1), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, -3), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, -9), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 9, 13), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 9, 7), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 9, 5), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 9, 3), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 9, -9)])
+
+[sub_resource type="Resource" id="Resource_7s31p"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Wide_Flat1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -35.07, 0, 11), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -35.07, 0, 7), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -35.07, 0, 3), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -35.07, 0, -3), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -35.07, 0, -5), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -35.07, 3, 7), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -35.07, 3, 5), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -35.07, 3, 1), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -35.07, 3, -5), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -35.07, 6, 11), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -35.07, 6, -1), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -35.07, 6, -3), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -35.07, 6, -9), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -35.07, 9, 7), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -35.07, 9, 3), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -35.07, 9, -9)])
+
+[sub_resource type="Resource" id="Resource_ortvt"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_Plaster_Door_Flat.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, 9), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, 1), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -7)])
+
+[sub_resource type="Resource" id="Resource_i3vfi"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Door_1_Flat.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, 9.53), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, 1.53), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -6.4700003)])
+
+[sub_resource type="Resource" id="Resource_kjyao"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Wide_Flat1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -35.07, 0, 5), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -35.07, 3, 11), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -35.07, 3, -1), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -35.07, 3, -3), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -35.07, 3, -7), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -35.07, 3, -9), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -35.07, 6, 9), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -35.07, 9, 13), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -35.07, 9, 5)])
+glass_override = ExtResource("5_exidn")
+
+[sub_resource type="Resource" id="Resource_21r66"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_Plaster_Straight.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, 13), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, 9), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, 3), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, 7), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, 3), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 9, -7)])
+
+[sub_resource type="Resource" id="Resource_d28fj"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/WindowShutters_Wide_Flat_Open.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 0.42146125, 0, 1, 0, -1, 0, 0, -35.07, 3, 5), Transform3D(0, 0, 0.42146125, 0, 1, 0, -1, 0, 0, -35.07, 3, 1), Transform3D(0, 0, 0.42146125, 0, 1, 0, -1, 0, 0, -35.07, 3, -5), Transform3D(0, 0, 0.42146125, 0, 1, 0, -1, 0, 0, -35.07, 9, 3), Transform3D(0, 0, 0.42146125, 0, 1, 0, -1, 0, 0, -35.07, 9, -9)])
+
+[sub_resource type="Resource" id="Resource_jj1j6"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Thin_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, 13), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, 1), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, -7), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 9, 11), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 9, 9), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 9, -1), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 9, -5)])
+
+[sub_resource type="Resource" id="Resource_usvau"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/WindowShutters_Thin_Round_Open.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 0.57404596, 0, 1, 0, -1, 0, 0, -35.07, 9, -5)])
+
+[sub_resource type="Resource" id="Resource_pmtod"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Roof_RoundTiles_8x12.gltf"
+transforms = Array[Transform3D]([Transform3D(1.4067532, 0, 0, 0, 1.3, 0, 0, 0, 1.6982509, -42, 12, 2.0866692)])
+
+[sub_resource type="Resource" id="Resource_6wrdk"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Prop_Chimney.gltf"
+transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.8, 13, 2)])
+
+[sub_resource type="BoxMesh" id="BoxMesh_cybcp"]
+size = Vector3(13.580002, 9, 32)
+
+[sub_resource type="Resource" id="Resource_6xv8p"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Window_Wide_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -11), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -13), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -17), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -25), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -33), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, -11), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, -13), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, -17), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, -19), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, -25), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, -31), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, -33), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, -35), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, -39), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, -41), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, -11), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, -13), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, -19), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, -23), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, -25), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, -35), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, -37), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, -41)])
+
+[sub_resource type="Resource" id="Resource_ll8h8"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Wide_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 0, -11), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 0, -17), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 3, -13), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 3, -19), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 3, -35), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 3, -41), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 6, -19), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 6, -35)])
+glass_override = ExtResource("5_exidn")
+
+[sub_resource type="Resource" id="Resource_3uybg"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Wide_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 0, -13), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 0, -25), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 0, -33), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 3, -11), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 3, -17), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 3, -25), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 3, -31), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 3, -33), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 3, -39), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 6, -11), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 6, -13), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 6, -23), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 6, -25), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 6, -37), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -35.07, 6, -41)])
+
+[sub_resource type="Resource" id="Resource_5pjir"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/WindowShutters_Wide_Round_Open.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 0.4439313, 0, 1, 0, -1, 0, 0, -35.07, 0, -13), Transform3D(0, 0, 0.4439313, 0, 1, 0, -1, 0, 0, -35.07, 0, -25), Transform3D(0, 0, 0.4439313, 0, 1, 0, -1, 0, 0, -35.07, 0, -33), Transform3D(0, 0, 0.4439313, 0, 1, 0, -1, 0, 0, -35.07, 3, -25), Transform3D(0, 0, 0.4439313, 0, 1, 0, -1, 0, 0, -35.07, 3, -31), Transform3D(0, 0, 0.4439313, 0, 1, 0, -1, 0, 0, -35.07, 6, -13), Transform3D(0, 0, 0.4439313, 0, 1, 0, -1, 0, 0, -35.07, 6, -23), Transform3D(0, 0, 0.4439313, 0, 1, 0, -1, 0, 0, -35.07, 6, -25), Transform3D(0, 0, 0.4439313, 0, 1, 0, -1, 0, 0, -35.07, 6, -41)])
+
+[sub_resource type="Resource" id="Resource_bp4m2"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Door_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -15), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -23), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -31), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -39)])
+
+[sub_resource type="Resource" id="Resource_16ts8"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Door_1_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -14.47), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -22.47), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -30.47), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -38.47)])
+
+[sub_resource type="Resource" id="Resource_kuyh2"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Window_Thin_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -19), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -21), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -35), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, -21), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, -23), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, -27), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, -29), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, -37), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, -15), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, -17), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, -21), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, -27), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, -31), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, -33)])
+
+[sub_resource type="Resource" id="Resource_h4ati"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Thin_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -19), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -21), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, -21), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, -23), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, -29), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, -37), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, -15), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, -21), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, -27), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, -31), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, -33)])
+
+[sub_resource type="Resource" id="Resource_ylv8n"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/WindowShutters_Thin_Round_Open.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 0.57404596, 0, 1, 0, -1, 0, 0, -35.07, 0, -19), Transform3D(0, 0, 0.57404596, 0, 1, 0, -1, 0, 0, -35.07, 0, -21), Transform3D(0, 0, 0.57404596, 0, 1, 0, -1, 0, 0, -35.07, 3, -37), Transform3D(0, 0, 0.57404596, 0, 1, 0, -1, 0, 0, -35.07, 6, -15), Transform3D(0, 0, 0.57404596, 0, 1, 0, -1, 0, 0, -35.07, 6, -31)])
+
+[sub_resource type="Resource" id="Resource_qimnw"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Straight.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -27), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -29), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -37), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -41), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, -15), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, -29), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, -39)])
+
+[sub_resource type="Resource" id="Resource_a63dj"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Thin_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 0, -35), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 3, -27), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -35.07, 6, -17)])
+glass_override = ExtResource("5_exidn")
+
+[sub_resource type="Resource" id="Resource_pb6lv"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Roof_RoundTiles_8x12.gltf"
+transforms = Array[Transform3D]([Transform3D(1.4067532, 0, 0, 0, 1.3, 0, 0, 0, 1.1321672, -42, 9, -33.94222), Transform3D(1.4067532, 0, 0, 0, 1.3, 0, 0, 0, 1.1321672, -42, 9, -17.94222)])
+
+[sub_resource type="Resource" id="Resource_guavc"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Prop_Chimney.gltf"
+transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.8, 10, -34), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.8, 10, -18)])
+
+[sub_resource type="BoxMesh" id="BoxMesh_i0wex"]
+size = Vector3(13.580002, 12, 21)
+
+[sub_resource type="Resource" id="Resource_sw81p"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Window_Thin_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 0, -42.954544), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 0, -52.5), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 0, -54.40909), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 3, -54.40909), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 3, -56.31818), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 3, -58.227272), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 6, -52.5), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 6, -54.40909), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 6, -56.31818), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 6, -58.227272), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 6, -62.045456), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 9, -48.681816), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 9, -54.40909), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 9, -56.31818)])
+
+[sub_resource type="Resource" id="Resource_kc5cp"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Thin_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 0, -42.954544), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 0, -54.40909), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 3, -54.40909), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 3, -56.31818), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 6, -54.40909), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 6, -56.31818), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 9, -48.681816), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 9, -56.31818)])
+
+[sub_resource type="Resource" id="Resource_blft3"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Window_Wide_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 0, -44.863636), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 0, -46.772724), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 0, -48.681816), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 0, -50.590908), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 0, -56.31818), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 0, -58.227272), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 0, -62.045456), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 3, -42.954544), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 3, -46.772724), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 3, -48.681816), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 3, -50.590908), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 3, -52.5), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 3, -62.045456), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 6, -42.954544), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 6, -46.772724), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 6, -48.681816), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 6, -50.590908), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 6, -60.13636), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 9, -42.954544), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 9, -44.863636), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 9, -50.590908), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 9, -52.5), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 9, -58.227272), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 9, -62.045456)])
+
+[sub_resource type="Resource" id="Resource_swoog"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Wide_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.95454544, 0, 0, -35.07, 0, -44.863636), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.95454544, 0, 0, -35.07, 0, -56.31818), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.95454544, 0, 0, -35.07, 3, -46.772724), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.95454544, 0, 0, -35.07, 3, -50.590908), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.95454544, 0, 0, -35.07, 3, -62.045456), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.95454544, 0, 0, -35.07, 6, -60.13636)])
+glass_override = ExtResource("5_exidn")
+
+[sub_resource type="Resource" id="Resource_5q728"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Wide_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.95454544, 0, 0, -35.07, 0, -46.772724), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.95454544, 0, 0, -35.07, 0, -48.681816), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.95454544, 0, 0, -35.07, 0, -50.590908), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.95454544, 0, 0, -35.07, 0, -58.227272), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.95454544, 0, 0, -35.07, 0, -62.045456), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.95454544, 0, 0, -35.07, 3, -42.954544), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.95454544, 0, 0, -35.07, 3, -48.681816), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.95454544, 0, 0, -35.07, 3, -52.5), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.95454544, 0, 0, -35.07, 6, -42.954544), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.95454544, 0, 0, -35.07, 6, -46.772724), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.95454544, 0, 0, -35.07, 6, -48.681816), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.95454544, 0, 0, -35.07, 6, -50.590908), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.95454544, 0, 0, -35.07, 9, -42.954544), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.95454544, 0, 0, -35.07, 9, -44.863636), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.95454544, 0, 0, -35.07, 9, -50.590908), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.95454544, 0, 0, -35.07, 9, -52.5), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.95454544, 0, 0, -35.07, 9, -58.227272), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.95454544, 0, 0, -35.07, 9, -62.045456)])
+
+[sub_resource type="Resource" id="Resource_nmm3o"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Thin_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 0, -52.5), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 3, -58.227272), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 6, -52.5), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 6, -58.227272), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 6, -62.045456), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 9, -54.40909)])
+glass_override = ExtResource("5_exidn")
+
+[sub_resource type="Resource" id="Resource_sgop0"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/WindowShutters_Thin_Round_Open.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 0.57404596, 0, 1, 0, -0.95454544, 0, 0, -35.07, 0, -54.40909)])
+
+[sub_resource type="Resource" id="Resource_bad1a"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Straight.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 0, -60.13636), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 3, -44.863636), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 3, -60.13636), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 6, -44.863636), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 9, -46.772724), Transform3D(0, 0, 1, 0, 1, 0, -0.95454544, 0, 0, -35.07, 9, -60.13636)])
+
+[sub_resource type="Resource" id="Resource_85hsp"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/WindowShutters_Wide_Round_Open.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 0.4439313, 0, 1, 0, -0.95454544, 0, 0, -35.07, 0, -62.045456), Transform3D(0, 0, 0.4439313, 0, 1, 0, -0.95454544, 0, 0, -35.07, 3, -52.5), Transform3D(0, 0, 0.4439313, 0, 1, 0, -0.95454544, 0, 0, -35.07, 6, -48.681816), Transform3D(0, 0, 0.4439313, 0, 1, 0, -0.95454544, 0, 0, -35.07, 6, -50.590908), Transform3D(0, 0, 0.4439313, 0, 1, 0, -0.95454544, 0, 0, -35.07, 9, -42.954544)])
+
+[sub_resource type="Resource" id="Resource_eow0o"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Roof_RoundTiles_8x12.gltf"
+transforms = Array[Transform3D]([Transform3D(1.4067532, 0, 0, 0, 1.3, 0, 0, 0, 1.4859695, -42, 12, -52.424164)])
+
+[sub_resource type="Resource" id="Resource_2y1mu"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Prop_Chimney.gltf"
+transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.8, 13, -52.5)])
+
+[sub_resource type="BoxMesh" id="BoxMesh_a0dct"]
+size = Vector3(9.58, 12, 93)
+
+[sub_resource type="Resource" id="Resource_21j6s"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Straight.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -62.01064), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -4.627658), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -2.6489363), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 29.01064), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -28.372341), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -12.542552), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -0.6702109), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 3.2872362), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 5.265958), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 11.20213), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -58.053192), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -56.07447), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -54.095745), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -52.117023), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -44.20213), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -14.521277), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -2.6489363), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 27.031918), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -62.01064), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -60.031918), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -58.053192), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -44.20213), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -14.521277), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 3.2872362), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 9.223401), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 15.159574)])
+
+[sub_resource type="Resource" id="Resource_an7pu"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Window_Thin_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -60.031918), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -50.138298), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -40.244682), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -36.287235), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -34.308514), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -32.32979), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -20.457447), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -14.521277), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -10.56383), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 7.2446795), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 13.180852), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 15.159574), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 23.074467), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 25.053188), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -62.01064), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -60.031918), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -58.053192), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -50.138298), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -42.223408), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -38.265957), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -32.32979), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -30.351065), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -26.39362), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -24.414894), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -18.478725), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -16.5), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -14.521277), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -10.56383), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -8.585105), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -6.6063833), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 7.2446795), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 9.223401), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 17.138294), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 19.117023), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 23.074467), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -62.01064), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -42.223408), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -38.265957), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -28.372341), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -24.414894), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -16.5), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -12.542552), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -10.56383), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -6.6063833), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -4.627658), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 9.223401), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 17.138294), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 23.074467), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 29.01064), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -56.07447), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -52.117023), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -50.138298), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -48.159576), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -46.18085), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -38.265957), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -28.372341), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -24.414894), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -18.478725), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -8.585105), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -6.6063833), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -0.6702109), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 1.3085108), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 5.265958), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 17.138294), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 23.074467), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 27.031918), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 29.01064)])
+
+[sub_resource type="Resource" id="Resource_gg3rn"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Thin_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -60.031918), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -50.138298), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -40.244682), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -36.287235), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -34.308514), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -20.457447), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -14.521277), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -10.56383), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 7.2446795), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 13.180852), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 15.159574), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 23.074467), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 25.053188), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -62.01064), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -50.138298), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -42.223408), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -38.265957), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -32.32979), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -30.351065), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -26.39362), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -24.414894), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -18.478725), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -16.5), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -14.521277), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -10.56383), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -8.585105), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -6.6063833), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 7.2446795), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 9.223401), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 17.138294), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 19.117023), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 23.074467), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -42.223408), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -38.265957), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -28.372341), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -24.414894), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -12.542552), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -10.56383), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -4.627658), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 9.223401), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 17.138294), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 29.01064), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -56.07447), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -52.117023), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -50.138298), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -48.159576), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -46.18085), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -38.265957), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -28.372341), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -18.478725), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -8.585105), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -6.6063833), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -0.6702109), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 1.3085108), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 5.265958), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 17.138294), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 23.074467), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 27.031918)])
+
+[sub_resource type="Resource" id="Resource_w4tvm"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Door_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -58.053192), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -48.159576), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -38.265957), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -28.372341), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -18.478725), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -8.585105), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 1.3085108), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 11.20213), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 21.095745)])
+
+[sub_resource type="Resource" id="Resource_scw0u"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Door_1_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -58.577553), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -48.683937), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -38.790318), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -28.896704), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -19.003088), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -9.109467), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 0.7841491), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 10.677769), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 20.571383)])
+
+[sub_resource type="Resource" id="Resource_437nm"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Window_Wide_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -56.07447), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -54.095745), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -52.117023), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -46.18085), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -44.20213), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -42.223408), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -30.351065), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -26.39362), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -24.414894), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -22.436172), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -16.5), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -12.542552), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -6.6063833), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -0.6702109), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 3.2872362), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 5.265958), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 9.223401), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 17.138294), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 19.117023), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 27.031918), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -56.07447), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -54.095745), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -52.117023), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -48.159576), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -46.18085), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -44.20213), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -40.244682), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -36.287235), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -34.308514), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -22.436172), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -20.457447), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -4.627658), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -2.6489363), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 1.3085108), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 13.180852), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 15.159574), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 21.095745), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 25.053188), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 27.031918), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 29.01064), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -60.031918), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -50.138298), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -48.159576), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -46.18085), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -40.244682), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -36.287235), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -34.308514), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -32.32979), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -30.351065), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -26.39362), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -22.436172), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -20.457447), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -18.478725), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -8.585105), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -0.6702109), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 1.3085108), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 3.2872362), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 5.265958), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 7.2446795), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 11.20213), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 13.180852), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 15.159574), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 19.117023), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 21.095745), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 25.053188), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -54.095745), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -42.223408), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -40.244682), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -36.287235), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -34.308514), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -32.32979), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -30.351065), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -26.39362), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -22.436172), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -20.457447), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -16.5), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -12.542552), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -10.56383), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -4.627658), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -2.6489363), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 7.2446795), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 11.20213), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 13.180852), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 19.117023), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 21.095745), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 25.053188)])
+
+[sub_resource type="Resource" id="Resource_7jfu2"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Wide_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -56.07447), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -42.223408), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -46.18085), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 13.180852), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 25.053188), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -36.287235), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -26.39362), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -22.436172), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 15.159574), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -36.287235), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 11.20213), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 19.117023)])
+glass_override = ExtResource("5_exidn")
+
+[sub_resource type="Resource" id="Resource_cin0d"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Wide_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -54.095745), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -52.117023), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -46.18085), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -44.20213), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -30.351065), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -26.39362), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -24.414894), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -22.436172), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -16.5), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -12.542552), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -6.6063833), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -0.6702109), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 3.2872362), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 5.265958), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 9.223401), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 17.138294), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 19.117023), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 27.031918), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -56.07447), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -54.095745), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -52.117023), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -48.159576), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -44.20213), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -40.244682), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -36.287235), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -34.308514), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -22.436172), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -20.457447), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -4.627658), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -2.6489363), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 1.3085108), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 15.159574), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 21.095745), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 27.031918), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 29.01064), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -60.031918), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -50.138298), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -48.159576), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -46.18085), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -40.244682), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -34.308514), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -32.32979), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -30.351065), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -20.457447), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -18.478725), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -8.585105), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -0.6702109), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 1.3085108), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 3.2872362), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 5.265958), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 7.2446795), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 11.20213), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 13.180852), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 19.117023), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 21.095745), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 25.053188), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -54.095745), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -42.223408), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -40.244682), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -34.308514), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -32.32979), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -30.351065), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -26.39362), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -22.436172), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -20.457447), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -16.5), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -12.542552), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -10.56383), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -4.627658), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -2.6489363), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 7.2446795), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 13.180852), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 21.095745), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 25.053188)])
+
+[sub_resource type="Resource" id="Resource_07wcj"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/WindowShutters_Wide_Round_Open.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -54.095745), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -52.117023), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -44.20213), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -24.414894), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -0.6702109), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 3.2872362), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 5.265958), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 9.223401), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 19.117023), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 27.031918), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -54.095745), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -52.117023), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -40.244682), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -20.457447), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 1.3085108), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 15.159574), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 21.095745), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 27.031918), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -50.138298), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -40.244682), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -0.6702109), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 1.3085108), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 3.2872362), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 5.265958), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 7.2446795), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 13.180852), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 21.095745), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -54.095745), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -42.223408), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -34.308514), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -32.32979), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -30.351065), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -16.5), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 7.2446795), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 13.180852), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 21.095745), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 25.053188)])
+
+[sub_resource type="Resource" id="Resource_lvji2"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/WindowShutters_Thin_Round_Open.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, -0.57404596, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -36.287235), Transform3D(0, 0, -0.57404596, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -34.308514), Transform3D(0, 0, -0.57404596, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -10.56383), Transform3D(0, 0, -0.57404596, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 13.180852), Transform3D(0, 0, -0.57404596, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, 25.053188), Transform3D(0, 0, -0.57404596, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -38.265957), Transform3D(0, 0, -0.57404596, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -32.32979), Transform3D(0, 0, -0.57404596, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -30.351065), Transform3D(0, 0, -0.57404596, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -26.39362), Transform3D(0, 0, -0.57404596, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 19.117023), Transform3D(0, 0, -0.57404596, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, 23.074467), Transform3D(0, 0, -0.57404596, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 17.138294), Transform3D(0, 0, -0.57404596, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -50.138298), Transform3D(0, 0, -0.57404596, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -38.265957), Transform3D(0, 0, -0.57404596, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -28.372341), Transform3D(0, 0, -0.57404596, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -6.6063833), Transform3D(0, 0, -0.57404596, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 5.265958), Transform3D(0, 0, -0.57404596, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 17.138294), Transform3D(0, 0, -0.57404596, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 23.074467)])
+
+[sub_resource type="Resource" id="Resource_l0skh"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Thin_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 0, -32.32979), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -60.031918), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 3, -58.053192), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -62.01064), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -16.5), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, -6.6063833), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 6, 23.074467), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, -24.414894), Transform3D(0, 0, -1, 0, 1, 0, 0.9893617, 0, 0, 31.07, 9, 29.01064)])
+glass_override = ExtResource("5_exidn")
+
+[sub_resource type="Resource" id="Resource_mnyyo"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Roof_RoundTiles_8x12.gltf"
+transforms = Array[Transform3D]([Transform3D(1.0048237, 0, 0, 0, 1.0048237, 0, 0, 0, 1.3161445, 36, 12, -53.63283), Transform3D(1.0048237, 0, 0, 0, 1.0048237, 0, 0, 0, 1.3161445, 36, 12, -35.03283), Transform3D(1.0048237, 0, 0, 0, 1.0048237, 0, 0, 0, 1.3161445, 36, 12, -16.43283), Transform3D(1.0048237, 0, 0, 0, 1.0048237, 0, 0, 0, 1.3161445, 36, 12, 2.1671686), Transform3D(1.0048237, 0, 0, 0, 1.0048237, 0, 0, 0, 1.3161445, 36, 12, 20.76717)])
+
+[sub_resource type="Resource" id="Resource_ccimc"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Prop_Chimney.gltf"
+transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 13, -53.7), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 13, -35.1), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 13, -16.5), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 13, 2.1), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 13, 20.7)])
+
+[sub_resource type="BoxMesh" id="BoxMesh_ofu3k"]
+size = Vector3(13.16, 6, 13.16)
+
+[sub_resource type="Resource" id="Resource_ysxm4"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Window_Wide_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 0, 29), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 0, 23), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 3, 21), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 3, 17), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 3, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 3, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 3, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 3, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 3, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 3, 29.93), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 0, 17), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 0, 21), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 0, 29), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 3, 17), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 3, 21), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 3, 29), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -13, 0, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -15, 0, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -9, 3, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -11, 3, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -13, 3, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -17, 3, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -21, 3, 16.07)])
+
+[sub_resource type="Resource" id="Resource_nfgrc"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Wide_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -8.07, 0, 29), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -8.07, 0, 23), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, -17, 0, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, -15, 0, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, -21, 3, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, -19, 3, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, -17, 3, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, -15, 3, 29.93), Transform3D(0, 0, -0.90157664, 0, 1, 0, 1, 0, 0, -21.93, 0, 17), Transform3D(0, 0, -0.90157664, 0, 1, 0, 1, 0, 0, -21.93, 3, 29), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.90157664, -15, 0, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.90157664, -9, 3, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.90157664, -11, 3, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.90157664, -13, 3, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.90157664, -21, 3, 16.07)])
+
+[sub_resource type="Resource" id="Resource_lhxiw"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Door_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 0, 27), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 0, 21), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, 29.93), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 0, 19), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 0, 25), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -11, 0, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -17, 0, 16.07)])
+
+[sub_resource type="Resource" id="Resource_rtyko"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Door_1_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 0, 27.53), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 0, 21.53), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.53, 0, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.53, 0, 29.93), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 0, 18.47), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 0, 24.47), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -10.47, 0, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -16.47, 0, 16.07)])
+
+[sub_resource type="Resource" id="Resource_s2j6i"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Window_Thin_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 0, 25), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 0, 19), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 3, 23), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 3, 19), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 29.93), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 0, 23), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 0, 27), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 3, 19), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 3, 23), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 3, 27), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -9, 0, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -19, 0, 16.07)])
+
+[sub_resource type="Resource" id="Resource_y5yib"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Thin_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 0, 25), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 3, 23), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 29.93), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 0, 27), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 3, 19), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 3, 23)])
+
+[sub_resource type="Resource" id="Resource_sk774"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Thin_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 0, 19), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 3, 19), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 0, 23), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 3, 27), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -9, 0, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -19, 0, 16.07)])
+glass_override = ExtResource("5_exidn")
+
+[sub_resource type="Resource" id="Resource_idx6x"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Straight.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 0, 17), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 3, 29), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 3, 27), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 3, 25), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 3, 29.93), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 3, 25), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -21, 0, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -15, 3, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -19, 3, 16.07)])
+
+[sub_resource type="Resource" id="Resource_s542g"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Wide_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -8.07, 3, 21), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -8.07, 3, 17), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, -11, 3, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, -9, 3, 29.93), Transform3D(0, 0, -0.90157664, 0, 1, 0, 1, 0, 0, -21.93, 0, 21), Transform3D(0, 0, -0.90157664, 0, 1, 0, 1, 0, 0, -21.93, 0, 29), Transform3D(0, 0, -0.90157664, 0, 1, 0, 1, 0, 0, -21.93, 3, 17), Transform3D(0, 0, -0.90157664, 0, 1, 0, 1, 0, 0, -21.93, 3, 21), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.90157664, -13, 0, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.90157664, -17, 3, 16.07)])
+glass_override = ExtResource("5_exidn")
+
+[sub_resource type="Resource" id="Resource_lpix0"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/WindowShutters_Thin_Round_Open.gltf"
+transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.57404596, -11, 0, 29.93), Transform3D(0, 0, -0.57404596, 0, 1, 0, 1, 0, 0, -21.93, 0, 27), Transform3D(0, 0, -0.57404596, 0, 1, 0, 1, 0, 0, -21.93, 3, 19), Transform3D(0, 0, -0.57404596, 0, 1, 0, 1, 0, 0, -21.93, 3, 23)])
+
+[sub_resource type="Resource" id="Resource_1culc"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/WindowShutters_Wide_Round_Open.gltf"
+transforms = Array[Transform3D]([Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.4439313, -9, 3, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.4439313, -11, 3, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.4439313, -13, 3, 16.07)])
+
+[sub_resource type="BoxMesh" id="BoxMesh_w4lc7"]
+size = Vector3(13.16, 9, 15.16)
+
+[sub_resource type="Resource" id="Resource_a3k52"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_Plaster_Straight.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 0, 11), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 0, 5), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 0, -1), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 3, 7), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 3, 3), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 3, 11.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 6, 11.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 6, 11.93), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 6, 7), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -13, 0, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -11, 3, -3.93)])
+
+[sub_resource type="Resource" id="Resource_2d5cm"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_Plaster_Door_Flat.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 0, 9), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 0, 3), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 0, -3), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0, 11.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, 11.93), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 0, -1), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 0, 5), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 0, 11), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -11, 0, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -17, 0, -3.93)])
+
+[sub_resource type="Resource" id="Resource_41jgj"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Door_1_Flat.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 0, 9.53), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 0, 3.53), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 0, -2.47), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.53, 0, 11.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.53, 0, 11.93), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 0, -1.53), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 0, 4.4700003), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 0, 10.47), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -10.47, 0, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -16.47, 0, -3.93)])
+
+[sub_resource type="Resource" id="Resource_satwv"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_Plaster_Window_Wide_Flat.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 0, 7), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 0, 1), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 3, 11), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 3, 5), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 3, 1), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 3, -3), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 6, -1), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, 11.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, 11.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 11.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 3, 11.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 3, 11.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 3, 11.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 6, 11.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 6, 11.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 6, 11.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 6, 11.93), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 0, 1), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 0, 9), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 3, -3), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 3, 3), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 3, 7), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 3, 9), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 3, 11), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 6, -3), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 6, -1), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 6, 3), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 6, 5), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 6, 9), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -9, 0, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -15, 0, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -9, 3, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -15, 3, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -19, 3, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -15, 6, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -19, 6, -3.93)])
+
+[sub_resource type="Resource" id="Resource_u8ubr"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Wide_Flat1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -8.07, 0, 7), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -8.07, 0, 1), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -8.07, 3, 11), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -8.07, 3, 5), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -8.07, 3, 1), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -8.07, 3, -3), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5997254, -17, 0, 11.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5997254, -15, 3, 11.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5997254, -19, 6, 11.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5997254, -9, 6, 11.93), Transform3D(0, 0, -0.5997254, 0, 1, 0, 1, 0, 0, -21.93, 0, 9), Transform3D(0, 0, -0.5997254, 0, 1, 0, 1, 0, 0, -21.93, 3, 7), Transform3D(0, 0, -0.5997254, 0, 1, 0, 1, 0, 0, -21.93, 3, 11), Transform3D(0, 0, -0.5997254, 0, 1, 0, 1, 0, 0, -21.93, 6, -3), Transform3D(0, 0, -0.5997254, 0, 1, 0, 1, 0, 0, -21.93, 6, -1), Transform3D(0, 0, -0.5997254, 0, 1, 0, 1, 0, 0, -21.93, 6, 3), Transform3D(0, 0, -0.5997254, 0, 1, 0, 1, 0, 0, -21.93, 6, 5), Transform3D(0, 0, -0.5997254, 0, 1, 0, 1, 0, 0, -21.93, 6, 9), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.5997254, -9, 0, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.5997254, -15, 0, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.5997254, -9, 3, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.5997254, -15, 3, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.5997254, -19, 3, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.5997254, -15, 6, -3.93)])
+
+[sub_resource type="Resource" id="Resource_1y8mx"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_Plaster_Window_Thin_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 3, 9), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 3, -1), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 6, 11), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 6, 9), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 6, 7), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 6, 5), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 6, 3), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 6, 1), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 6, -3), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 11.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 11.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 3, 11.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 3, 11.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 3, 11.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 6, 11.93), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 0, -3), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 0, 3), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 0, 7), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 3, -1), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 3, 1), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 3, 5), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 6, 1), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 6, 11), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -19, 0, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -21, 0, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -13, 3, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -17, 3, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -21, 3, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -9, 6, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -11, 6, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -13, 6, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -17, 6, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -21, 6, -3.93)])
+
+[sub_resource type="Resource" id="Resource_l53nl"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Thin_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 3, 9), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 6, 5), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 6, 3), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 6, 1), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 6, -3), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 3, 11.93), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 0, -3), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 0, 3), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 0, 7), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 3, 1), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 3, 5), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 6, 1), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -19, 0, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -21, 0, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -13, 3, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -21, 3, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -9, 6, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -17, 6, -3.93)])
+
+[sub_resource type="Resource" id="Resource_hb3nk"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/WindowShutters_Wide_Flat_Open.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 0.42146125, 0, 1, 0, -1, 0, 0, -8.07, 3, 5), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.42146125, -19, 6, 11.93), Transform3D(0, 0, -0.42146125, 0, 1, 0, 1, 0, 0, -21.93, 6, 3), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.42146125, -15, 0, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.42146125, -15, 3, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.42146125, -19, 3, -3.93)])
+
+[sub_resource type="Resource" id="Resource_0jqmy"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Thin_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 3, -1), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 6, 11), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 6, 9), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 6, 7), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 11.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 11.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 3, 11.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 3, 11.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 6, 11.93), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 3, -1), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 6, 11), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -17, 3, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -11, 6, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -13, 6, -3.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -21, 6, -3.93)])
+glass_override = ExtResource("5_exidn")
+
+[sub_resource type="Resource" id="Resource_dxu6u"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Wide_Flat1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, -8.07, 6, -1), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5997254, -21, 0, 11.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5997254, -11, 0, 11.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5997254, -17, 3, 11.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5997254, -13, 3, 11.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5997254, -15, 6, 11.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5997254, -11, 6, 11.93), Transform3D(0, 0, -0.5997254, 0, 1, 0, 1, 0, 0, -21.93, 0, 1), Transform3D(0, 0, -0.5997254, 0, 1, 0, 1, 0, 0, -21.93, 3, -3), Transform3D(0, 0, -0.5997254, 0, 1, 0, 1, 0, 0, -21.93, 3, 3), Transform3D(0, 0, -0.5997254, 0, 1, 0, 1, 0, 0, -21.93, 3, 9), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.5997254, -19, 6, -3.93)])
+glass_override = ExtResource("5_exidn")
+
+[sub_resource type="Resource" id="Resource_ddyjd"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/WindowShutters_Thin_Round_Open.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, -0.57404596, 0, 1, 0, 1, 0, 0, -21.93, 0, 7), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.57404596, -21, 3, -3.93)])
+
+[sub_resource type="BoxMesh" id="BoxMesh_n8h0u"]
+size = Vector3(13.16, 6, 5.16)
+
+[sub_resource type="Resource" id="Resource_ib7qe"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Window_Wide_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 0, -9), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 3, -9), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 0, -8.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, -8.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -8.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 3, -8.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 3, -8.07), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 0, -13), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 0, -9), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 3, -13), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 3, -11), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -9, 0, -13.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -11, 3, -13.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -13, 3, -13.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -17, 3, -13.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -19, 3, -13.93)])
+
+[sub_resource type="Resource" id="Resource_d25jg"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Wide_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -8.07, 0, -9), Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, -8.07, 3, -9), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, -17, 3, -8.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, -13, 3, -8.07), Transform3D(0, 0, -0.90157664, 0, 1, 0, 1, 0, 0, -21.93, 0, -13), Transform3D(0, 0, -0.90157664, 0, 1, 0, 1, 0, 0, -21.93, 0, -9), Transform3D(0, 0, -0.90157664, 0, 1, 0, 1, 0, 0, -21.93, 3, -11), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.90157664, -11, 3, -13.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.90157664, -13, 3, -13.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.90157664, -17, 3, -13.93)])
+
+[sub_resource type="Resource" id="Resource_76t5r"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Door_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 0, -11), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0, -8.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, -8.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, -8.07), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 0, -11), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -11, 0, -13.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -15, 0, -13.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -19, 0, -13.93)])
+
+[sub_resource type="Resource" id="Resource_tfndp"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Door_1_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 0, -10.47), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.53, 0, -8.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.53, 0, -8.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.53, 0, -8.07), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 0, -11.53), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -10.47, 0, -13.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -14.47, 0, -13.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -18.47, 0, -13.93)])
+
+[sub_resource type="Resource" id="Resource_ggbea"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Straight.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 0, -13), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 3, -11), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 3, -8.07), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -21.93, 3, -9), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -13, 0, -13.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -9, 3, -13.93)])
+
+[sub_resource type="Resource" id="Resource_oo5h7"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/WindowShutters_Wide_Round_Open.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 0.4439313, 0, 1, 0, -1, 0, 0, -8.07, 3, -9), Transform3D(0, 0, -0.4439313, 0, 1, 0, 1, 0, 0, -21.93, 0, -13), Transform3D(0, 0, -0.4439313, 0, 1, 0, 1, 0, 0, -21.93, 0, -9)])
+
+[sub_resource type="Resource" id="Resource_bf3dk"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Window_Thin_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 3, -13), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, -8.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 3, -8.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 3, -8.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 3, -8.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 3, -8.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -17, 0, -13.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -21, 0, -13.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -15, 3, -13.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -21, 3, -13.93)])
+
+[sub_resource type="Resource" id="Resource_r1wot"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Thin_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -8.07, 3, -13), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, -8.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 3, -8.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -21, 0, -13.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -21, 3, -13.93)])
+glass_override = ExtResource("5_exidn")
+
+[sub_resource type="Resource" id="Resource_7nt34"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Wide_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, -21, 0, -8.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, -13, 0, -8.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, -9, 0, -8.07), Transform3D(0, 0, -0.90157664, 0, 1, 0, 1, 0, 0, -21.93, 3, -13), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.90157664, -9, 0, -13.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.90157664, -19, 3, -13.93)])
+glass_override = ExtResource("5_exidn")
+
+[sub_resource type="Resource" id="Resource_fvb3a"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Thin_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 3, -8.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 3, -8.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 3, -8.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -17, 0, -13.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -15, 3, -13.93)])
+
+[sub_resource type="Resource" id="Resource_7voce"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/WindowShutters_Thin_Round_Open.gltf"
+transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.57404596, -11, 3, -8.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.57404596, -17, 0, -13.93)])
+
+[sub_resource type="BoxMesh" id="BoxMesh_152ly"]
+size = Vector3(17.16, 6, 13.16)
+
+[sub_resource type="Resource" id="Resource_3yrv7"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Straight.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 25.93, 0, 29), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 25.93, 0, 17), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 25.93, 3, 29), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 25.93, 3, 27), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 25.93, 3, 23), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 25.93, 3, 21), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 25.93, 3, 17), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3, 29.93), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.07, 0, 21), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.07, 3, 21), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 21, 3, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 13, 3, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 11, 3, 16.07)])
+
+[sub_resource type="Resource" id="Resource_ion8c"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Door_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 25.93, 0, 27), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 25.93, 0, 21), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 0, 29.93), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.07, 0, 19), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.07, 0, 25), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 23, 0, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 17, 0, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 11, 0, 16.07)])
+
+[sub_resource type="Resource" id="Resource_mtfjl"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Door_1_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 25.93, 0, 27.53), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 25.93, 0, 21.53), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.47, 0, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.47, 0, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.47, 0, 29.93), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.07, 0, 18.47), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.07, 0, 24.47), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 23.53, 0, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 17.53, 0, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 11.53, 0, 16.07)])
+
+[sub_resource type="Resource" id="Resource_l8nch"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Window_Thin_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 25.93, 0, 25), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 25.93, 0, 23), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 25.93, 3, 25), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 25.93, 3, 19), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 3, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 3, 29.93), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.07, 0, 27), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.07, 3, 17), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.07, 3, 23), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.07, 3, 25), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.07, 3, 29), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 19, 0, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 13, 0, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9, 0, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 19, 3, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 17, 3, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9, 3, 16.07)])
+
+[sub_resource type="Resource" id="Resource_81dmj"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Thin_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 25.93, 0, 25), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 25.93, 3, 25), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 25.93, 3, 19), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 3, 29.93), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.07, 3, 17), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.07, 3, 23), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.07, 3, 25), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.07, 3, 29), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 19, 0, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 13, 0, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9, 0, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 19, 3, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 17, 3, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9, 3, 16.07)])
+
+[sub_resource type="Resource" id="Resource_tpq71"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Thin_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 25.93, 0, 23), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 3, 29.93), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.07, 0, 27)])
+glass_override = ExtResource("5_exidn")
+
+[sub_resource type="Resource" id="Resource_ji4pr"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Window_Wide_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 25.93, 0, 19), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 3, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 3, 29.93), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.07, 0, 17), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.07, 0, 23), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.07, 0, 29), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.07, 3, 19), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 8.07, 3, 27), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 25, 0, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 21, 0, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 15, 0, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 25, 3, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 23, 3, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 15, 3, 16.07)])
+
+[sub_resource type="Resource" id="Resource_kknuc"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Wide_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 0.90157664, 0, 1, 0, -1, 0, 0, 25.93, 0, 19), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, 9, 3, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, 17, 3, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, 25, 3, 29.93), Transform3D(0, 0, -0.90157664, 0, 1, 0, 1, 0, 0, 8.07, 0, 23), Transform3D(0, 0, -0.90157664, 0, 1, 0, 1, 0, 0, 8.07, 0, 29), Transform3D(0, 0, -0.90157664, 0, 1, 0, 1, 0, 0, 8.07, 3, 19), Transform3D(0, 0, -0.90157664, 0, 1, 0, 1, 0, 0, 8.07, 3, 27), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.90157664, 25, 0, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.90157664, 21, 0, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.90157664, 15, 0, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.90157664, 25, 3, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.90157664, 23, 3, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.90157664, 15, 3, 16.07)])
+
+[sub_resource type="Resource" id="Resource_780sf"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/WindowShutters_Thin_Round_Open.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 0.57404596, 0, 1, 0, -1, 0, 0, 25.93, 3, 19), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.57404596, 13, 0, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.57404596, 25, 0, 29.93), Transform3D(0, 0, -0.57404596, 0, 1, 0, 1, 0, 0, 8.07, 3, 29), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.57404596, 13, 0, 16.07)])
+
+[sub_resource type="Resource" id="Resource_fw307"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/WindowShutters_Wide_Round_Open.gltf"
+transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.4439313, 9, 3, 29.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.4439313, 21, 0, 16.07), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.4439313, 15, 0, 16.07)])
+
+[sub_resource type="Resource" id="Resource_w2jhc"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Wide_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, 11, 3, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, 13, 3, 29.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, 23, 3, 29.93), Transform3D(0, 0, -0.90157664, 0, 1, 0, 1, 0, 0, 8.07, 0, 17)])
+glass_override = ExtResource("5_exidn")
+
+[sub_resource type="BoxMesh" id="BoxMesh_ef4uy"]
+size = Vector3(17.16, 9, 24.16)
+
+[sub_resource type="Resource" id="Resource_ymr4i"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Window_Wide_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 0, 7.0384617), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 0, 5.115385), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 0, -10.26923), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 3, 3.192308), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 3, -0.6538459), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 3, -2.5769234), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 3, -6.4230766), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 3, -8.346153), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 3, -14.115385), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 6, 5.115385), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 6, 3.192308), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 6, -0.6538459), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 6, -4.5), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 0, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 3, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 3, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 6, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 6, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 6, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 6, 7.93), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 0, -14.115385), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 0, -2.5769234), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 0, 5.115385), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 0, 7.0384617), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 3, -16.038462), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 3, -12.192308), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 3, -2.5769234), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 3, -0.6538466), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 3, 5.115385), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 6, -16.038462), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 6, -14.115385), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 6, -10.269231), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 6, -6.4230766), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 6, -4.5), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 6, -2.5769234), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 6, 7.0384617), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 25, 0, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 23, 0, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 17, 0, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 23, 3, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 25, 6, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 21, 6, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 19, 6, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 15, 6, -16.93)])
+
+[sub_resource type="Resource" id="Resource_fqboi"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Wide_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.96153843, 0, 0, 25.93, 0, 7.0384617), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.96153843, 0, 0, 25.93, 0, 5.115385), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.96153843, 0, 0, 25.93, 0, -10.26923), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.96153843, 0, 0, 25.93, 3, 3.192308), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.96153843, 0, 0, 25.93, 3, -0.6538459), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.96153843, 0, 0, 25.93, 3, -2.5769234), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.96153843, 0, 0, 25.93, 3, -6.4230766), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.96153843, 0, 0, 25.93, 3, -14.115385), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.96153843, 0, 0, 25.93, 6, 5.115385), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.96153843, 0, 0, 25.93, 6, 3.192308), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.96153843, 0, 0, 25.93, 6, -0.6538459), Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.96153843, 0, 0, 25.93, 6, -4.5), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, 9, 0, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, 19, 0, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, 23, 0, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, 9, 3, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, 13, 3, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, 15, 3, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, 17, 3, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, 19, 3, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, 21, 3, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, 13, 6, 7.93), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.96153843, 0, 0, 8.07, 0, -14.115385), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.96153843, 0, 0, 8.07, 0, -2.5769234), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.96153843, 0, 0, 8.07, 0, 5.115385), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.96153843, 0, 0, 8.07, 0, 7.0384617), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.96153843, 0, 0, 8.07, 3, -16.038462), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.96153843, 0, 0, 8.07, 3, -12.192308), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.96153843, 0, 0, 8.07, 3, -2.5769234), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.96153843, 0, 0, 8.07, 3, -0.6538466), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.96153843, 0, 0, 8.07, 3, 5.115385), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.96153843, 0, 0, 8.07, 6, -14.115385), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.96153843, 0, 0, 8.07, 6, -10.269231), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.96153843, 0, 0, 8.07, 6, -6.4230766), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.96153843, 0, 0, 8.07, 6, -4.5), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.96153843, 0, 0, 8.07, 6, 7.0384617), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.90157664, 25, 0, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.90157664, 23, 0, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.90157664, 17, 0, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.90157664, 25, 6, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.90157664, 21, 6, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.90157664, 19, 6, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.90157664, 15, 6, -16.93)])
+
+[sub_resource type="Resource" id="Resource_lkxlf"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/WindowShutters_Wide_Round_Open.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 0.4439313, 0, 1, 0, -0.96153843, 0, 0, 25.93, 0, 7.0384617), Transform3D(0, 0, 0.4439313, 0, 1, 0, -0.96153843, 0, 0, 25.93, 0, 5.115385), Transform3D(0, 0, 0.4439313, 0, 1, 0, -0.96153843, 0, 0, 25.93, 0, -10.26923), Transform3D(0, 0, 0.4439313, 0, 1, 0, -0.96153843, 0, 0, 25.93, 3, -6.4230766), Transform3D(0, 0, 0.4439313, 0, 1, 0, -0.96153843, 0, 0, 25.93, 3, -14.115385), Transform3D(0, 0, 0.4439313, 0, 1, 0, -0.96153843, 0, 0, 25.93, 6, 5.115385), Transform3D(0, 0, 0.4439313, 0, 1, 0, -0.96153843, 0, 0, 25.93, 6, -4.5), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.4439313, 9, 0, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.4439313, 15, 3, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.4439313, 19, 3, 7.93), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.96153843, 0, 0, 8.07, 0, -2.5769234), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.96153843, 0, 0, 8.07, 0, 5.115385), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.96153843, 0, 0, 8.07, 6, -14.115385), Transform3D(0, 0, -0.4439313, 0, 1, 0, 0.96153843, 0, 0, 8.07, 6, -10.269231), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.4439313, 23, 0, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.4439313, 19, 6, -16.93)])
+
+[sub_resource type="Resource" id="Resource_awpom"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Door_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 0, 3.192308), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 0, -4.5), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 0, -12.192308), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 7.93), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 0, -12.192308), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 0, -4.5), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 0, 3.1923084), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 21, 0, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 13, 0, -16.93)])
+
+[sub_resource type="Resource" id="Resource_iqoyy"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Door_1_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 0, 3.7019234), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 0, -3.9903846), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 0, -11.6826935), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.47, 0, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.47, 0, 7.93), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 0, -12.701923), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 0, -5.0096154), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 0, 2.682693), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 21.53, 0, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 13.53, 0, -16.93)])
+
+[sub_resource type="Resource" id="Resource_sl8jy"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Window_Thin_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 0, 1.2692307), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 0, -0.6538459), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 0, -6.4230766), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 0, -8.346153), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 0, -16.038462), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 3, 7.0384617), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 3, 5.115385), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 3, 1.2692307), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 3, -12.192308), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 3, -16.038462), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 6, 1.2692307), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 6, -2.5769234), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 6, -6.4230766), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 6, -8.346153), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 6, -10.26923), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 6, -12.192308), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 6, -16.038462), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 3, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 6, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 6, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 6, 7.93), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 0, -16.038462), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 0, -8.346154), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 0, -6.4230766), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 0, -0.6538466), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 0, 1.26923), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 3, -14.115385), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 3, 1.26923), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 3, 3.1923084), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 3, 7.0384617), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 6, -12.192308), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 6, 1.26923), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 6, 3.1923084), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 19, 0, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 15, 0, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 11, 0, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9, 0, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 25, 3, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 21, 3, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 17, 3, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 15, 3, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 13, 3, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 11, 3, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9, 3, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 17, 6, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9, 6, -16.93)])
+
+[sub_resource type="Resource" id="Resource_up4g8"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Thin_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 0, 1.2692307), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 0, -0.6538459), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 0, -6.4230766), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 0, -8.346153), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 0, -16.038462), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 3, 7.0384617), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 3, 5.115385), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 3, 1.2692307), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 3, -12.192308), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 3, -16.038462), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 6, 1.2692307), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 6, -2.5769234), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 6, -6.4230766), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 6, -8.346153), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 6, -10.26923), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 6, -12.192308), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 6, -16.038462), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 3, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 6, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 6, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 6, 7.93), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 0, -16.038462), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 0, -6.4230766), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 0, -0.6538466), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 0, 1.26923), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 3, -14.115385), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 3, 1.26923), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 3, 7.0384617), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 6, -12.192308), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 6, 1.26923), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 6, 3.1923084), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 19, 0, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 15, 0, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 11, 0, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9, 0, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 25, 3, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 21, 3, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 15, 3, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 13, 3, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 11, 3, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9, 3, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 17, 6, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9, 6, -16.93)])
+
+[sub_resource type="Resource" id="Resource_1tq38"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/WindowShutters_Thin_Round_Open.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 0.57404596, 0, 1, 0, -0.96153843, 0, 0, 25.93, 0, 1.2692307), Transform3D(0, 0, 0.57404596, 0, 1, 0, -0.96153843, 0, 0, 25.93, 0, -0.6538459), Transform3D(0, 0, 0.57404596, 0, 1, 0, -0.96153843, 0, 0, 25.93, 3, -12.192308), Transform3D(0, 0, 0.57404596, 0, 1, 0, -0.96153843, 0, 0, 25.93, 6, 1.2692307), Transform3D(0, 0, 0.57404596, 0, 1, 0, -0.96153843, 0, 0, 25.93, 6, -6.4230766), Transform3D(0, 0, 0.57404596, 0, 1, 0, -0.96153843, 0, 0, 25.93, 6, -8.346153), Transform3D(0, 0, 0.57404596, 0, 1, 0, -0.96153843, 0, 0, 25.93, 6, -12.192308), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.57404596, 17, 0, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.57404596, 11, 3, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.57404596, 11, 6, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.57404596, 25, 6, 7.93), Transform3D(0, 0, -0.57404596, 0, 1, 0, 0.96153843, 0, 0, 8.07, 0, -0.6538466), Transform3D(0, 0, -0.57404596, 0, 1, 0, 0.96153843, 0, 0, 8.07, 0, 1.26923), Transform3D(0, 0, -0.57404596, 0, 1, 0, 0.96153843, 0, 0, 8.07, 3, 1.26923), Transform3D(0, 0, -0.57404596, 0, 1, 0, 0.96153843, 0, 0, 8.07, 3, 7.0384617), Transform3D(0, 0, -0.57404596, 0, 1, 0, 0.96153843, 0, 0, 8.07, 6, 1.26923), Transform3D(0, 0, -0.57404596, 0, 1, 0, 0.96153843, 0, 0, 8.07, 6, 3.1923084), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.57404596, 9, 3, -16.93)])
+
+[sub_resource type="Resource" id="Resource_5d87h"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Straight.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 0, -2.5769234), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 0, -14.115385), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 3, -4.5), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 3, -10.26923), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 6, 7.0384617), Transform3D(0, 0, 1, 0, 1, 0, -0.96153843, 0, 0, 25.93, 6, -14.115385), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 3, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 6, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 6, 7.93), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 0, -10.269231), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 3, -10.269231), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 3, -8.346154), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 3, -6.4230766), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 3, -4.5), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 6, -8.346154), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 6, -0.6538466), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 6, 5.115385), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 19, 3, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 23, 6, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 13, 6, -16.93), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 11, 6, -16.93)])
+
+[sub_resource type="Resource" id="Resource_idol5"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Wide_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, 0.90157664, 0, 1, 0, -0.96153843, 0, 0, 25.93, 3, -8.346153), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, 11, 0, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, 15, 6, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, 21, 6, 7.93), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.90157664, 23, 6, 7.93), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.96153843, 0, 0, 8.07, 6, -16.038462), Transform3D(0, 0, -0.90157664, 0, 1, 0, 0.96153843, 0, 0, 8.07, 6, -2.5769234), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -0.90157664, 23, 3, -16.93)])
+glass_override = ExtResource("5_exidn")
+
+[sub_resource type="Resource" id="Resource_l8gx2"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Thin_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 0, -8.346154), Transform3D(0, 0, -1, 0, 1, 0, 0.96153843, 0, 0, 8.07, 3, 3.1923084), Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 17, 3, -16.93)])
+glass_override = ExtResource("5_exidn")
+
+[sub_resource type="BoxMesh" id="BoxMesh_lck6g"]
+size = Vector3(25.16, 6, 11.580002)
+
+[sub_resource type="Resource" id="Resource_nabru"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_Plaster_Window_Thin_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 9, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 9, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 9, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 9, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 9, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 12, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 12, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 12, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 12, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 12, -48.07), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12.93, 9, -59), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12.93, 9, -55), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12.93, 9, -53), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12.93, 9, -49), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12.93, 12, -59), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12.93, 12, -57), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12.93, 12, -51), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.93, 9, -51), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.93, 12, -51), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.93, 12, -53), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.93, 12, -57)])
+
+[sub_resource type="Resource" id="Resource_33648"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Thin_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 9, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 9, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 9, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 9, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 12, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 12, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 12, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 12, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 12, -48.07), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12.93, 9, -53), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12.93, 9, -49), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12.93, 12, -59), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12.93, 12, -57), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12.93, 12, -51), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.93, 9, -51), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.93, 12, -53), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.93, 12, -57)])
+glass_override = ExtResource("5_exidn")
+
+[sub_resource type="Resource" id="Resource_vhh8g"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_Plaster_Straight.gltf"
+transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 9, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 9, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 9, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 9, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 12, -48.07), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12.93, 9, -57), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12.93, 9, -51), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.93, 9, -53), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.93, 9, -59), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.93, 12, -49), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.93, 12, -55)])
+
+[sub_resource type="Resource" id="Resource_38bq1"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_Plaster_Window_Wide_Flat.gltf"
+transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 9, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 9, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 9, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 12, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 12, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 12, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 12, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 12, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 12, -48.07), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12.93, 12, -55), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12.93, 12, -53), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12.93, 12, -49), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.93, 9, -49), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.93, 9, -55), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.93, 9, -57), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.93, 12, -59)])
+
+[sub_resource type="Resource" id="Resource_7d0n1"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Wide_Flat1.gltf"
+transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5997254, -8, 9, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5997254, 0, 9, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5997254, 6, 9, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5997254, 12, 9, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5997254, -8, 12, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5997254, -2, 12, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5997254, 12, 12, -48.07), Transform3D(0, 0, -0.5997254, 0, 1, 0, 1, 0, 0, -12.93, 12, -55), Transform3D(0, 0, -0.5997254, 0, 1, 0, 1, 0, 0, -12.93, 12, -53), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, 12.93, 9, -49), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, 12.93, 9, -55), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, 12.93, 12, -59)])
+glass_override = ExtResource("5_exidn")
+
+[sub_resource type="Resource" id="Resource_f8ddi"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Thin_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 9, -48.07), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12.93, 9, -59), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -12.93, 9, -55), Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.93, 12, -51)])
+
+[sub_resource type="Resource" id="Resource_vbjaw"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Wide_Flat1.gltf"
+transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5997254, -4, 12, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5997254, 0, 12, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5997254, 2, 12, -48.07), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5997254, 6, 12, -48.07), Transform3D(0, 0, -0.5997254, 0, 1, 0, 1, 0, 0, -12.93, 12, -49), Transform3D(0, 0, 0.5997254, 0, 1, 0, -1, 0, 0, 12.93, 9, -57)])
+
+[sub_resource type="Resource" id="Resource_3pndk"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/WindowShutters_Wide_Flat_Open.gltf"
+transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.42146125, -4, 12, -48.07), Transform3D(0, 0, -0.42146125, 0, 1, 0, 1, 0, 0, -12.93, 12, -49)])
+
+[sub_resource type="Resource" id="Resource_4qt2y"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/WindowShutters_Thin_Round_Open.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, -0.57404596, 0, 1, 0, 1, 0, 0, -12.93, 9, -59)])
+
+[sub_resource type="BoxMesh" id="BoxMesh_cgs4i"]
+size = Vector3(8.58, 6, 11.580002)
+
+[sub_resource type="Resource" id="Resource_0r3vo"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Window_Wide_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0.9, 0, 0, 0, 1, 0, 0, 0, 1, 16.9, 0, -48.07), Transform3D(0.9, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 0, -48.07), Transform3D(0.9, 0, 0, 0, 1, 0, 0, 0, 1, 24.1, 0, -48.07), Transform3D(0.9, 0, 0, 0, 1, 0, 0, 0, 1, 16.9, 3, -48.07), Transform3D(0.9, 0, 0, 0, 1, 0, 0, 0, 1, 22.3, 3, -48.07), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.07, 0, -59), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.07, 3, -57), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.07, 3, -53), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.07, 3, -51)])
+
+[sub_resource type="Resource" id="Resource_eeiob"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Wide_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0.9, 0, 0, 0, 1, 0, 0, 0, 0.90157664, 16.9, 0, -48.07), Transform3D(0.9, 0, 0, 0, 1, 0, 0, 0, 0.90157664, 24.1, 0, -48.07), Transform3D(0.9, 0, 0, 0, 1, 0, 0, 0, 0.90157664, 16.9, 3, -48.07), Transform3D(0.9, 0, 0, 0, 1, 0, 0, 0, 0.90157664, 22.3, 3, -48.07), Transform3D(0, 0, -0.90157664, 0, 1, 0, 1, 0, 0, 16.07, 0, -59), Transform3D(0, 0, -0.90157664, 0, 1, 0, 1, 0, 0, 16.07, 3, -57), Transform3D(0, 0, -0.90157664, 0, 1, 0, 1, 0, 0, 16.07, 3, -53), Transform3D(0, 0, -0.90157664, 0, 1, 0, 1, 0, 0, 16.07, 3, -51)])
+
+[sub_resource type="Resource" id="Resource_75sq6"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Door_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0.9, 0, 0, 0, 1, 0, 0, 0, 1, 18.699999, 0, -48.07), Transform3D(0.9, 0, 0, 0, 1, 0, 0, 0, 1, 22.3, 0, -48.07), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.07, 0, -57), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.07, 0, -53), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.07, 0, -49)])
+
+[sub_resource type="Resource" id="Resource_fq345"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Door_1_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0.9, 0, 0, 0, 1, 0, 0, 0, 1, 18.223, 0, -48.07), Transform3D(0.9, 0, 0, 0, 1, 0, 0, 0, 1, 21.823, 0, -48.07), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.07, 0, -57.53), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.07, 0, -53.53), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.07, 0, -49.53)])
+
+[sub_resource type="Resource" id="Resource_14wl3"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Wide_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0.9, 0, 0, 0, 1, 0, 0, 0, 0.90157664, 20.5, 0, -48.07)])
+glass_override = ExtResource("5_exidn")
+
+[sub_resource type="Resource" id="Resource_uhobq"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/WindowShutters_Wide_Round_Open.gltf"
+transforms = Array[Transform3D]([Transform3D(0.9, 0, 0, 0, 1, 0, 0, 0, 0.4439313, 24.1, 0, -48.07), Transform3D(0, 0, -0.4439313, 0, 1, 0, 1, 0, 0, 16.07, 0, -59), Transform3D(0, 0, -0.4439313, 0, 1, 0, 1, 0, 0, 16.07, 3, -51)])
+
+[sub_resource type="Resource" id="Resource_mdhmc"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Straight.gltf"
+transforms = Array[Transform3D]([Transform3D(0.9, 0, 0, 0, 1, 0, 0, 0, 1, 18.699999, 3, -48.07), Transform3D(0.9, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 3, -48.07), Transform3D(0.9, 0, 0, 0, 1, 0, 0, 0, 1, 24.1, 3, -48.07), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.07, 0, -51)])
+
+[sub_resource type="Resource" id="Resource_krnsb"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Wall_UnevenBrick_Window_Thin_Round.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.07, 0, -55), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.07, 3, -59), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.07, 3, -55), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.07, 3, -49)])
+
+[sub_resource type="Resource" id="Resource_7snho"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Thin_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.07, 0, -55), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.07, 3, -55), Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.07, 3, -49)])
+
+[sub_resource type="Resource" id="Resource_2ck1c"]
+script = ExtResource("4_e0l0n")
+source = "res://assets/third_party/quaternius/medieval_village_megakit/glTF/Window_Thin_Round1.gltf"
+transforms = Array[Transform3D]([Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.07, 3, -59)])
+glass_override = ExtResource("5_exidn")
+
+[node name="QuaterniusVillage" type="Node3D" unique_id=327078898]
+script = ExtResource("1_3sj22")
+display_name = "B · Quaternius Medieval Village"
+hides_replaceable_blocks = true
+
+[node name="CanalHouses1" type="Node3D" parent="." unique_id=101514563]
+
+[node name="Shell" type="MeshInstance3D" parent="CanalHouses1" unique_id=67333760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.21, 4.5, 25)
+material_override = ExtResource("2_mgj0o")
+mesh = SubResource("BoxMesh_wdvse")
+
+[node name="Kit" type="Node3D" parent="CanalHouses1" unique_id=772213911]
+script = ExtResource("3_3w8uc")
+pieces = Array[ExtResource("4_e0l0n")]([SubResource("Resource_8pbno"), SubResource("Resource_d41oo"), SubResource("Resource_vv6jx"), SubResource("Resource_0rqk4"), SubResource("Resource_rara2"), SubResource("Resource_bm7r6"), SubResource("Resource_2amh1"), SubResource("Resource_n40k2"), SubResource("Resource_ic72i"), SubResource("Resource_ielvl"), SubResource("Resource_cd0rt"), SubResource("Resource_2o0bm"), SubResource("Resource_kc2j0")])
+
+[node name="CanalHouses2" type="Node3D" parent="." unique_id=1665186051]
+
+[node name="Shell" type="MeshInstance3D" parent="CanalHouses2" unique_id=48880714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.21, 6, 2)
+material_override = ExtResource("6_tl3k2")
+mesh = SubResource("BoxMesh_ca8b3")
+
+[node name="Kit" type="Node3D" parent="CanalHouses2" unique_id=1837670164]
+script = ExtResource("3_3w8uc")
+pieces = Array[ExtResource("4_e0l0n")]([SubResource("Resource_3itnw"), SubResource("Resource_xt12s"), SubResource("Resource_jccrg"), SubResource("Resource_7s31p"), SubResource("Resource_ortvt"), SubResource("Resource_i3vfi"), SubResource("Resource_kjyao"), SubResource("Resource_21r66"), SubResource("Resource_d28fj"), SubResource("Resource_jj1j6"), SubResource("Resource_usvau"), SubResource("Resource_pmtod"), SubResource("Resource_6wrdk")])
+
+[node name="CanalHouses3" type="Node3D" parent="." unique_id=1753665492]
+
+[node name="Shell" type="MeshInstance3D" parent="CanalHouses3" unique_id=1297586505]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.21, 4.5, -26)
+material_override = ExtResource("7_i3px1")
+mesh = SubResource("BoxMesh_cybcp")
+
+[node name="Kit" type="Node3D" parent="CanalHouses3" unique_id=683857080]
+script = ExtResource("3_3w8uc")
+pieces = Array[ExtResource("4_e0l0n")]([SubResource("Resource_6xv8p"), SubResource("Resource_ll8h8"), SubResource("Resource_3uybg"), SubResource("Resource_5pjir"), SubResource("Resource_bp4m2"), SubResource("Resource_16ts8"), SubResource("Resource_kuyh2"), SubResource("Resource_h4ati"), SubResource("Resource_ylv8n"), SubResource("Resource_qimnw"), SubResource("Resource_a63dj"), SubResource("Resource_pb6lv"), SubResource("Resource_guavc")])
+
+[node name="CanalHouses4" type="Node3D" parent="." unique_id=95175821]
+
+[node name="Shell" type="MeshInstance3D" parent="CanalHouses4" unique_id=775001449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.21, 6, -52.5)
+material_override = ExtResource("2_mgj0o")
+mesh = SubResource("BoxMesh_i0wex")
+
+[node name="Kit" type="Node3D" parent="CanalHouses4" unique_id=1379075592]
+script = ExtResource("3_3w8uc")
+pieces = Array[ExtResource("4_e0l0n")]([SubResource("Resource_sw81p"), SubResource("Resource_kc5cp"), SubResource("Resource_blft3"), SubResource("Resource_swoog"), SubResource("Resource_5q728"), SubResource("Resource_nmm3o"), SubResource("Resource_sgop0"), SubResource("Resource_bad1a"), SubResource("Resource_85hsp"), SubResource("Resource_eow0o"), SubResource("Resource_2y1mu")])
+
+[node name="EastWarehouses" type="Node3D" parent="." unique_id=551163861]
+
+[node name="Shell" type="MeshInstance3D" parent="EastWarehouses" unique_id=1346999388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.21, 6, -16.5)
+material_override = ExtResource("2_mgj0o")
+mesh = SubResource("BoxMesh_a0dct")
+
+[node name="Kit" type="Node3D" parent="EastWarehouses" unique_id=868787896]
+script = ExtResource("3_3w8uc")
+pieces = Array[ExtResource("4_e0l0n")]([SubResource("Resource_21j6s"), SubResource("Resource_an7pu"), SubResource("Resource_gg3rn"), SubResource("Resource_w4tvm"), SubResource("Resource_scw0u"), SubResource("Resource_437nm"), SubResource("Resource_7jfu2"), SubResource("Resource_cin0d"), SubResource("Resource_07wcj"), SubResource("Resource_lvji2"), SubResource("Resource_l0skh"), SubResource("Resource_mnyyo"), SubResource("Resource_ccimc")])
+
+[node name="ChandlerShop" type="Node3D" parent="." unique_id=759176036]
+
+[node name="Shell" type="MeshInstance3D" parent="ChandlerShop" unique_id=1051485998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 3, 23)
+material_override = ExtResource("2_mgj0o")
+mesh = SubResource("BoxMesh_ofu3k")
+
+[node name="Kit" type="Node3D" parent="ChandlerShop" unique_id=231905647]
+script = ExtResource("3_3w8uc")
+pieces = Array[ExtResource("4_e0l0n")]([SubResource("Resource_ysxm4"), SubResource("Resource_nfgrc"), SubResource("Resource_lhxiw"), SubResource("Resource_rtyko"), SubResource("Resource_s2j6i"), SubResource("Resource_y5yib"), SubResource("Resource_sk774"), SubResource("Resource_idx6x"), SubResource("Resource_s542g"), SubResource("Resource_lpix0"), SubResource("Resource_1culc")])
+
+[node name="Tenement" type="Node3D" parent="." unique_id=468952345]
+
+[node name="Shell" type="MeshInstance3D" parent="Tenement" unique_id=1318967738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 4.5, 4)
+material_override = ExtResource("6_tl3k2")
+mesh = SubResource("BoxMesh_w4lc7")
+
+[node name="Kit" type="Node3D" parent="Tenement" unique_id=675482900]
+script = ExtResource("3_3w8uc")
+pieces = Array[ExtResource("4_e0l0n")]([SubResource("Resource_a3k52"), SubResource("Resource_2d5cm"), SubResource("Resource_41jgj"), SubResource("Resource_satwv"), SubResource("Resource_u8ubr"), SubResource("Resource_1y8mx"), SubResource("Resource_l53nl"), SubResource("Resource_hb3nk"), SubResource("Resource_0jqmy"), SubResource("Resource_dxu6u"), SubResource("Resource_ddyjd")])
+
+[node name="Tavern" type="Node3D" parent="." unique_id=607562226]
+
+[node name="Shell" type="MeshInstance3D" parent="Tavern" unique_id=34274678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 3, -11)
+material_override = ExtResource("7_i3px1")
+mesh = SubResource("BoxMesh_n8h0u")
+
+[node name="Kit" type="Node3D" parent="Tavern" unique_id=1272124304]
+script = ExtResource("3_3w8uc")
+pieces = Array[ExtResource("4_e0l0n")]([SubResource("Resource_ib7qe"), SubResource("Resource_d25jg"), SubResource("Resource_76t5r"), SubResource("Resource_tfndp"), SubResource("Resource_ggbea"), SubResource("Resource_oo5h7"), SubResource("Resource_bf3dk"), SubResource("Resource_r1wot"), SubResource("Resource_7nt34"), SubResource("Resource_fvb3a"), SubResource("Resource_7voce")])
+
+[node name="FishWarehouse" type="Node3D" parent="." unique_id=561314229]
+
+[node name="Shell" type="MeshInstance3D" parent="FishWarehouse" unique_id=82489803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3, 23)
+material_override = ExtResource("2_mgj0o")
+mesh = SubResource("BoxMesh_152ly")
+
+[node name="Kit" type="Node3D" parent="FishWarehouse" unique_id=73663623]
+script = ExtResource("3_3w8uc")
+pieces = Array[ExtResource("4_e0l0n")]([SubResource("Resource_3yrv7"), SubResource("Resource_ion8c"), SubResource("Resource_mtfjl"), SubResource("Resource_l8nch"), SubResource("Resource_81dmj"), SubResource("Resource_tpq71"), SubResource("Resource_ji4pr"), SubResource("Resource_kknuc"), SubResource("Resource_780sf"), SubResource("Resource_fw307"), SubResource("Resource_w2jhc")])
+
+[node name="BondedWarehouse" type="Node3D" parent="." unique_id=717868483]
+
+[node name="Shell" type="MeshInstance3D" parent="BondedWarehouse" unique_id=678412212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 4.5, -4.5)
+material_override = ExtResource("2_mgj0o")
+mesh = SubResource("BoxMesh_ef4uy")
+
+[node name="Kit" type="Node3D" parent="BondedWarehouse" unique_id=1241061038]
+script = ExtResource("3_3w8uc")
+pieces = Array[ExtResource("4_e0l0n")]([SubResource("Resource_ymr4i"), SubResource("Resource_fqboi"), SubResource("Resource_lkxlf"), SubResource("Resource_awpom"), SubResource("Resource_iqoyy"), SubResource("Resource_sl8jy"), SubResource("Resource_up4g8"), SubResource("Resource_1tq38"), SubResource("Resource_5d87h"), SubResource("Resource_idol5"), SubResource("Resource_l8gx2")])
+
+[node name="Mansion" type="Node3D" parent="." unique_id=2036183767]
+
+[node name="Shell" type="MeshInstance3D" parent="Mansion" unique_id=1681578179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, -54.21)
+material_override = ExtResource("6_tl3k2")
+mesh = SubResource("BoxMesh_lck6g")
+
+[node name="Kit" type="Node3D" parent="Mansion" unique_id=75421727]
+script = ExtResource("3_3w8uc")
+pieces = Array[ExtResource("4_e0l0n")]([SubResource("Resource_nabru"), SubResource("Resource_33648"), SubResource("Resource_vhh8g"), SubResource("Resource_38bq1"), SubResource("Resource_7d0n1"), SubResource("Resource_f8ddi"), SubResource("Resource_vbjaw"), SubResource("Resource_3pndk"), SubResource("Resource_4qt2y")])
+
+[node name="CarriageHouse" type="Node3D" parent="." unique_id=500749658]
+
+[node name="Shell" type="MeshInstance3D" parent="CarriageHouse" unique_id=833549351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.71, 3, -54.21)
+material_override = ExtResource("2_mgj0o")
+mesh = SubResource("BoxMesh_cgs4i")
+
+[node name="Kit" type="Node3D" parent="CarriageHouse" unique_id=1876271560]
+script = ExtResource("3_3w8uc")
+pieces = Array[ExtResource("4_e0l0n")]([SubResource("Resource_0r3vo"), SubResource("Resource_eeiob"), SubResource("Resource_75sq6"), SubResource("Resource_fq345"), SubResource("Resource_14wl3"), SubResource("Resource_uhobq"), SubResource("Resource_mdhmc"), SubResource("Resource_krnsb"), SubResource("Resource_7snho"), SubResource("Resource_2ck1c")])

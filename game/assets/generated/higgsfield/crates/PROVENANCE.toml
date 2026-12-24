@@ -1,0 +1,12 @@
+# Происхождение группы ассетов. Действует на все файлы этой папки и вложенных,
+# пока ниже не встретится свой PROVENANCE.toml. Формат и проверка — tools/check_provenance.sh.
+
+source = "Higgsfield AI (генерация проекта)"
+author = "Betreazen (генерация ИИ)"
+license = "higgsfield-terms"
+date = "2026-12-14"
+ai_generated = true
+tool = "Higgsfield AI (higgsfield CLI 1.2.2): GPT Image 2.5 (концепт-лист, 3dacf0e2-cd2f-4d18-941d-0ea719f7d879) -> Hyper3D Rodin Gen-2.5 Fast Image to 3D (3D, a562fe3c-2c0f-4a90-a8a2-554333c8d2b2)"
+prompt = "Game asset concept sheet for an original 19th-century industrial port city stealth game. Exactly ONE object shown twice, side by side with a wide empty gap between the two views: LEFT a straight front view, RIGHT a three-quarter view from slightly above. Full object visible in both views, not cropped, centred, same scale. Plain flat light-grey seamless background, no floor, no scene, no other objects. Even soft neutral studio lighting, no coloured light, minimal shadows, so the painted materials read as true colours. Painterly hand-crafted look: oil-paint texture, chunky slightly exaggerated proportions, worn edges, soot and grime, salt stains. Use the reference image only for palette and painterly style, not for content. No text, no labels, no logos. Object: a stack of three wooden cargo crates: two large crates side by side on the bottom and one smaller crate on top, rough planks with diagonal braces, iron corner brackets, stencil-free, weathered wood."
+prompt_note = "Промпт концепт-листа; 3D-генерация без промпта, вход — правая половина листа. Источник: <staging>/higgsfield/sheets/sheet_03_crates.provenance.json, <staging>/higgsfield/models/crates/rodin_2_5_fast/provenance.json"
+disclosure = "Сгенерировано ИИ (Higgsfield: GPT Image 2.5 и Hyper3D Rodin Gen-2.5 Fast), не ручная работа"

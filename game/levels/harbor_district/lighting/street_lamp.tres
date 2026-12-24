@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LampPreset" format=3]
+
+[ext_resource type="Script" path="res://features/level_kit/lamp_preset.gd" id="1_1ai73"]
+
+[resource]
+script = ExtResource("1_1ai73")
+energy = 7.5
+specular = 1.4
+fog_energy = 2.5
+reach = 12.0
+attenuation = 1.2
+offset = Vector3(0, 3.3, 0)
+fade_begin = 60.0
+fade_length = 15.0
+shadow_fade_begin = 35.0

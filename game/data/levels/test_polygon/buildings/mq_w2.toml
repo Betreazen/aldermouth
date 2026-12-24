@@ -1,0 +1,22 @@
+# Метрический квартал: дом 3 этажа по 4,0 (12,0), западный ряд, балкон на улицу. Глухой объём (невходимое здание),
+# пропорции — по медианным метрикам уровней (см. сводку метрик).
+id = "mq_w2"
+enterable = false
+footprint = { min = [-24.0, -67.5], max = [-12.5, -57.5] }
+ground = 0.0
+shell = { style = "test", material = "plaster", wall_thickness = 0.5 }
+roof = { kind = "flat", height = 12.0, surface = "slate" }
+entrances = []
+doors = []
+rooms = []
+voids = []
+stairs = []
+ladders = []
+blocks = []
+water = []
+dormers = []
+
+[[levels]]
+index = 1
+elevation = 0.0
+height = 12.0

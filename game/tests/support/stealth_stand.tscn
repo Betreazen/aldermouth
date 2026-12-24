@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/demo_district/level.gd" id="1_level"]
+[ext_resource type="Script" path="res://features/level_kit/block.gd" id="2_block"]
+[ext_resource type="PackedScene" path="res://features/guard/guard.tscn" id="3_guard"]
+[ext_resource type="Script" path="res://features/guard/patrol_route.gd" id="4_route"]
+[ext_resource type="Script" path="res://features/guard/patrol_point.gd" id="5_point"]
+[ext_resource type="Script" path="res://features/mission/extraction_zone.gd" id="6_extraction"]
+
+[sub_resource type="NavigationMesh" id="navmesh"]
+geometry_parsed_geometry_type = 1
+cell_size = 0.25
+cell_height = 0.25
+agent_height = 2.0
+agent_radius = 0.5
+agent_max_climb = 0.25
+
+[sub_resource type="BoxShape3D" id="extraction_shape"]
+size = Vector3(2, 3, 2)
+
+[node name="StealthStand" type="Node3D" node_paths=PackedStringArray("player_spawn", "extraction_zone")]
+script = ExtResource("1_level")
+player_spawn = NodePath("PlayerSpawn")
+extraction_zone = NodePath("Extraction")
+
+[node name="Navigation" type="NavigationRegion3D" parent="."]
+unique_name_in_owner = true
+navigation_mesh = SubResource("navmesh")
+
+[node name="Floor" type="StaticBody3D" parent="Navigation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+collision_mask = 0
+script = ExtResource("2_block")
+size = Vector3(60, 1, 60)
+
+[node name="Actors" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Routes" type="Node3D" parent="Actors"]
+
+[node name="WatcherPost" type="Node3D" parent="Actors/Routes"]
+script = ExtResource("4_route")
+
+[node name="Post" type="Marker3D" parent="Actors/Routes/WatcherPost"]
+script = ExtResource("5_point")
+wait_seconds = 60.0
+
+[node name="BuddyPost" type="Node3D" parent="Actors/Routes"]
+script = ExtResource("4_route")
+
+[node name="Post" type="Marker3D" parent="Actors/Routes/BuddyPost"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0)
+script = ExtResource("5_point")
+wait_seconds = 60.0
+
+[node name="Watcher" parent="Actors" node_paths=PackedStringArray("patrol_route") instance=ExtResource("3_guard")]
+patrol_route = NodePath("../Routes/WatcherPost")
+
+[node name="Buddy" parent="Actors" node_paths=PackedStringArray("patrol_route") instance=ExtResource("3_guard")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0)
+patrol_route = NodePath("../Routes/BuddyPost")
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, 25)
+
+[node name="Extraction" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 28)
+collision_layer = 16
+collision_mask = 2
+monitorable = false
+script = ExtResource("6_extraction")
+
+[node name="Shape" type="CollisionShape3D" parent="Extraction"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("extraction_shape")

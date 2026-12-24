@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/level/level.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://levels/test_polygon/generated/test_polygon_world.tscn" id="2_world"]
+[ext_resource type="Script" path="res://features/level/population_spawner.gd" id="3_population"]
+
+[node name="TestPolygon" type="Node3D" node_paths=PackedStringArray("player_spawn", "extraction_zone", "population")]
+script = ExtResource("1_level")
+level_id = "test_polygon"
+player_spawn = NodePath("World/PlayerSpawn")
+extraction_zone = NodePath("World/Extraction")
+population = NodePath("Population")
+
+[node name="World" parent="." instance=ExtResource("2_world")]
+
+[node name="Population" type="Node" parent="."]
+script = ExtResource("3_population")
+
+[node name="Actors" type="Node3D" parent="."]
+unique_name_in_owner = true

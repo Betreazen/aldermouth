@@ -1,0 +1,33 @@
+# Единые переводы строк LF во всех текстовых файлах (Godot и bash-скрипты ломаются от CRLF).
+* text=auto eol=lf
+# Бинарные ассеты — в Git LFS: модели, буферы glTF, текстуры, небо, звук, шрифты.
+# Текстовые .gltf, .tscn, .tres, .import остаются в обычном git (их удобно сравнивать).
+*.glb filter=lfs diff=lfs merge=lfs -text
+*.bin filter=lfs diff=lfs merge=lfs -text
+*.fbx filter=lfs diff=lfs merge=lfs -text
+*.obj filter=lfs diff=lfs merge=lfs -text
+*.blend filter=lfs diff=lfs merge=lfs -text
+*.png filter=lfs diff=lfs merge=lfs -text
+*.jpg filter=lfs diff=lfs merge=lfs -text
+*.jpeg filter=lfs diff=lfs merge=lfs -text
+*.webp filter=lfs diff=lfs merge=lfs -text
+*.ktx2 filter=lfs diff=lfs merge=lfs -text
+*.hdr filter=lfs diff=lfs merge=lfs -text
+*.exr filter=lfs diff=lfs merge=lfs -text
+*.wav filter=lfs diff=lfs merge=lfs -text
+*.ogg filter=lfs diff=lfs merge=lfs -text
+*.mp3 filter=lfs diff=lfs merge=lfs -text
+*.ttf filter=lfs diff=lfs merge=lfs -text
+*.otf filter=lfs diff=lfs merge=lfs -text
+# Аддоны — без LFS: должны работать в клоне без git-lfs. Бинарными они остаются (-text выше).
+# Сейчас в addons/ из LFS-типов попадают только png и ttf (GUT).
+game/addons/**/*.png -filter -diff -merge
+game/addons/**/*.ttf -filter -diff -merge
+# Собранные библиотеки GDExtension в git не попадают (см. .gitignore), но если попадут — бинарно.
+*.dll binary
+*.so binary
+*.dylib binary
+graphify-out/graph.json filter=lfs diff=lfs merge=lfs -text
+
+# Картинки страницы репозитория — обычными файлами, не через LFS
+.github/media/** -filter -diff -merge -text

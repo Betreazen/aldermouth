@@ -1,0 +1,52 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://app/mission_session.gd" id="1_session"]
+[ext_resource type="PackedScene" path="res://features/player/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://features/mission/mission_director.gd" id="3_mission"]
+[ext_resource type="Script" path="res://features/debug/stealth_debug_view.gd" id="4_debug"]
+[ext_resource type="Material" path="res://materials/debug_lines.tres" id="5_debug_material"]
+[ext_resource type="Script" path="res://core/event_router.gd" id="6_router"]
+[ext_resource type="Script" path="res://core/world_poses.gd" id="7_poses"]
+
+[node name="MissionSession" type="Node"]
+script = ExtResource("1_session")
+player_scene = ExtResource("2_player")
+traversal_geometry_mask = 1
+traversal_body_mask = 5
+
+[node name="WorldHost" type="WorldHost" parent="."]
+unique_name_in_owner = true
+process_physics_priority = -2
+vision_mask = 1
+hearing_mask = 1
+
+[node name="Mission" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("3_mission")
+
+[node name="World" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="DebugView" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+material_override = ExtResource("5_debug_material")
+cast_shadow = 0
+script = ExtResource("4_debug")
+calm_color = Color(0.5, 0.9, 0.5, 0.8)
+suspicious_color = Color(1, 0.85, 0.3, 0.9)
+alerted_color = Color(1, 0.25, 0.2, 1)
+searching_color = Color(1, 0.55, 0.2, 0.9)
+noise_color = Color(0.5, 0.75, 1, 0.9)
+noise_lifetime = 1.2
+segments = 32
+secondary_alpha = 0.45
+
+[node name="EventRouter" type="Node" parent="."]
+unique_name_in_owner = true
+process_physics_priority = -1
+script = ExtResource("6_router")
+
+[node name="WorldPoses" type="Node" parent="."]
+unique_name_in_owner = true
+process_physics_priority = -4
+script = ExtResource("7_poses")

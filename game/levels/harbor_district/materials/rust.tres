@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/shaders/world_block.gdshader" id="1_wmfxr"]
+[ext_resource type="Texture2D" path="res://assets/third_party/polyhaven/textures/rusty_metal_02/rusty_metal_02_diff_1k.jpg" id="2_yjejx"]
+[ext_resource type="Texture2D" path="res://assets/third_party/polyhaven/textures/rusty_metal_02/rusty_metal_02_arm_1k.jpg" id="3_8t5cu"]
+[ext_resource type="Texture2D" path="res://assets/third_party/polyhaven/textures/rusty_metal_02/rusty_metal_02_nor_gl_1k.jpg" id="4_8v0n0"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_wmfxr")
+shader_parameter/side_albedo = ExtResource("2_yjejx")
+shader_parameter/side_normal = ExtResource("4_8v0n0")
+shader_parameter/side_arm = ExtResource("3_8t5cu")
+shader_parameter/side_tint = Color(0.6, 0.5, 0.45, 1)
+shader_parameter/side_tile_size = 2.0
+shader_parameter/top_albedo = ExtResource("2_yjejx")
+shader_parameter/top_normal = ExtResource("4_8v0n0")
+shader_parameter/top_arm = ExtResource("3_8t5cu")
+shader_parameter/top_tint = Color(0.6, 0.5, 0.45, 1)
+shader_parameter/top_tile_size = 2.0
+shader_parameter/top_wetness = 0.1

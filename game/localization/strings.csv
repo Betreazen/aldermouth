@@ -1,0 +1,71 @@
+keys,en,ru
+HUD_OBJECTIVE_ELIMINATE,Eliminate the warden on the mansion terrace,Устраните смотрителя на террасе особняка
+HUD_OBJECTIVE_EXTRACT,Return to the extraction point at the south gate,Вернитесь к точке эвакуации у южных ворот
+HUD_PROMPT_TAKEDOWN,[LMB] kill · [V] knock out,[ЛКМ] убить · [V] оглушить
+HUD_PROMPT_CLIMB,[Space / W] Climb up   [Ctrl] Let go,[Пробел / W] Подтянуться   [Ctrl] Отпустить
+HUD_MISSION_COMPLETE,Mission complete,Миссия выполнена
+HUD_MISSION_FAILED_CAUGHT,You were caught,Вас схватили
+HUD_MISSION_FAILED_FALL,You fell to your death,Вы разбились
+HUD_RESTART_HINT,Press F9 to restart,"Нажмите F9, чтобы начать заново"
+HUD_FATAL_CONFIG,Game settings failed to load. See the log.,Не удалось загрузить настройки игры. Подробности в журнале.
+HUD_HELP,"WASD move · Shift sprint · Alt slow walk · Ctrl/C crouch (silent) · Space jump / climb · Hold RMB aim blink, release to blink · LMB kill · V knock out · F interact · Q/E lean · F3 debug · F9 restart · Esc free mouse","WASD — движение · Shift — бег · Alt — медленный шаг · Ctrl/C — присед (бесшумно) · Пробел — прыжок / забраться · Зажать ПКМ — прицел телепорта, отпустить — рывок · ЛКМ — убить · V — оглушить · F — взаимодействие · Q/E — выглянуть · F3 — отладка · F9 — заново · Esc — освободить мышь"
+HUD_PROMPT_TAKEDOWN_NOT_BEHIND,Takedown: get behind the target,Тихое убийство: зайдите со спины
+HUD_PROMPT_TAKEDOWN_ALERTED,Takedown: the target is alert,Тихое убийство: цель настороже
+HUD_PROMPT_TAKEDOWN_FROM_ABOVE,Takedown: drop onto the target,Тихое убийство: спрыгните на цель
+HUD_OBJECTIVE_ELIMINATE_HARBOR,Eliminate the harbourmaster on the lit terrace of the walled mansion,Устраните начальника порта на освещённой террасе особняка за стеной
+HUD_OBJECTIVE_EXTRACT_HARBOR,Return to the boat at the south pier,Вернитесь к лодке у южного пирса
+MISSION_TEST_POLYGON_TITLE,Test Grounds,Испытательный полигон
+MISSION_HARBOR_TITLE,Salt Harbour,Солёная гавань
+HUD_HELP_CONTROLS,"WASD move · Shift sprint · Alt slow walk · Ctrl/C crouch (silent), while sprinting — slide · Space jump / climb · Hold RMB aim blink, release to blink · LMB kill · V knock out · F interact · Q/E lean · F3 debug · F9 restart · Esc free mouse","WASD — движение · Shift — бег · Alt — медленный шаг · Ctrl/C — присед (бесшумно), на бегу — подкат · Пробел — прыжок / забраться · Зажать ПКМ — прицел телепорта, отпустить — рывок · ЛКМ — убить · V — оглушить · F — взаимодействие · Q/E — выглянуть · F3 — отладка · F9 — заново · Esc — освободить мышь"
+HUD_HELP_DEBUG,F6 reload tuning,F6 — перечитать настройки
+LEVEL_TEST_POLYGON,Test Grounds,Испытательный полигон
+MENU_TITLE,Main menu,Главное меню
+MENU_LEGACY_HARBOR,Old harbour (frozen),Старая гавань (заморожена)
+MENU_QUIT,Quit,Выход
+MENU_RESTART,Restart mission,Начать миссию заново
+MENU_TO_MAIN,To main menu,В главное меню
+FLOW_LOADING,Loading…,Загрузка…
+PAUSE_TITLE,Paused,Пауза
+PAUSE_RESUME,Resume,Продолжить
+SUMMARY_TITLE,Mission over,Миссия окончена
+LOAD_FAILED_TITLE,The level failed to load,Уровень не загрузился
+FLOW_FAIL_UNKNOWN_LEVEL,There is no such level: it has no data or no scene.,"Такого уровня нет: у него нет данных или сцены."
+FLOW_FAIL_SCENE,The level scene failed to load or is not a level.,"Сцена уровня не загрузилась или это не уровень."
+FLOW_FAIL_LEVEL_DATA,The level data is broken. See the log.,Данные уровня с ошибками. Подробности в журнале.
+FLOW_FAIL_WORLD,"The world rejected the level (guards, doors or mission). See the log.","Мир не принял уровень (охрана, двери или миссия). Подробности в журнале."
+FLOW_FAIL_UNKNOWN_CHALLENGE,There is no such challenge on this level.,На этом уровне нет такого испытания.
+CHALLENGE_I1_TITLE,Trial: the patrol's back,Испытание: спина патрульного
+CHALLENGE_I1_OBJECTIVE,Take down the plaza patrol from behind without being noticed,"Устраните патрульного площади со спины, не попавшись на глаза"
+CHALLENGE_I3_TITLE,Trial: roofs in four blinks,Испытание: крыши за четыре рывка
+CHALLENGE_I3_OBJECTIVE,Reach the roof of the house over the shed,Доберитесь до крыши дома через сарай
+CHALLENGE_SUCCESS,Trial passed,Испытание пройдено
+CHALLENGE_FAILED,Failed,Провал
+CHALLENGE_SCORE,Score: {score},Счёт: {score}
+CHALLENGE_TIME,Time: {time} s,Время: {time} с
+CHALLENGE_METRIC_BLINKS,Blinks: {value},Рывков: {value}
+CHALLENGE_METRIC_BLINKS_STAND,Blinks ending on feet: {value},Рывков на ноги: {value}
+CHALLENGE_METRIC_BLINKS_HANG,Blinks ending in a hang: {value},Рывков в вис: {value}
+CHALLENGE_METRIC_BLINKS_FALL,Blinks ending in a fall: {value},Рывков в падение: {value}
+CHALLENGE_METRIC_WASTED_PRESSES,Missed takedowns: {value},Промахов устранения: {value}
+CHALLENGE_METRIC_TAKEDOWNS,Takedowns: {value},Устранений: {value}
+CHALLENGE_END_COMPLETED,All goals done.,Все цели выполнены.
+CHALLENGE_END_TIME_UP,Time is up.,Время вышло.
+CHALLENGE_END_LIMIT_BLINKS,Too many blinks.,Слишком много рывков.
+CHALLENGE_END_LIMIT_WASTED_PRESSES,Too many missed takedowns.,Слишком много промахов устранения.
+CHALLENGE_END_LIMIT_TAKEDOWNS,Too many takedowns.,Слишком много устранений.
+CHALLENGE_END_AWARENESS_SUSPICIOUS,You were noticed.,Вас заметили.
+CHALLENGE_END_AWARENESS_ALERT,You were noticed: the alarm is up.,Вас заметили: поднята тревога.
+CHALLENGE_END_BLINK_STAND,The blink ended standing.,Рывок кончился на ногах.
+CHALLENGE_END_BLINK_HANG,The blink ended hanging.,Рывок кончился висом.
+CHALLENGE_END_BLINK_FALL,The blink ended in a fall.,Рывок кончился падением.
+CHALLENGE_END_FORBIDDEN_BLINK,Rule broken: blink.,Нарушен запрет: телепорт.
+CHALLENGE_END_FORBIDDEN_WASTED_PRESS,Rule broken: missed takedown.,Нарушен запрет: промах устранения.
+CHALLENGE_END_FORBIDDEN_TAKEDOWN,Rule broken: takedown.,Нарушен запрет: устранение.
+CHALLENGE_END_LANDED_LOW,You came back down to the ground.,Вы снова оказались на земле.
+CHALLENGE_END_CAUGHT,You were caught.,Вас схватили.
+CHALLENGE_END_FELL_TO_DEATH,You fell to your death.,Вы разбились.
+HUD_HINT_LOWER_TO_HANG,[Ctrl + S] back to the edge — hang,[Ctrl + S] спиной к краю — повиснуть
+HUD_PROMPT_DOOR_OPEN,[F] Open,[F] Открыть
+HUD_PROMPT_DOOR_CLOSE,[F] Close,[F] Закрыть
+HUD_PROMPT_DOOR_LOCKED,Locked,Заперто
+HUD_PROMPT_DOOR_BLOCKED,Something is in the way,Мешает

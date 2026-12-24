@@ -1,0 +1,81 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://features/player/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://features/player/first_person_camera.gd" id="2_head"]
+[ext_resource type="Script" path="res://features/player/blink_ability.gd" id="3_blink"]
+[ext_resource type="Script" path="res://features/player/takedown_ability.gd" id="4_takedown"]
+[ext_resource type="Script" path="res://features/player/blink_marker.gd" id="5_marker"]
+[ext_resource type="Script" path="res://core/perception_points.gd" id="6_points"]
+
+[sub_resource type="CylinderShape3D" id="body_shape"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="SphereMesh" id="marker_mesh"]
+radius = 0.22
+height = 0.44
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="marker_material"]
+transparency = 1
+no_depth_test = true
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.7)
+
+[node name="Player" type="CharacterBody3D"]
+process_physics_priority = -3
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_player")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("body_shape")
+
+[node name="Head" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
+script = ExtResource("2_head")
+
+[node name="Lean" type="Node3D" parent="Head"]
+unique_name_in_owner = true
+
+[node name="Camera" type="Camera3D" parent="Head/Lean"]
+top_level = true
+physics_interpolation_mode = 2
+unique_name_in_owner = true
+current = true
+near = 0.05
+
+[node name="Target" type="Node3D" parent="."]
+script = ExtResource("6_points")
+unique_name_in_owner = true
+profile = &"player"
+
+[node name="Head" type="Node3D" parent="Target"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
+
+[node name="Chest" type="Node3D" parent="Target"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="Feet" type="Node3D" parent="Target"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+
+[node name="Blink" type="Node" parent="." node_paths=PackedStringArray("marker")]
+unique_name_in_owner = true
+script = ExtResource("3_blink")
+marker = NodePath("../BlinkMarker")
+
+[node name="Takedown" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("4_takedown")
+
+[node name="BlinkMarker" type="MeshInstance3D" parent="."]
+mesh = SubResource("marker_mesh")
+material_override = SubResource("marker_material")
+script = ExtResource("5_marker")
+stand_color = Color(0.55, 0.85, 1, 0.75)
+hang_color = Color(1, 0.8, 0.35, 0.75)
+fall_color = Color(1, 0.4, 0.35, 0.6)

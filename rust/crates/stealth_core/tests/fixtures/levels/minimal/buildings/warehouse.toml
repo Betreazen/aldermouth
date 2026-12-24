@@ -1,0 +1,96 @@
+# Двухэтажный склад: зал с галереей, чердак, проём тали, дверь с ключом, окно с пожарной лестницей.
+id = "warehouse"
+enterable = true
+footprint = { min = [0.0, 0.0], max = [10.0, 8.0] }
+ground = 0.0
+interior = "res://levels/minimal/interiors/warehouse.tscn"
+shell = { style = "warehouse", material = "brick", wall_thickness = 0.5 }
+roof = { kind = "flat", height = 7.5, surface = "slate" }
+water = []
+dormers = []
+
+[[levels]]
+index = 1
+elevation = 0.0
+height = 4.0
+
+[[levels]]
+index = 2
+elevation = 4.0
+height = 3.5
+
+[[entrances]]
+id = "warehouse.v1"
+kind = "door"
+level = 1
+side = "south"
+base = [5.0, 0.0, 8.0]
+size = [2.0, 2.4]
+leads_to = "warehouse.hall"
+door = "warehouse.d1"
+
+[[entrances]]
+id = "warehouse.v2"
+kind = "window"
+level = 2
+side = "north"
+base = [5.0, 5.0, 0.0]
+size = [1.0, 1.3]
+leads_to = "warehouse.loft"
+
+[[doors]]
+id = "warehouse.d1"
+base = [5.0, 0.0, 8.0]
+size = [2.0, 2.4]
+facing = "south"
+key = "k1"
+
+[[rooms]]
+id = "warehouse.hall"
+level = 1
+floor_y = 0.0
+rect = { min = [0.0, 0.0], max = [10.0, 8.0] }
+surface = "stone"
+
+[[rooms]]
+id = "warehouse.gallery"
+level = 1
+floor_y = 2.5
+rect = { min = [0.0, 0.0], max = [3.0, 8.0] }
+surface = "wood"
+
+[[rooms]]
+id = "warehouse.loft"
+level = 2
+floor_y = 4.0
+rect = { min = [0.0, 0.0], max = [10.0, 8.0] }
+surface = "wood"
+
+[[voids]]
+id = "warehouse.hoist"
+rect = { min = [6.0, 2.0], max = [8.0, 4.0] }
+from_level = 1
+to_level = 2
+
+[[stairs]]
+id = "warehouse.s1"
+kind = "open"
+from_level = 1
+to_level = 2
+bottom = [9.0, 0.0, 1.0]
+top = [9.0, 4.0, 5.0]
+
+[[ladders]]
+id = "warehouse.l1"
+kind = "fire_escape"
+bottom = [5.0, 0.0, -0.5]
+top = [5.0, 7.5, -0.5]
+facing = "north"
+surface = "metal"
+landings = ["warehouse.v2"]
+
+[[blocks]]
+id = "warehouse.canopy"
+min = [4.0, 3.0, 8.0]
+max = [6.0, 3.2, 9.5]
+surface = "wood"

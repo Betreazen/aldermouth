@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/shaders/generated_prop.gdshader" id="1_y77ha"]
+[ext_resource type="Texture2D" path="res://assets/generated/higgsfield/barrels/hf_barrels_diffuse.jpg" id="2_v3h5i"]
+[ext_resource type="Texture2D" path="res://assets/generated/higgsfield/barrels/hf_barrels_normal.jpg" id="3_bwhjq"]
+[ext_resource type="Texture2D" path="res://assets/generated/higgsfield/barrels/hf_barrels_orm.jpg" id="4_vtjxc"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_y77ha")
+shader_parameter/albedo_texture = ExtResource("2_v3h5i")
+shader_parameter/orm_texture = ExtResource("4_vtjxc")
+shader_parameter/normal_texture = ExtResource("3_bwhjq")
+shader_parameter/albedo_boost = 2.0
+shader_parameter/metallic_scale = 1.0
+shader_parameter/roughness_bias = 0.0

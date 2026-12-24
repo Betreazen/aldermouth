@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/shaders/generated_prop.gdshader" id="1_lig4c"]
+[ext_resource type="Texture2D" path="res://assets/generated/higgsfield/crates/hf_crates_diffuse.jpg" id="2_phed6"]
+[ext_resource type="Texture2D" path="res://assets/generated/higgsfield/crates/hf_crates_normal.jpg" id="3_0kamf"]
+[ext_resource type="Texture2D" path="res://assets/generated/higgsfield/crates/hf_crates_orm.jpg" id="4_figgd"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_lig4c")
+shader_parameter/albedo_texture = ExtResource("2_phed6")
+shader_parameter/orm_texture = ExtResource("4_figgd")
+shader_parameter/normal_texture = ExtResource("3_0kamf")
+shader_parameter/albedo_boost = 1.9
+shader_parameter/metallic_scale = 1.0
+shader_parameter/roughness_bias = 0.0

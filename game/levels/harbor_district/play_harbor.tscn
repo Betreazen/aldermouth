@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://main.tscn" id="1_main"]
+[ext_resource type="PackedScene" path="res://levels/harbor_district/harbor_district.tscn" id="2_level"]
+[ext_resource type="Resource" path="res://levels/harbor_district/harbor_mission.tres" id="3_mission"]
+
+[node name="PlayHarbor" instance=ExtResource("1_main")]
+level_scene = ExtResource("2_level")
+
+[node name="Mission" parent="." index="1"]
+definition = ExtResource("3_mission")

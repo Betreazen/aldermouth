@@ -1,0 +1,14 @@
+# Миссия новой гавани `harbor`. Цели «устранить» и «забрать книгу» появятся вместе с
+# расстановкой: им нужны id цели и предмета. Старая `harbor_district` идёт своим ресурсом
+# `harbor_mission.tres` до Б11 («Переходное состояние»).
+id = "harbor_main"
+title = "MISSION_HARBOR_TITLE"
+triggers = []
+
+[[objectives]]
+id = "extract"
+title = "HUD_OBJECTIVE_EXTRACT_HARBOR"
+kind = "reach"
+required = true
+requires = []
+area = "extraction"

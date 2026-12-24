@@ -1,0 +1,9 @@
+# Происхождение группы ассетов. Действует на все файлы этой папки и вложенных,
+# пока ниже не встретится свой PROVENANCE.toml. Формат и проверка — tools/check_provenance.sh.
+
+source = "свой, процедурно"
+author = "Betreazen"
+license = "proprietary-own"
+date = "2026-12-15"
+ai_generated = false
+note = "Карта крупной вариации (KF_Macro_rgba), слой грязи (KF_Grime_*) и атлас декалей (KF_Decals_*) набора фасадов v2 построены процедурно из шума скриптом tools/blender/facade_kit/kit_lib/wear.py (run_locked.sh textures2) по параметрам kit2_params.json → wear. Ни исходных фото, ни чужих изображений на входе нет."

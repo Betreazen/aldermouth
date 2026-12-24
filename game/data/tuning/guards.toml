@@ -1,0 +1,61 @@
+# Охрана. Архетип связывает профиль восприятия (perception.toml) и профиль поведения.
+# Сцена охранника выбирает архетип по имени.
+# hood — капюшон на голове: цель отличается от охраны силуэтом, у неё голова открыта. Ядро
+# признак не читает, его берёт визуал охранника; значение из данных главнее `show_hood` в сцене.
+
+[archetypes.guard]
+perception = "guard"
+behaviour = "guard"
+hood = true
+
+[archetypes.noble]
+perception = "noble"
+behaviour = "noble"
+hood = false
+
+[behaviours.guard]
+patrol_speed = 1.5
+investigate_speed = 1.6
+search_speed = 2.6
+chase_speed = 5.8             # медленнее бега игрока: от погони можно уйти
+turn_speed_deg = 300.0        # патруль и погоня
+hear_turn_delay = 0.5         # услышав звук, стоит столько, не поворачиваясь (часть reaction_delay)
+alert_turn_speed_deg = 110.0  # поворот на звук и при проверке
+reaction_delay = 1.2          # замирает и смотрит, прежде чем пойти проверять
+investigate_look_time = 4.0
+search_point_count = 4
+search_radius = 7.0
+search_point_wait = 1.6
+catch_distance = 1.4
+shout_cooldown = 6.0
+arrive_distance = 0.5
+
+[behaviours.noble]
+patrol_speed = 1.1
+investigate_speed = 1.4
+search_speed = 2.0
+chase_speed = 3.5
+turn_speed_deg = 200.0
+hear_turn_delay = 0.6
+alert_turn_speed_deg = 90.0
+reaction_delay = 1.4
+investigate_look_time = 3.0
+search_point_count = 2
+search_radius = 4.0
+search_point_wait = 2.0
+catch_distance = 1.0
+shout_cooldown = 4.0
+arrive_distance = 0.5
+
+[navigation]
+# Агент охраны для навмеша уровня: сборщик запекает с этими числами — от радиуса и роста
+# зависит, где проходит навмеш; NavigationAgent3D охранника получает те же радиус и рост (путь он берёт
+# из навмеша). Ячейка совпадает с картой навигации проекта (0,25); радиус и
+# рост кратны ячейке (проверяет ядро), иначе запекание округлит их вверх (как было: 0,5 и 2,0 у навмеша
+# demo_district).
+cell_size = 0.25
+cell_height = 0.25
+agent_radius = 0.5            # радиус капсулы охранника 0,35 + зазор, кратно ячейке
+agent_height = 2.0            # рост охранника 1,8, кратно ячейке по высоте
+agent_max_climb = 0.25        # ступень лестниц и бордюров, на которую шагает охрана
+agent_max_slope_deg = 45.0    # пандусы и лестницы-пандусы интерьеров

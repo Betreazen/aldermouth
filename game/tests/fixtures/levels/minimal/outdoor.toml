@@ -1,0 +1,46 @@
+ladders = []
+
+# Ступени к верху стены: 8 по 0,5 (0 → 4), площадка 0,5.
+[[stairs]]
+id = "wall_steps"
+kind = "steps"
+bottom = [16.0, 0.0, 0.0]
+top = [20.0, 4.0, 0.0]
+width = 1.5
+step_count = 8
+
+[[zones]]
+id = "street"
+rect = { min = [-20.0, -20.0], max = [30.0, 30.0] }
+elevation = 0.0
+surface = "stone"
+kind = "street"
+support = "solid"
+
+[[zones]]
+id = "wall_top"
+rect = { min = [20.0, -20.0], max = [21.0, 30.0] }
+elevation = 4.0
+surface = "stone"
+kind = "wall"
+support = "solid"
+
+[[blocks]]
+id = "crate"
+min = [12.0, 0.0, 12.0]
+max = [13.0, 1.0, 13.0]
+surface = "wood"
+
+[[water]]
+id = "canal"
+rect = { min = [-20.0, 20.0], max = [-10.0, 30.0] }
+surface_y = -1.0
+depth = 1.5
+exits = [[-10.0, 0.0, 25.0]]
+
+[[hatches]]
+id = "drain"
+position = [2.0, 0.0, -2.0]
+size = [0.9, 0.9]
+leads_to = "warehouse.hall"
+locked = "k1"

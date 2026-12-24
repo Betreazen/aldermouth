@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/mission/extraction_zone.gd" id="1_extraction"]
+[ext_resource type="Material" path="res://materials/beacon.tres" id="2_beacon"]
+
+[sub_resource type="CylinderMesh" id="beacon_mesh"]
+top_radius = 0.12
+bottom_radius = 0.12
+height = 3.0
+
+[node name="Extraction" type="Area3D" node_paths=PackedStringArray("beacon")]
+collision_layer = 16
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_extraction")
+beacon = NodePath("Beacon")
+
+[node name="Beacon" type="Node3D" parent="."]
+
+[node name="Pillar" type="MeshInstance3D" parent="Beacon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("beacon_mesh")
+material_override = ExtResource("2_beacon")
+
+[node name="Light" type="OmniLight3D" parent="Beacon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
+light_color = Color(1, 0.8, 0.45, 1)
+light_energy = 2.5
+omni_range = 9.0

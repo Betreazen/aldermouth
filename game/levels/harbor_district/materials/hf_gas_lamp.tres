@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/shaders/generated_prop.gdshader" id="1_rp7ar"]
+[ext_resource type="Texture2D" path="res://assets/generated/higgsfield/gas_lamp/hf_gas_lamp_diffuse.jpg" id="2_6rhxw"]
+[ext_resource type="Texture2D" path="res://assets/generated/higgsfield/gas_lamp/hf_gas_lamp_normal.jpg" id="3_148c2"]
+[ext_resource type="Texture2D" path="res://assets/generated/higgsfield/gas_lamp/hf_gas_lamp_orm.jpg" id="4_1q2a5"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_rp7ar")
+shader_parameter/albedo_texture = ExtResource("2_6rhxw")
+shader_parameter/orm_texture = ExtResource("4_1q2a5")
+shader_parameter/normal_texture = ExtResource("3_148c2")
+shader_parameter/albedo_boost = 2.0
+shader_parameter/metallic_scale = 0.35
+shader_parameter/roughness_bias = 0.0
+shader_parameter/glow_color = Color(1, 0.68, 0.38, 1)
+shader_parameter/glow_energy = 6.0
+shader_parameter/glow_height = Vector2(2.45, 3.1)
+shader_parameter/glow_threshold = 0.35

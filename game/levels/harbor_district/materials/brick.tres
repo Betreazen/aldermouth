@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/shaders/world_block.gdshader" id="1_awrpx"]
+[ext_resource type="Texture2D" path="res://assets/third_party/polyhaven/textures/factory_brick/factory_brick_diff_2k.jpg" id="2_mbfih"]
+[ext_resource type="Texture2D" path="res://assets/third_party/polyhaven/textures/factory_brick/factory_brick_arm_2k.jpg" id="3_wax15"]
+[ext_resource type="Texture2D" path="res://assets/third_party/polyhaven/textures/factory_brick/factory_brick_nor_gl_2k.jpg" id="4_68nyp"]
+[ext_resource type="Texture2D" path="res://assets/third_party/polyhaven/textures/roof_slates_02/roof_slates_02_diff_1k.jpg" id="5_5bv4s"]
+[ext_resource type="Texture2D" path="res://assets/third_party/polyhaven/textures/roof_slates_02/roof_slates_02_arm_1k.jpg" id="6_dtaw1"]
+[ext_resource type="Texture2D" path="res://assets/third_party/polyhaven/textures/roof_slates_02/roof_slates_02_nor_gl_1k.jpg" id="7_5atqg"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_awrpx")
+shader_parameter/side_albedo = ExtResource("2_mbfih")
+shader_parameter/side_normal = ExtResource("4_68nyp")
+shader_parameter/side_arm = ExtResource("3_wax15")
+shader_parameter/side_tint = Color(0.72, 0.6, 0.55, 1)
+shader_parameter/side_tile_size = 3.0
+shader_parameter/top_albedo = ExtResource("5_5bv4s")
+shader_parameter/top_normal = ExtResource("7_5atqg")
+shader_parameter/top_arm = ExtResource("6_dtaw1")
+shader_parameter/top_tint = Color(0.55, 0.6, 0.7, 1)
+shader_parameter/top_tile_size = 2.5
+shader_parameter/top_wetness = 0.2

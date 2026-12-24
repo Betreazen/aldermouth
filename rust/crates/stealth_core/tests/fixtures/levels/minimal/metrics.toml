@@ -1,0 +1,38 @@
+isovist_step = 0.5
+isovist_range = 20.0
+isovist_fov_deg = 90.0
+probe_points = 8
+
+# Пороги определений метрик.
+[params]
+above_street = 2.5          # М2: «выше улицы» — выше ground больше чем на столько, м
+same_height = 2.0           # М9: крыши «одной высоты» — разница не больше, м
+roof_gap_near = 3.0         # М9: доля разрывов не шире этого (коридор)
+roof_gap_far = 12.0         # М9: доля разрывов шире этого (коридор)
+cover_reach = 1.0           # М21–М22: клетка «у укрытия» — укрытие не дальше, м
+ambush_height = [2.0, 4.0]  # М24: засада выше точки патруля на столько, м
+ambush_reach = 2.0          # М24: и не дальше по горизонтали, м
+
+# Допуски проверок уровня: навмеш над полом на высоту ячейки, пол интерьера ±0,05.
+[checks]
+navmesh_distance = 0.75
+floor_height = 0.05
+route_reach = 0.5
+jamb_probe = 0.1
+nav_ready_frames = 60
+hang_samples = 8
+blink_aim_steps = 8
+sample_fractions = [0.25, 0.5, 0.75]
+
+[[corridors]]
+metric = "m6"
+min = 2.0
+max = 6.0
+
+# Точка замера кадра: ступни игрока, рысканье и наклон взгляда.
+[[perf_points]]
+id = "street"
+position = [0.0, 0.0, 10.0]
+yaw_deg = 0.0
+pitch_deg = 0.0
+label = "улица"

@@ -1,0 +1,8 @@
+Ground094C (1K-JPG) — ambientCG, https://ambientcg.com/a/Ground094C
+License: Creative Commons CC0 1.0 Universal (public domain dedication)
+https://creativecommons.org/publicdomain/zero/1.0/
+From https://docs.ambientcg.com/license/ (checked 2026-12-14):
+"All ambientCG assets are provided under the Creative Commons CC0 1.0 Universal License."
+"You can copy, modify, distribute and perform the assets, even for commercial purposes, all without asking permission."
+"You don't need to give credit" (credit appreciated: "Contains assets from ambientCG.com, licensed under CC0 1.0 Universal.")
+Pruned on download: .blend, .usdc, .mtlx, NormalDX, Displacement, Godot .tres (it referenced the removed displacement map).

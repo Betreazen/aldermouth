@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/shaders/generated_prop.gdshader" id="1_utk2t"]
+[ext_resource type="Texture2D" path="res://assets/generated/higgsfield/bollard/hf_bollard_diffuse.jpg" id="2_57i5m"]
+[ext_resource type="Texture2D" path="res://assets/generated/higgsfield/bollard/hf_bollard_normal.jpg" id="3_qtjum"]
+[ext_resource type="Texture2D" path="res://assets/generated/higgsfield/bollard/hf_bollard_orm.jpg" id="4_nr2bq"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_utk2t")
+shader_parameter/albedo_texture = ExtResource("2_57i5m")
+shader_parameter/orm_texture = ExtResource("4_nr2bq")
+shader_parameter/normal_texture = ExtResource("3_qtjum")
+shader_parameter/albedo_boost = 2.2
+shader_parameter/metallic_scale = 1.0
+shader_parameter/roughness_bias = -0.1

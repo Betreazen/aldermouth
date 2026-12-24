@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://app/app.gd" id="1_app"]
+[ext_resource type="Script" path="res://app/scene_flow.gd" id="2_flow"]
+[ext_resource type="Script" path="res://app/game_services.gd" id="3_services"]
+[ext_resource type="PackedScene" path="res://ui/menus/main_menu.tscn" id="4_menu"]
+[ext_resource type="PackedScene" path="res://ui/menus/loading_screen.tscn" id="5_loading"]
+[ext_resource type="PackedScene" path="res://ui/menus/pause_menu.tscn" id="6_pause"]
+[ext_resource type="PackedScene" path="res://ui/menus/mission_summary.tscn" id="7_summary"]
+[ext_resource type="PackedScene" path="res://ui/menus/load_failed_screen.tscn" id="8_failed"]
+
+[node name="App" type="Node"]
+process_mode = 3
+script = ExtResource("1_app")
+
+[node name="SceneFlow" type="Node" parent="." node_paths=PackedStringArray("services", "ui_root", "world_slot", "main_menu", "loading_screen", "pause_menu", "summary", "load_failed")]
+unique_name_in_owner = true
+script = ExtResource("2_flow")
+services = NodePath("../GameServices")
+ui_root = NodePath("../UiRoot")
+world_slot = NodePath("../WorldSlot")
+main_menu = NodePath("../UiRoot/MainMenu")
+loading_screen = NodePath("../UiRoot/LoadingScreen")
+pause_menu = NodePath("../UiRoot/PauseMenu")
+summary = NodePath("../UiRoot/MissionSummary")
+load_failed = NodePath("../UiRoot/LoadFailedScreen")
+
+[node name="GameServices" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("3_services")
+
+[node name="UiRoot" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+layer = 10
+
+[node name="MainMenu" parent="UiRoot" instance=ExtResource("4_menu")]
+visible = false
+
+[node name="LoadingScreen" parent="UiRoot" instance=ExtResource("5_loading")]
+visible = false
+
+[node name="PauseMenu" parent="UiRoot" instance=ExtResource("6_pause")]
+visible = false
+
+[node name="MissionSummary" parent="UiRoot" instance=ExtResource("7_summary")]
+visible = false
+
+[node name="LoadFailedScreen" parent="UiRoot" instance=ExtResource("8_failed")]
+visible = false
+
+[node name="WorldSlot" type="Node" parent="."]
+unique_name_in_owner = true
+process_mode = 1

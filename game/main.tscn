@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://app/mission_session.tscn" id="1_session"]
+[ext_resource type="Script" path="res://main.gd" id="2_main"]
+[ext_resource type="PackedScene" path="res://levels/test_polygon/test_polygon.tscn" id="3_level"]
+[ext_resource type="PackedScene" path="res://ui/hud/hud.tscn" id="4_hud"]
+
+[node name="Main" instance=ExtResource("1_session")]
+script = ExtResource("2_main")
+level_scene = ExtResource("3_level")
+
+[node name="Hud" parent="." instance=ExtResource("4_hud")]
+unique_name_in_owner = true

@@ -1,0 +1,20 @@
+{
+  "_doc": "Цели стиля фасадов (ориентир). Классы — имена подпапок проверки. Полосы — длина волны в текселях при 512 тексель/м.",
+  "density": {"target_px_per_m": 512, "architecture": [420, 880], "roof": [256, 320], "decal": [600, 1000],
+              "_doc_kinds": "Вид плотности материала для art_check.py --manifest; материалы вне списка — default_kind.",
+              "kinds": {"KF_Slate_Warm": "roof", "KF_Decals": "decal"}, "default_kind": "architecture"},
+  "spectrum": {"slope": [-2.5, -2.0], "big_band": "128-512", "fine_band": "2-8"},
+  "classes": {
+    "brick":   {"L": [35, 50], "chroma": [8, 18], "hue": [55, 80], "contrast": [12, 32], "big": [0.45, 0.65], "fine_max": 0.03},
+    "plaster": {"L": [35, 55], "chroma": [3, 10], "hue": [75, 95], "contrast": [10, 35], "big": [0.55, 0.75], "fine_max": 0.02},
+    "stone":   {"L": [42, 52], "chroma": [5, 12], "hue": [75, 92], "contrast": [8, 30],  "big": [0.55, 0.75], "fine_max": 0.02},
+    "wood":    {"L": [25, 42], "chroma": [6, 18], "hue": [60, 78], "contrast": [10, 40], "big": [0.55, 0.75], "fine_max": 0.02},
+    "roof":    {"L": [32, 42], "chroma": [3, 9],  "hue": [70, 90], "contrast": [8, 26],  "big": [0.55, 0.75], "fine_max": 0.02},
+    "metal":   {"L": [25, 42], "chroma": [3, 12], "hue": [60, 85], "contrast": [12, 45], "big": [0.50, 0.75], "fine_max": 0.02},
+    "wear":    {"L": [20, 40], "chroma": [3, 10], "hue": [60, 90], "contrast": [8, 30],  "big": [0.55, 0.75], "fine_max": 0.02},
+    "glass":   {"L": [15, 45], "chroma": [0, 8]},
+    "decal":   {"L": [30, 70], "chroma": [0, 12], "hue": [60, 95], "alpha_only": true}
+  },
+  "composite": {"big": [0.55, 0.70], "fine_max": 0.02},
+  "quarter": {"L": [34, 42], "chroma": [6, 10], "contrast": [18, 28]}
+}

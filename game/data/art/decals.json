@@ -1,0 +1,170 @@
+{
+ "_doc": "Атлас декалей фасадов. Генерирует tools/blender/facade_kit/kit_lib/wear.py (run_locked.sh textures2), руками не править. rect_px — [x, y, w, h] в px атласа цвета и нормалей, строки сверху; ORM — тот же атлас в orm_px. Рамка pad_px внутри прямоугольника пустая.",
+ "atlas_px": 2048,
+ "orm_px": 1024,
+ "px_per_m": 768,
+ "pad_px": 4,
+ "textures": {
+  "albedo": "res://assets/kit_facade/textures/procedural/KF_Decals_albedo.png",
+  "normal": "res://assets/kit_facade/textures/procedural/KF_Decals_normal.png",
+  "orm": "res://assets/kit_facade/textures/procedural/KF_Decals_orm.png"
+ },
+ "decals": {
+  "soot_window": {
+   "kind": "soot",
+   "rect_px": [
+    0,
+    0,
+    768,
+    922
+   ],
+   "size_m": [
+    1.0,
+    1.2
+   ]
+  },
+  "rust_drip": {
+   "kind": "drip",
+   "rect_px": [
+    768,
+    0,
+    230,
+    922
+   ],
+   "size_m": [
+    0.3,
+    1.2
+   ]
+  },
+  "crack": {
+   "kind": "crack",
+   "rect_px": [
+    998,
+    0,
+    461,
+    461
+   ],
+   "size_m": [
+    0.6,
+    0.6
+   ]
+  },
+  "plaster_spall": {
+   "kind": "spall",
+   "rect_px": [
+    1459,
+    0,
+    576,
+    461
+   ],
+   "size_m": [
+    0.75,
+    0.6
+   ]
+  },
+  "crack_2": {
+   "kind": "crack",
+   "rect_px": [
+    998,
+    461,
+    461,
+    461
+   ],
+   "size_m": [
+    0.6,
+    0.6
+   ]
+  },
+  "plaster_spall_2": {
+   "kind": "spall",
+   "rect_px": [
+    1459,
+    461,
+    576,
+    461
+   ],
+   "size_m": [
+    0.75,
+    0.6
+   ]
+  },
+  "damp_base": {
+   "kind": "damp",
+   "rect_px": [
+    0,
+    922,
+    1152,
+    461
+   ],
+   "size_m": [
+    1.5,
+    0.6
+   ]
+  },
+  "moss_base": {
+   "kind": "moss",
+   "rect_px": [
+    1152,
+    922,
+    768,
+    307
+   ],
+   "size_m": [
+    1.0,
+    0.4
+   ]
+  },
+  "moss_base_2": {
+   "kind": "moss",
+   "rect_px": [
+    1152,
+    1229,
+    768,
+    307
+   ],
+   "size_m": [
+    1.0,
+    0.4
+   ]
+  },
+  "damp_base_2": {
+   "kind": "damp",
+   "rect_px": [
+    0,
+    1383,
+    1152,
+    461
+   ],
+   "size_m": [
+    1.5,
+    0.6
+   ]
+  },
+  "soot_small": {
+   "kind": "soot",
+   "rect_px": [
+    1152,
+    1536,
+    461,
+    461
+   ],
+   "size_m": [
+    0.6,
+    0.6
+   ]
+  },
+  "rust_drip_short": {
+   "kind": "drip",
+   "rect_px": [
+    1613,
+    1536,
+    230,
+    461
+   ],
+   "size_m": [
+    0.3,
+    0.6
+   ]
+  }
+ }
+}

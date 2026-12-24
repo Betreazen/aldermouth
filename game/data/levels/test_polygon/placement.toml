@@ -1,0 +1,216 @@
+# Расстановка полигона: пост во дворе, патруль площади, патруль дома по этажам через запертую дверь
+# (с ключом), цель на террасе с укрытием в кабинете, колокол с подкреплением, предметы, механизм,
+# маскировка прибоем, место пряток. Расставляется при запуске.
+
+# Пост во дворе лицом на север: за стеной обзора (sight_wall) его не видно; со спины — подход.
+[[guards]]
+id = "yard_post"
+archetype = "guard"
+zone = "west_yard"
+kind = "post"
+conversations = ["CONV_TEST_POLYGON"]
+points = [{ position = [-20.0, 0.0, -21.0], wait = 0.0, facing = [0.0, -1.0] }]
+
+[[guards]]
+id = "street_patrol"
+archetype = "guard"
+zone = "plaza"
+kind = "patrol"
+conversations = ["CONV_TEST_POLYGON"]
+points = [
+    { position = [12.0, 0.0, 2.0], wait = 2.0 },
+    { position = [32.0, 0.0, 2.0], wait = 2.0 },
+]
+
+# Патруль дома: зал → площадка этажа 2 → гостиная через запертую дверь d2 (ключ k_parlor на поясе).
+[[guards]]
+id = "house_patrol"
+archetype = "guard"
+room = "test_house.hall"
+kind = "patrol"
+carries_key = "k_parlor"
+conversations = []
+points = [
+    { position = [4.0, 0.0, -21.0], wait = 2.0 },
+    { position = [8.0, 4.5, -20.0], wait = 2.0 },
+    { position = [15.0, 0.0, -28.0], wait = 3.0, facing = [-1.0, 0.0] },
+]
+
+
+# Патруль крыши для приёмки: линия в 3 м от западной кромки (x 51), поворот к кромке на 1,75 м
+# (x 49,75) лицом на запад — оттуда видна голова висящего (полоса ≈ 1,5 м; точка годится и для
+# 1,2–2,4). Петля 13 м.
+[[guards]]
+id = "t39_roof_patrol"
+archetype = "guard"
+zone = "t39_roof"
+kind = "patrol"
+conversations = []
+points = [
+    { position = [51.0, 6.0, -26.0], wait = 1.0 },
+    { position = [49.75, 6.0, -23.0], wait = 3.0, facing = [-1.0, 0.0] },
+    { position = [51.0, 6.0, -20.0], wait = 1.0 },
+]
+
+# Метрический квартал: патруль улицы 16 м (патрули 10–20 м) и пост во дворе под лампой (посты
+# у света в 1,5 раза чаще среднего — по сводке читаемости).
+[[guards]]
+id = "mq_street_patrol"
+archetype = "guard"
+zone = "mq_street"
+kind = "patrol"
+conversations = []
+points = [
+    { position = [-9.5, 0.0, -76.0], wait = 2.0 },
+    { position = [-9.5, 0.0, -60.0], wait = 2.0 },
+]
+
+[[guards]]
+id = "mq_yard_post"
+archetype = "guard"
+zone = "mq_yard"
+kind = "post"
+conversations = []
+points = [{ position = [2.5, 0.0, -61.0], wait = 0.0, facing = [-1.0, 0.0] }]
+
+# Наполнение квартала: ещё четверо — до ≈ 3 охранников на 1000 м² (М14). Все смотрят внутрь квартала и
+# стоят дальше 10 м от трассы И3 и от крыши; И1 (площадь, z 2) отсюда не видно.
+# Пост у входа в квартал под фонарём (освещённый пятачок), лицом на север, в улицу.
+[[guards]]
+id = "mq_square_post"
+archetype = "guard"
+zone = "mq_square"
+kind = "post"
+conversations = []
+points = [{ position = [-10.0, 0.0, -43.0], wait = 0.0, facing = [0.0, -1.0] }]
+
+# Пост в заднем проулке без света — полутьма.
+[[guards]]
+id = "mq_back_lane_post"
+archetype = "guard"
+zone = "mq_back_lane"
+kind = "post"
+conversations = []
+points = [{ position = [5.75, 0.0, -56.0], wait = 0.0, facing = [0.0, -1.0] }]
+
+# Патруль двора 8,6 м по диагонали двора.
+[[guards]]
+id = "mq_yard_patrol"
+archetype = "guard"
+zone = "mq_yard"
+kind = "patrol"
+conversations = []
+points = [
+    { position = [-5.0, 0.0, -62.0], wait = 2.0 },
+    { position = [2.0, 0.0, -57.0], wait = 2.0 },
+]
+
+# Патруль задворок к западу от квартала, 15 м.
+[[guards]]
+id = "mq_west_patrol"
+archetype = "guard"
+zone = "mq_west_yard"
+kind = "patrol"
+conversations = []
+points = [
+    { position = [-31.0, 0.0, -76.0], wait = 2.0 },
+    { position = [-31.0, 0.0, -61.0], wait = 2.0 },
+]
+# Цель миссии на террасе; при тревоге бежит в кабинет и запирается ключом k_study.
+[[guards]]
+id = "overseer"
+archetype = "noble"
+zone = "terrace"
+kind = "post"
+carries_key = "k_study"
+conversations = []
+refuge = "study_refuge"
+points = [{ position = [41.0, 3.0, 3.0], wait = 0.0, facing = [0.0, 1.0] }]
+
+[[bells]]
+id = "plaza_bell"
+position = [20.0, 0.0, 10.0]
+runner_zones = ["plaza"]
+reinforcements = [{ archetype = "guard", spawn = [50.0, 0.0, 20.0], count = 1, task = "search" }]
+
+[[search_points]]
+id = "fire_escape_foot"
+zone = "east_yard"
+position = [20.5, 0.0, -19.5]
+roof_access = true
+
+[[search_points]]
+id = "cellar_middle"
+room = "test_house.cellar"
+position = [8.0, -3.0, -25.0]
+roof_access = false
+
+[[conversations]]
+id = "CONV_TEST_POLYGON"
+speakers = ["yard_post", "street_patrol"]
+meet_point = [-10.0, 0.0, -14.0]
+hear_radius = 6.0
+
+[[checkpoints]]
+id = "house_entered"
+areas = [{ min = [0.0, 0.0, -32.0], max = [18.0, 4.5, -18.0] }]
+once = true
+
+[[pickups]]
+id = "yard_bottle"
+kind = "throwable"
+position = [-18.0, 0.0, -14.0]
+for_guard = "yard_post"
+
+[[pickups]]
+id = "study_note"
+kind = "note"
+position = [16.0, 4.5, -30.0]
+note_key = "NOTE_TEST_POLYGON"
+
+[[pickups]]
+id = "cellar_elixir"
+kind = "elixir"
+position = [4.0, -3.0, -28.0]
+
+[[keys]]
+id = "k_parlor"
+holder = { guard = "house_patrol" }
+opens = ["test_house.d2"]
+
+[[keys]]
+id = "k_study"
+holder = { guard = "overseer" }
+opens = ["test_house.d3"]
+
+[[safes]]
+id = "study_safe"
+room = "test_house.study"
+position = [17.0, 4.5, -31.0]
+code = "1234"
+
+[[refuges]]
+id = "study_refuge"
+room = "test_house.study"
+door = "test_house.d3"
+entrances = ["test_house.v6"]
+
+[[hazards]]
+id = "plaza_hoist"
+trigger = { kind = "rope", position = [48.0, 0.0, -10.0] }
+stages = [
+    { kind = "triggered", duration = 1.0 },
+    { kind = "slipping", duration = 1.5 },
+    { kind = "impact", duration = 0.5 },
+]
+impact_area = { min = [46.0, 0.0, -13.0], max = [50.0, 3.0, -8.0] }
+
+[[masking_sources]]
+id = "canal_surf"
+profile = "surf"
+position = [10.0, -0.5, 34.0]
+
+[[hide_spots]]
+id = "yard_niche"
+kind = "niche"
+area = { min = [-39.0, 0.0, -31.0], max = [-37.0, 2.0, -29.0] }

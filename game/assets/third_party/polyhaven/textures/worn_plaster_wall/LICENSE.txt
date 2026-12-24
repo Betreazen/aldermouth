@@ -1,0 +1,5 @@
+Worn Plaster Wall (worn_plaster_wall) — Poly Haven, https://polyhaven.com/a/worn_plaster_wall
+Authors: Dimitrios Savva (All)
+License: CC0 1.0 Universal (public domain dedication) — https://creativecommons.org/publicdomain/zero/1.0/
+From https://polyhaven.com/license (checked 2026-12-14): "Our assets are all licensed as CC0" — "You do not need to give credit", attribution is appreciated.
+Downloaded via https://api.polyhaven.com/files/worn_plaster_wall

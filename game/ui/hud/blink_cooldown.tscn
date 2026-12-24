@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/hud/blink_cooldown.gd" id="1_bar"]
+
+[node name="BlinkCooldown" type="ProgressBar"]
+mouse_filter = 2
+max_value = 1.0
+show_percentage = false
+script = ExtResource("1_bar")

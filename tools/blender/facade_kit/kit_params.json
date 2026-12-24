@@ -1,0 +1,258 @@
+{
+  "_doc": [
+    "Single source of all dimensions for the original facade kit. Units: metres, degrees, pixels.",
+    "Blender frame used by the generator: X along the facade, Z up, front face of a wall at Y=0 facing +Y,",
+    "wall body behind it (Y<0), projections in front (Y>0). glTF export converts this to Godot: +Y up,",
+    "front facing -Z, body towards +Z. Module origin = bottom-left-front corner on the grid."
+  ],
+
+  "grid": {
+    "module_w": 2.0,
+    "half_w": 1.0,
+    "storey_h": 3.0,
+    "wall_t": 0.4,
+    "building_depth": 6.0
+  },
+
+  "texel": {
+    "_doc": "Every texture is resampled so one repeat (tile_m metres) has tile_m*px_per_m pixels: one texel density for the whole kit. The trim sheet uses the same density (trim_sheet_px = trim_sheet_m * px_per_m).",
+    "px_per_m": 1024,
+    "trim_sheet_px": 2048,
+    "trim_sheet_m": 2.0,
+    "trim_pad_px": 12,
+    "jpeg_quality": 88
+  },
+
+  "shading": {
+    "sharp_angle_deg": 50.0,
+    "weighted_normal_weight": 50,
+    "weld_dist": 0.00001
+  },
+
+  "bevel": {
+    "chunky": 0.035,
+    "medium": 0.02,
+    "small": 0.01
+  },
+
+  "irregularity": {
+    "seed": 1847,
+    "jitter_m": 0.012,
+    "frequency": 0.9,
+    "seam_eps": 0.0005,
+    "wall_subdiv_x": [0.5, 1.0, 1.5],
+    "wall_subdiv_z": [1.0, 2.0]
+  },
+
+  "texture_sources": {
+    "_doc": "Poly Haven CC0 sets. dir is relative to the project root; files are <id>_{diff,nor_gl,arm}_<res>.jpg",
+    "factory_brick":        {"dir": "game/assets/third_party/polyhaven/textures/factory_brick", "res": "2k"},
+    "worn_plaster_wall":    {"dir": "game/assets/third_party/polyhaven/textures/worn_plaster_wall", "res": "2k"},
+    "roof_slates_02":       {"dir": "game/assets/third_party/polyhaven/textures/roof_slates_02", "res": "1k"},
+    "weathered_planks":     {"dir": "game/assets/third_party/polyhaven/textures/weathered_planks", "res": "1k"},
+    "rusty_metal_02":       {"dir": "game/assets/third_party/polyhaven/textures/rusty_metal_02", "res": "1k"},
+    "dark_brick_wall":      {"dir": "<staging>/polyhaven/textures/dark_brick_wall", "res": "2k"},
+    "stacked_stone_wall":   {"dir": "<staging>/polyhaven/textures/stacked_stone_wall", "res": "2k"},
+    "granite_wall":         {"dir": "<staging>/polyhaven/textures/granite_wall", "res": "2k"},
+    "castle_brick_07":      {"dir": "<staging>/polyhaven/textures/castle_brick_07", "res": "2k"},
+    "metal_grate_rusty":    {"dir": "<staging>/polyhaven/textures/metal_grate_rusty", "res": "2k"},
+    "rusty_painted_metal":  {"dir": "<staging>/polyhaven/textures/rusty_painted_metal", "res": "2k"}
+  },
+
+  "tiling_materials": {
+    "_doc": "Colour grade baked into the resampled albedo: lerp(luma, rgb, saturation) * tint * gain. tile_m must divide module_w (2 m) and storey_h (3 m) to stay seamless; 2 m tiles seam at storey lines (hidden by string courses).",
+    "KO_Brick_Red":    {"src": "factory_brick",      "tile_m": 1.0, "saturation": 0.80, "tint": [1.00, 0.90, 0.86], "gain": 0.78},
+    "KO_Brick_Yellow": {"src": "factory_brick",      "tile_m": 1.0, "saturation": 0.30, "tint": [1.18, 1.05, 0.74], "gain": 0.74},
+    "KO_Brick_Dark":   {"src": "dark_brick_wall",    "tile_m": 1.0, "saturation": 0.70, "tint": [1.00, 0.96, 0.92], "gain": 0.95},
+    "KO_Rubble":       {"src": "stacked_stone_wall", "tile_m": 2.0, "saturation": 0.30, "tint": [0.95, 0.95, 0.98], "gain": 0.85},
+    "KO_Harl":         {"src": "worn_plaster_wall",  "tile_m": 2.0, "saturation": 0.45, "tint": [0.92, 0.90, 0.84], "gain": 0.78},
+    "KO_Stucco":       {"src": "worn_plaster_wall",  "tile_m": 2.0, "saturation": 0.25, "tint": [1.02, 1.00, 0.95], "gain": 0.95},
+    "KO_Ashlar":       {"src": "castle_brick_07",    "tile_m": 1.0, "saturation": 0.40, "tint": [0.95, 0.95, 0.97], "gain": 0.85},
+    "KO_Slate":        {"src": "roof_slates_02",     "tile_m": 1.0, "saturation": 0.60, "tint": [0.90, 0.95, 1.05], "gain": 0.85},
+    "KO_Wood":         {"src": "weathered_planks",   "tile_m": 1.0, "saturation": 0.70, "tint": [1.00, 0.95, 0.90], "gain": 0.90},
+    "KO_Grate":        {"src": "metal_grate_rusty",  "tile_m": 1.0, "saturation": 0.70, "tint": [1.00, 1.00, 1.00], "gain": 0.85}
+  },
+
+  "flat_materials": {
+    "KO_Glass":     {"base": [0.035, 0.045, 0.055], "roughness": 0.10, "metallic": 0.0},
+    "KO_Glass_Lit": {"base": [0.90, 0.62, 0.32], "roughness": 0.35, "metallic": 0.0, "emission": [1.0, 0.60, 0.28], "emission_strength": 3.5}
+  },
+
+  "trim_sheet": {
+    "_doc": "Horizontal bands (Blender UV space, v=0 at the bottom). U tiles: 1.0 UV = trim_sheet_m metres. rotate90 turns the source so its grain runs along U. src_scale_m = metres covered by one source repeat (must divide trim_sheet_m).",
+    "material": "KO_Trim",
+    "bands": {
+      "stone_dressed": {"v0": 0.00, "v1": 0.34, "src": "granite_wall",        "saturation": 0.35, "tint": [1.00, 0.98, 0.94], "gain": 0.95, "rotate90": false, "src_scale_m": 2.0},
+      "stone_light":   {"v0": 0.34, "v1": 0.58, "src": "worn_plaster_wall",   "saturation": 0.20, "tint": [1.05, 1.03, 0.97], "gain": 1.05, "rotate90": false},
+      "wood_painted":  {"v0": 0.58, "v1": 0.70, "src": "weathered_planks",    "saturation": 0.40, "tint": [0.55, 0.78, 0.66], "gain": 0.75, "rotate90": true},
+      "wood_raw":      {"v0": 0.70, "v1": 0.80, "src": "weathered_planks",    "saturation": 0.80, "tint": [1.00, 0.95, 0.90], "gain": 1.00, "rotate90": true},
+      "iron_painted":  {"v0": 0.80, "v1": 0.91, "src": "rusty_painted_metal", "saturation": 0.25, "tint": [0.60, 0.66, 0.66], "gain": 0.70, "rotate90": false},
+      "iron_rust":     {"v0": 0.91, "v1": 1.00, "src": "rusty_metal_02",      "saturation": 0.80, "tint": [1.00, 0.92, 0.85], "gain": 0.85, "rotate90": false}
+    }
+  },
+
+  "window_sash": {
+    "w": 0.92, "z0": 0.62, "z1": 2.52,
+    "reveal": 0.28,
+    "frame_w": 0.075, "frame_d": 0.08,
+    "sash_bar_w": 0.045, "meeting_rail_h": 0.05, "upper_sash_forward": 0.025,
+    "glazing_bar_w": 0.025, "glazing_bar_d": 0.035, "panes_x": 2, "panes_y_per_sash": 2,
+    "glass_inset": 0.03,
+    "sill_h": 0.09, "sill_proj": 0.085, "sill_ext": 0.09, "sill_slope": 0.02,
+    "lintel_h": 0.30, "lintel_proj": 0.035, "lintel_ext": 0.13,
+    "keystone_w": 0.20, "keystone_h": 0.38, "keystone_proj": 0.07
+  },
+
+  "window_tenement": {
+    "w": 0.80, "z0": 0.85, "z1": 2.40,
+    "reveal": 0.24,
+    "margin_w": 0.15, "margin_proj": 0.03,
+    "frame_w": 0.07, "frame_d": 0.07,
+    "sill_h": 0.08, "sill_proj": 0.07, "sill_ext": 0.06
+  },
+
+  "window_arched": {
+    "w": 1.10, "z0": 0.70, "z_spring": 2.20, "rise": 0.26, "ring_h": 0.24, "ring_proj": 0.025,
+    "reveal": 0.22,
+    "frame_w": 0.06, "frame_d": 0.06,
+    "bars_x": 3, "bars_z": 4, "bar_w": 0.022, "bar_d": 0.03,
+    "arc_segments": 8,
+    "sill_h": 0.10, "sill_proj": 0.06, "sill_ext": 0.06
+  },
+
+  "door_townhouse": {
+    "w": 1.10, "h": 2.48, "leaf_h": 2.05, "transom_h": 0.06,
+    "reveal": 0.26,
+    "leaf_d": 0.06, "panel_inset": 0.11, "panel_proud": 0.012, "panel_gap": 0.09,
+    "surround_w": 0.17, "surround_proj": 0.05,
+    "hood_h": 0.30, "hood_proj": 0.16, "hood_ext": 0.10,
+    "step_w": 1.60, "step_h": 0.15, "step_proj": 0.40
+  },
+
+  "door_loading": {
+    "w": 1.40, "z0": 0.04, "h": 2.45,
+    "reveal": 0.12,
+    "leaf_d": 0.07, "hinge_w": 0.05, "hinge_len": 0.55,
+    "beam_h": 0.26, "beam_proj": 0.06, "beam_ext": 0.22,
+    "sill_h": 0.08, "sill_proj": 0.16, "sill_ext": 0.10,
+    "guard_z": 1.0, "guard_r": 0.022
+  },
+
+  "door_cart": {
+    "module_w": 4.0, "w": 3.0, "h": 2.70,
+    "reveal": 0.20,
+    "leaf_d": 0.08, "brace_w": 0.12, "brace_d": 0.035,
+    "beam_h": 0.34, "beam_proj": 0.05, "beam_ext": 0.25,
+    "guard_r": 0.14, "guard_h": 0.55
+  },
+
+  "hoist_beam": {
+    "z_base": 2.55, "beam_w": 0.24, "beam_h": 0.30, "beam_len": 1.35, "beam_tail": 0.30,
+    "pulley_r": 0.17, "pulley_w": 0.07, "hook_drop": 0.55,
+    "hood_w": 1.80, "hood_z_wall": 1.55, "hood_z_eave": 1.05, "hood_proj": 1.55, "hood_t": 0.08
+  },
+
+  "corner": {
+    "quoin_course_h": 0.5, "quoin_gap": 0.05, "quoin_long": 0.52, "quoin_short": 0.30, "quoin_proj": 0.035,
+    "pilaster_w": 0.42, "pilaster_proj": 0.06, "pilaster_base_h": 0.32, "pilaster_base_proj": 0.11,
+    "pilaster_cap_h": 0.26, "pilaster_cap_proj": 0.13,
+    "inner_long": 0.36, "inner_short": 0.22, "inner_proj": 0.03
+  },
+
+  "column_iron": {
+    "base_w": 0.42, "base_h": 0.22, "shaft_r0": 0.115, "shaft_r1": 0.095,
+    "cap_r": 0.20, "cap_h": 0.30, "abacus_w": 0.44, "abacus_h": 0.07, "sides": 12, "offset_y": 0.26
+  },
+
+  "beam_iron": {"h": 0.40, "flange_h": 0.07, "flange_proj": 0.05, "web_y": 0.03},
+
+  "string_course": {
+    "_doc": "profile points (y, z) relative to the storey line; y>0 projects in front of the wall face",
+    "profile": [[-0.06, -0.11], [0.03, -0.11], [0.07, -0.07], [0.08, 0.06], [0.06, 0.11], [-0.06, 0.11]]
+  },
+
+  "plinth": {
+    "profile": [[-0.06, 0.0], [0.10, 0.0], [0.10, 0.46], [0.02, 0.60], [-0.06, 0.60]]
+  },
+
+  "cornice_classic": {
+    "_doc": "Profile A: bed mould, dentils, modillions under a deep corona, ogee cymatium. Heavy, painterly.",
+    "profile": [[-0.06, 0.0], [0.04, 0.0], [0.04, 0.07], [0.08, 0.09], [0.13, 0.15], [0.16, 0.20],
+                [0.20, 0.22], [0.20, 0.36], [0.50, 0.36], [0.52, 0.38], [0.52, 0.55], [0.55, 0.57],
+                [0.59, 0.62], [0.61, 0.68], [0.64, 0.71], [0.64, 0.75], [-0.06, 0.78]],
+    "dentil_w": 0.055, "dentil_pitch": 0.125, "dentil_z0": 0.22, "dentil_z1": 0.31, "dentil_proj": 0.245,
+    "modillion_pitch": 0.5, "modillion_w": 0.11,
+    "modillion_profile": [[0.20, 0.36], [0.47, 0.36], [0.47, 0.31], [0.40, 0.27], [0.30, 0.26], [0.24, 0.22], [0.20, 0.22]]
+  },
+
+  "cornice_corbel": {
+    "_doc": "Profile B: three oversailing brick courses, a corbel table of brick brackets, stone coping.",
+    "course_h": 0.075, "course_step": 0.055, "courses": 3,
+    "bracket_w": 0.115, "bracket_pitch": 0.25, "bracket_h": 0.22, "bracket_proj": 0.20,
+    "frieze_h": 0.26,
+    "coping_h": 0.12, "coping_proj": 0.31
+  },
+
+  "parapet": {"h": 0.90, "t": 0.30, "coping_h": 0.11, "coping_over": 0.06, "coping_ridge": 0.025},
+
+  "rusticated": {"band_h": 0.375, "groove_h": 0.06, "groove_d": 0.035},
+
+  "roof": {
+    "pitch_deg": 55.0, "half_span": 3.0, "overhang": 0.35, "plate_h": 0.15, "slab_t": 0.12,
+    "subdiv_x": 4, "subdiv_slope": 4,
+    "ridge_r": 0.11, "ridge_segments": 3,
+    "gutter_w": 0.13, "gutter_h": 0.11
+  },
+
+  "gable": {
+    "skew_h": 0.12, "skew_over": 0.06, "skew_lift": 0.10, "out": 0.03,
+    "kneeler_w": 0.40, "kneeler_h": 0.35,
+    "crow_run": 0.50, "crow_margin": 0.22, "crow_cap_h": 0.09, "crow_cap_over": 0.05,
+    "apex_w": 0.70
+  },
+
+  "chimney": {
+    "w": 1.60, "d": 0.72, "h": 1.70,
+    "band_z": 1.25, "band_h": 0.10, "band_proj": 0.04,
+    "cap1_h": 0.14, "cap1_proj": 0.06, "cap2_h": 0.10, "cap2_proj": 0.11,
+    "pots": 4, "pot_r0": 0.12, "pot_r1": 0.095, "pot_rim_r": 0.125, "pot_h": 0.55, "pot_sides": 8
+  },
+
+  "oriel": {
+    "x0": 0.20, "x1": 1.80, "proj": 0.58, "front_w": 0.90,
+    "body_z0": 0.25, "body_z1": 2.62, "panel_t": 0.14,
+    "win_w_front": 0.62, "win_w_side": 0.34, "win_z0": 0.75, "win_z1": 2.30, "reveal": 0.10,
+    "corbel_tiers": [[0.0, -0.25, 0.10], [-0.25, -0.50, 0.24], [-0.50, -0.80, 0.40]],
+    "cornice_h": 0.16, "cornice_proj": 0.08, "roof_rise": 0.48
+  },
+
+  "jetty": {
+    "proj": 0.35, "beam_h": 0.24, "beam_proj": 0.05,
+    "corbel_count": 4, "corbel_w": 0.20, "corbel_tiers": 3, "corbel_tier_h": 0.16
+  },
+
+  "balcony": {
+    "depth": 0.62, "slab_t": 0.12, "slab_ext": 0.0,
+    "bracket_count": 3, "bracket_w": 0.05, "bracket_h": 0.42,
+    "rail_h": 1.00, "rail_w": 0.05, "bottom_rail_z": 0.10, "baluster_w": 0.018, "baluster_pitch": 0.125,
+    "post_w": 0.07, "finial_r": 0.05
+  },
+
+  "drainpipe": {"r": 0.05, "offset_y": 0.09, "sides": 8, "length": 3.0, "collar_r": 0.062, "collar_h": 0.06, "collar_z": [0.4, 2.4], "ear_w": 0.16, "ear_h": 0.05},
+  "hopper": {"w_top": 0.36, "w_bot": 0.16, "h": 0.42, "d_top": 0.22, "d_bot": 0.12},
+  "tie_plate": {"r": 0.17, "t": 0.02, "sides": 12, "boss_r": 0.05, "boss_t": 0.05, "cross_len": 0.62, "cross_w": 0.07},
+  "catwalk": {"depth": 0.90, "deck_t": 0.05, "rail_h": 1.0, "mid_rail_z": 0.5, "post_w": 0.05, "rail_w": 0.045, "strut_w": 0.06, "strut_drop": 0.80, "toe_h": 0.10},
+  "pipe": {"r": 0.09, "offset_y": 0.22, "sides": 10, "flange_r": 0.13, "flange_t": 0.04, "strap_w": 0.05},
+
+  "preview": {
+    "resolution": [1600, 900],
+    "eevee_samples": 48,
+    "cycles_samples": 48,
+    "cycles_threads": 0,
+    "hdri": "game/assets/third_party/polyhaven/hdri/kloppenheim_07_puresky/kloppenheim_07_puresky_2k.hdr",
+    "hdri_strength": 0.06,
+    "moon_strength": 0.5, "exposure": 1.5, "moon_color": [0.55, 0.66, 1.0], "moon_angle_deg": [-50, 0, -30],
+    "lamp_color": [1.0, 0.58, 0.26], "lamp_power_w": 220,
+    "ground_texture": "cobblestone_floor_08"
+  }
+}

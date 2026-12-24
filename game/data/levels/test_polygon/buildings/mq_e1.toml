@@ -1,0 +1,32 @@
+# Метрический квартал: дом 4 этажа по 3,3 (13,2), восточный ряд, пожарная лестница в задний проулок. Глухой объём (невходимое здание),
+# пропорции — по медианным метрикам уровней (см. сводку метрик).
+id = "mq_e1"
+enterable = false
+footprint = { min = [-7.5, -80.0], max = [4.0, -68.0] }
+ground = 0.0
+shell = { style = "test", material = "plaster", wall_thickness = 0.5 }
+roof = { kind = "flat", height = 13.2, surface = "slate" }
+entrances = []
+doors = []
+rooms = []
+voids = []
+stairs = []
+
+blocks = []
+water = []
+dormers = []
+
+[[levels]]
+index = 1
+elevation = 0.0
+height = 13.2
+
+# Пожарная лестница на восточной стене (задний проулок): безопасный спуск с крыши 13,2 (урон с 8 м).
+[[ladders]]
+id = "mq_e1.fire_escape"
+kind = "fire_escape"
+bottom = [4.4, 0.0, -74.0]
+top = [4.4, 13.2, -74.0]
+facing = "east"
+surface = "metal"
+landings = []

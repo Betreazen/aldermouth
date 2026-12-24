@@ -1,0 +1,231 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/level_kit/interior.gd" id="1_536jw"]
+[ext_resource type="Script" path="res://features/level_kit/block.gd" id="2_m10ox"]
+[ext_resource type="ShaderMaterial" path="res://materials/blockout/polygon_floor.tres" id="blockout_floor"]
+[ext_resource type="ShaderMaterial" path="res://materials/blockout/sand.tres" id="blockout_wall"]
+[ext_resource type="ShaderMaterial" path="res://materials/blockout/polygon_stairs.tres" id="blockout_stairs"]
+
+[node name="Interior" type="Node3D" unique_id=1960520949]
+script = ExtResource("1_536jw")
+building_id = "test_house"
+
+[node name="FloorL0" type="Node3D" parent="." unique_id=2011837335]
+
+[node name="FloorL00" type="StaticBody3D" parent="FloorL0" unique_id=726786041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, -3.3, 7)
+script = ExtResource("2_m10ox")
+size = Vector3(17.5, 0.29999995, 13.5)
+material = ExtResource("blockout_floor")
+
+[node name="FloorL1" type="Node3D" parent="." unique_id=54646637]
+
+[node name="FloorL10" type="StaticBody3D" parent="FloorL1" unique_id=692541819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.875, -0.3, 7)
+script = ExtResource("2_m10ox")
+size = Vector3(15.25, 0.3, 13.5)
+material = ExtResource("blockout_floor")
+
+[node name="FloorL11" type="StaticBody3D" parent="FloorL1" unique_id=1136355245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.625, -0.3, 7)
+script = ExtResource("2_m10ox")
+size = Vector3(0.25, 0.3, 13.5)
+material = ExtResource("blockout_floor")
+
+[node name="FloorL12" type="StaticBody3D" parent="FloorL1" unique_id=1994389143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, -0.3, 3.625)
+script = ExtResource("2_m10ox")
+size = Vector3(2, 0.3, 6.75)
+material = ExtResource("blockout_floor")
+
+[node name="FloorL13" type="StaticBody3D" parent="FloorL1" unique_id=1401552369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, -0.3, 12.625)
+script = ExtResource("2_m10ox")
+size = Vector3(2, 0.3, 2.25)
+material = ExtResource("blockout_floor")
+
+[node name="Gallery" type="Node3D" parent="." unique_id=519604631]
+
+[node name="Gallery0" type="StaticBody3D" parent="Gallery" unique_id=1304091492]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.3, 1.625)
+script = ExtResource("2_m10ox")
+size = Vector3(11.5, 0.20000005, 2.75)
+material = ExtResource("blockout_floor")
+
+[node name="FloorL2" type="Node3D" parent="." unique_id=474256655]
+
+[node name="FloorL20" type="StaticBody3D" parent="FloorL2" unique_id=431423418]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.375, 4.2, 7)
+script = ExtResource("2_m10ox")
+size = Vector3(0.25, 0.3000002, 13.5)
+material = ExtResource("blockout_floor")
+
+[node name="FloorL21" type="StaticBody3D" parent="FloorL2" unique_id=1399507620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 4.2, 7)
+script = ExtResource("2_m10ox")
+size = Vector3(2.5, 0.3000002, 13.5)
+material = ExtResource("blockout_floor")
+
+[node name="FloorL22" type="StaticBody3D" parent="FloorL2" unique_id=68175339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 4.2, 3.125)
+script = ExtResource("2_m10ox")
+size = Vector3(2, 0.3000002, 5.75)
+material = ExtResource("blockout_floor")
+
+[node name="FloorL23" type="StaticBody3D" parent="FloorL2" unique_id=1328943213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 4.2, 13.625)
+script = ExtResource("2_m10ox")
+size = Vector3(2, 0.3000002, 0.25)
+material = ExtResource("blockout_floor")
+
+[node name="FloorL24" type="StaticBody3D" parent="FloorL2" unique_id=1615371695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.375, 4.2, 7)
+script = ExtResource("2_m10ox")
+size = Vector3(8.75, 0.3000002, 13.5)
+material = ExtResource("blockout_floor")
+
+[node name="FloorL25" type="StaticBody3D" parent="FloorL2" unique_id=1486765776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 4.2, 2.625)
+script = ExtResource("2_m10ox")
+size = Vector3(4, 0.3000002, 4.75)
+material = ExtResource("blockout_floor")
+
+[node name="FloorL26" type="StaticBody3D" parent="FloorL2" unique_id=1732378309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 4.2, 11.375)
+script = ExtResource("2_m10ox")
+size = Vector3(4, 0.3000002, 4.75)
+material = ExtResource("blockout_floor")
+
+[node name="FloorL3" type="Node3D" parent="." unique_id=1511885055]
+
+[node name="FloorL30" type="StaticBody3D" parent="FloorL3" unique_id=1079060661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.375, 7.2, 7)
+script = ExtResource("2_m10ox")
+size = Vector3(2.25, 0.3000002, 13.5)
+material = ExtResource("blockout_floor")
+
+[node name="FloorL31" type="StaticBody3D" parent="FloorL3" unique_id=74135605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.75, 7.2, 7)
+script = ExtResource("2_m10ox")
+size = Vector3(0.5, 0.3000002, 13.5)
+material = ExtResource("blockout_floor")
+
+[node name="FloorL32" type="StaticBody3D" parent="FloorL3" unique_id=1679940653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 7.2, 2.125)
+script = ExtResource("2_m10ox")
+size = Vector3(2, 0.3000002, 3.75)
+material = ExtResource("blockout_floor")
+
+[node name="FloorL33" type="StaticBody3D" parent="FloorL3" unique_id=346740127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 7.2, 11.125)
+script = ExtResource("2_m10ox")
+size = Vector3(2, 0.3000002, 5.25)
+material = ExtResource("blockout_floor")
+
+[node name="FloorL34" type="StaticBody3D" parent="FloorL3" unique_id=1167650552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.375, 7.2, 7)
+script = ExtResource("2_m10ox")
+size = Vector3(8.75, 0.3000002, 13.5)
+material = ExtResource("blockout_floor")
+
+[node name="FloorL35" type="StaticBody3D" parent="FloorL3" unique_id=744398559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 7.2, 2.625)
+script = ExtResource("2_m10ox")
+size = Vector3(4, 0.3000002, 4.75)
+material = ExtResource("blockout_floor")
+
+[node name="FloorL36" type="StaticBody3D" parent="FloorL3" unique_id=697234150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 7.2, 11.375)
+script = ExtResource("2_m10ox")
+size = Vector3(4, 0.3000002, 4.75)
+material = ExtResource("blockout_floor")
+
+[node name="FloorL4" type="Node3D" parent="." unique_id=914372155]
+
+[node name="FloorL40" type="StaticBody3D" parent="FloorL4" unique_id=1096891116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.75, 10.2, 4.125)
+script = ExtResource("2_m10ox")
+size = Vector3(3.5, 0.3000002, 7.75)
+material = ExtResource("blockout_floor")
+
+[node name="FloorL41" type="StaticBody3D" parent="FloorL4" unique_id=1266487573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.625, 10.2, 4.125)
+script = ExtResource("2_m10ox")
+size = Vector3(0.25, 0.3000002, 7.75)
+material = ExtResource("blockout_floor")
+
+[node name="FloorL42" type="StaticBody3D" parent="FloorL4" unique_id=1953161847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 10.2, 1.375)
+script = ExtResource("2_m10ox")
+size = Vector3(2, 0.3000002, 2.25)
+material = ExtResource("blockout_floor")
+
+[node name="FloorL43" type="StaticBody3D" parent="FloorL4" unique_id=1345393276]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 10.2, 7.5)
+script = ExtResource("2_m10ox")
+size = Vector3(2, 0.3000002, 1)
+material = ExtResource("blockout_floor")
+
+[node name="WallL1" type="Node3D" parent="." unique_id=850186295]
+
+[node name="WallL10" type="StaticBody3D" parent="WallL1" unique_id=1371237331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 4.95)
+script = ExtResource("2_m10ox")
+size = Vector3(0.5, 4.2, 8.9)
+material = ExtResource("blockout_wall")
+
+[node name="WallL11" type="StaticBody3D" parent="WallL1" unique_id=1768505934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 12.049999)
+script = ExtResource("2_m10ox")
+size = Vector3(0.5, 4.2, 2.9000006)
+material = ExtResource("blockout_wall")
+
+[node name="WallL12" type="StaticBody3D" parent="WallL1" unique_id=462008540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2.2, 10)
+script = ExtResource("2_m10ox")
+size = Vector3(0.5, 1.9999998, 1.1999998)
+material = ExtResource("blockout_wall")
+
+[node name="WallL2" type="Node3D" parent="." unique_id=1512407110]
+
+[node name="WallL20" type="StaticBody3D" parent="WallL2" unique_id=1732169582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 4.5, 4.95)
+script = ExtResource("2_m10ox")
+size = Vector3(0.5, 2.6999998, 8.9)
+material = ExtResource("blockout_wall")
+
+[node name="WallL21" type="StaticBody3D" parent="WallL2" unique_id=115200345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 4.5, 12.049999)
+script = ExtResource("2_m10ox")
+size = Vector3(0.5, 2.6999998, 2.9000006)
+material = ExtResource("blockout_wall")
+
+[node name="WallL22" type="StaticBody3D" parent="WallL2" unique_id=843478848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 6.7, 10)
+script = ExtResource("2_m10ox")
+size = Vector3(0.5, 0.5, 1.1999998)
+material = ExtResource("blockout_wall")
+
+[node name="StairS0" type="StaticBody3D" parent="." unique_id=68789594]
+transform = Transform3D(1, 0, 0, 0, 0.83205026, 0.5547002, 0, -0.5547002, 0.83205026, 16.5, -1.7080126, 9.388675)
+script = ExtResource("2_m10ox")
+size = Vector3(2, 0.25, 5.408327)
+material = ExtResource("blockout_stairs")
+
+[node name="StairS1" type="StaticBody3D" parent="." unique_id=1732532897]
+transform = Transform3D(-1, 0, 0, 0, 0.8, 0.6, 0, 0.6, -0.8, 1.5, 2.05, 8.85)
+script = ExtResource("2_m10ox")
+size = Vector3(2, 0.25, 7.5)
+material = ExtResource("blockout_stairs")
+
+[node name="StairS2" type="StaticBody3D" parent="." unique_id=1016981414]
+transform = Transform3D(-1, 0, 0, 0, 0.83205026, 0.5547002, 0, 0.5547002, -0.83205026, 3.5, 5.7919874, 6.111325)
+script = ExtResource("2_m10ox")
+size = Vector3(2, 0.25, 5.408327)
+material = ExtResource("blockout_stairs")
+
+[node name="StairS3" type="StaticBody3D" parent="." unique_id=695970060]
+transform = Transform3D(-1, 0, 0, 0, 0.83205026, 0.5547002, 0, 0.5547002, -0.83205026, 16.5, 8.791987, 4.611325)
+script = ExtResource("2_m10ox")
+size = Vector3(2, 0.25, 5.408327)
+material = ExtResource("blockout_stairs")

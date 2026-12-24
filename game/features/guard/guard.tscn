@@ -1,0 +1,161 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/guard/guard.gd" id="1_guard"]
+[ext_resource type="Script" path="res://features/guard/awareness_indicator.gd" id="2_indicator"]
+[ext_resource type="Script" path="res://features/guard/guard_visual.gd" id="3_visual"]
+[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/modular_character_outfits_fantasy/Outfits/Male_Ranger.gltf" id="4_outfit"]
+[ext_resource type="PackedScene" path="res://assets/third_party/quaternius/universal_base_characters/hairstyles/Hair_SimpleParted.gltf" id="5_hair"]
+[ext_resource type="Script" path="res://core/perception_points.gd" id="6_points"]
+
+[sub_resource type="CapsuleShape3D" id="capsule"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="AnimationNodeAnimation" id="calm_idle"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="calm_walk"]
+animation = &"Walk"
+
+[sub_resource type="AnimationNodeAnimation" id="calm_jog"]
+animation = &"Jog_Fwd"
+
+[sub_resource type="AnimationNodeAnimation" id="calm_sprint"]
+animation = &"Sprint"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="calm"]
+blend_point_0/node = SubResource("calm_idle")
+blend_point_0/pos = 0.0
+blend_point_1/node = SubResource("calm_walk")
+blend_point_1/pos = 1.4
+blend_point_2/node = SubResource("calm_jog")
+blend_point_2/pos = 3.4
+blend_point_3/node = SubResource("calm_sprint")
+blend_point_3/pos = 5.8
+min_space = 0.0
+max_space = 7.0
+value_label = "m/s"
+
+[sub_resource type="AnimationNodeAnimation" id="search_idle"]
+animation = &"Crouch_Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="search_walk"]
+animation = &"Walk"
+
+[sub_resource type="AnimationNodeAnimation" id="search_jog"]
+animation = &"Jog_Fwd"
+
+[sub_resource type="AnimationNodeAnimation" id="search_sprint"]
+animation = &"Sprint"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="search"]
+blend_point_0/node = SubResource("search_idle")
+blend_point_0/pos = 0.0
+blend_point_1/node = SubResource("search_walk")
+blend_point_1/pos = 1.4
+blend_point_2/node = SubResource("search_jog")
+blend_point_2/pos = 3.4
+blend_point_3/node = SubResource("search_sprint")
+blend_point_3/pos = 5.8
+min_space = 0.0
+max_space = 7.0
+value_label = "m/s"
+
+[sub_resource type="AnimationNodeAnimation" id="dead"]
+animation = &"Death01"
+
+[sub_resource type="AnimationNodeTransition" id="state"]
+xfade_time = 0.25
+input_count = 3
+input_0/name = "calm"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = false
+input_1/name = "search"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = false
+input_2/name = "dead"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
+
+[sub_resource type="AnimationNodeBlendTree" id="tree"]
+nodes/output/position = Vector2(620, 120)
+nodes/calm/node = SubResource("calm")
+nodes/calm/position = Vector2(80, 40)
+nodes/search/node = SubResource("search")
+nodes/search/position = Vector2(80, 180)
+nodes/dead/node = SubResource("dead")
+nodes/dead/position = Vector2(80, 320)
+nodes/state/node = SubResource("state")
+nodes/state/position = Vector2(380, 120)
+node_connections = [&"output", 0, &"state", &"state", 0, &"calm", &"state", 1, &"search", &"state", 2, &"dead"]
+
+[node name="Guard" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_guard")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("capsule")
+
+[node name="Visual" type="Node3D" parent="." node_paths=PackedStringArray("skeleton", "animation_tree", "hood", "torso_point", "head_point", "legs_point")]
+unique_name_in_owner = true
+script = ExtResource("3_visual")
+skeleton = NodePath("Model/Armature/Skeleton3D")
+animation_tree = NodePath("AnimationTree")
+hood = NodePath("Model/Armature/Skeleton3D/Male_Ranger_Head_Hood")
+hair_scene = ExtResource("5_hair")
+outfit_tint = Color(0.52, 0.56, 0.66, 1)
+torso_point = NodePath("BodyTarget/Torso")
+head_point = NodePath("BodyTarget/Head")
+legs_point = NodePath("BodyTarget/Legs")
+
+[node name="Model" parent="Visual" instance=ExtResource("4_outfit")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="AnimationTree" type="AnimationTree" parent="Visual"]
+root_node = NodePath("../Model")
+tree_root = SubResource("tree")
+active = false
+
+[node name="BodyTarget" type="Node3D" parent="Visual"]
+script = ExtResource("6_points")
+unique_name_in_owner = true
+profile = &"body"
+
+[node name="Torso" type="Node3D" parent="Visual/BodyTarget"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="Head" type="Node3D" parent="Visual/BodyTarget"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Legs" type="Node3D" parent="Visual/BodyTarget"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Eyes" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
+
+[node name="Agent" type="NavigationAgent3D" parent="."]
+unique_name_in_owner = true
+path_desired_distance = 0.5
+target_desired_distance = 0.4
+path_height_offset = 0.5
+
+[node name="Indicator" type="Label3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+visible = false
+billboard = 1
+no_depth_test = true
+font_size = 120
+outline_size = 18
+text = "?"
+script = ExtResource("2_indicator")
+suspicious_color = Color(1, 0.85, 0.3, 1)
+alerted_color = Color(1, 0.25, 0.2, 1)
+searching_color = Color(1, 0.55, 0.2, 1)

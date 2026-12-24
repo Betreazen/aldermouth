@@ -1,0 +1,26 @@
+# Свет полигона: по источнику на улице и в доме. Пресеты — game/features/level_kit/lamp_presets/.
+[[lights]]
+id = "plaza_lamp"
+preset = "street_lamp"
+position = [8.0, 3.3, 12.0]
+in_zone = "plaza"
+
+[[lights]]
+id = "hall_lantern"
+preset = "wall_lantern"
+position = [6.0, 3.0, -20.5]
+in_room = "test_house.hall"
+
+# Метрический квартал: лампа над постом двора — освещённый пятачок у поста (знак опасной зоны).
+[[lights]]
+id = "mq_yard_lamp"
+preset = "wall_lantern"
+position = [3.6, 3.0, -59.5]
+in_zone = "mq_yard"
+
+# Фонарь у входа в квартал над постом `mq_square_post`.
+[[lights]]
+id = "mq_square_lamp"
+preset = "street_lamp"
+position = [-8.0, 3.3, -42.5]
+in_zone = "mq_square"

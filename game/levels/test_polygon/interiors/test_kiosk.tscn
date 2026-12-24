@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/level_kit/interior.gd" id="1_2w7nk"]
+[ext_resource type="Script" path="res://features/level_kit/block.gd" id="2_y1di5"]
+[ext_resource type="ShaderMaterial" path="res://materials/blockout/polygon_floor.tres" id="blockout_floor"]
+
+[node name="Interior" type="Node3D" unique_id=1261533140]
+script = ExtResource("1_2w7nk")
+building_id = "test_kiosk"
+
+[node name="FloorL1" type="Node3D" parent="." unique_id=1390485581]
+
+[node name="FloorL10" type="StaticBody3D" parent="FloorL1" unique_id=1467416976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.2, 2.5)
+script = ExtResource("2_y1di5")
+size = Vector3(5.5, 0.2, 4.5)
+material = ExtResource("blockout_floor")
+
+[node name="FloorL2" type="Node3D" parent="." unique_id=618450041]
+
+[node name="FloorL20" type="StaticBody3D" parent="FloorL2" unique_id=1709353144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2.3, 2.5)
+script = ExtResource("2_y1di5")
+size = Vector3(5.5, 0.20000005, 4.5)
+material = ExtResource("blockout_floor")

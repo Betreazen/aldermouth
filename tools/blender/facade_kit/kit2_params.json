@@ -1,0 +1,544 @@
+{
+  "_doc": [
+    "Все числа генератора фасадов v2 (план, ориентир). Единицы: метры, градусы, пиксели.",
+    "Система координат Blender: X вдоль фасада, Z вверх, лицевая плоскость стены Y=0 смотрит в +Y, тело стены — Y<0, выступы — Y>0.",
+    "Экспорт glTF (+Y вверх) переводит это в Godot: лицо в -Z, тело в +Z. Начало вставки — левый нижний угол проёма на лицевой плоскости.",
+    "Разделы grid, budgets, openings, surrounds, vcolor, export, kit_materials —; texel и trim_sheet дополняет (обработка текстур); wear — (слой износа, крупная вариация, декали)."
+  ],
+
+  "grid": {
+    "_doc": "Сетка 1 м, толщина стены 0,5 м (ниша окна-входа, shell.wall_thickness): глубина откоса вставок в стене. mount_depth — глубина откоса люка в кровле и в мостовой.",
+    "module_m": 1.0,
+    "wall_thickness": 0.5,
+    "mount_depth": {"roof": 0.25, "ground": 0.30}
+  },
+
+  "texel": {
+    "_doc": "Плотность 512 тексель/м. Trim-лист 2048 px (kit_materials.KF_Trim.uv_px) = 4 м по U. density_range — допуск плотности деталей на trim-листе.",
+    "px_per_m": 512,
+    "trim_sheet_m": 4.0,
+    "trim_pad_px": 12,
+    "density_range": [420, 880]
+  },
+
+  "trim_sheet": {
+    "_doc": "Полосы trim-листа (UV Blender, v=0 внизу) — как в v1 (добавит параметры обработки каждой полосы). Деталь шире полосы режется на доски, иначе падает плотность по V.",
+    "material": "KF_Trim",
+    "bands": {
+      "stone_dressed": {"v0": 0.00, "v1": 0.34},
+      "stone_light":   {"v0": 0.34, "v1": 0.58},
+      "wood_painted":  {"v0": 0.58, "v1": 0.70},
+      "wood_raw":      {"v0": 0.70, "v1": 0.80},
+      "iron_painted":  {"v0": 0.80, "v1": 0.91},
+      "iron_rust":     {"v0": 0.91, "v1": 1.00}
+    }
+  },
+
+  "kit_materials": {
+    "_doc": "Материалы в GLB — только имена и плоский цвет-заглушка (stub, линейный RGB): Godot подменяет их по имени на .tres из facade_materials.json. uv_px — пикселей текстуры на 1,0 UV (для плотности); tile_m — повтор для UV-режима box. У стекла текстуры нет.",
+    "KF_Trim":      {"uv_px": 2048, "stub": {"base": [0.30, 0.27, 0.23], "roughness": 0.75, "metallic": 0.0}},
+    "KF_Glass":     {"tile_m": 1.0, "stub": {"base": [0.035, 0.045, 0.055], "roughness": 0.10, "metallic": 0.0}},
+    "KF_Brick_Red": {"tile_m": 4.0, "uv_px": 2048, "stub": {"base": [0.20, 0.09, 0.06], "roughness": 0.85, "metallic": 0.0}},
+    "KF_Brick_Soot": {"tile_m": 4.0, "uv_px": 2048, "stub": {"base": [0.09, 0.06, 0.05], "roughness": 0.85, "metallic": 0.0}},
+    "KF_Ashlar":     {"tile_m": 4.0, "uv_px": 2048, "stub": {"base": [0.26, 0.24, 0.20], "roughness": 0.85, "metallic": 0.0}},
+    "KF_Stucco_Smooth": {"tile_m": 4.0, "uv_px": 2048, "stub": {"base": [0.30, 0.27, 0.22], "roughness": 0.90, "metallic": 0.0}}
+  },
+
+  "shading": {
+    "sharp_angle_deg": 50.0,
+    "weighted_normal_weight": 50,
+    "weld_dist": 0.00001
+  },
+
+  "bevel": {
+    "chunky": 0.035,
+    "medium": 0.02,
+    "small": 0.01
+  },
+
+  "irregularity": {
+    "_doc": "Ручная «неровность» (geo.jitter): гладкий шум, на плоскостях стыков (границы проёма, лицо и тыл стены) — ноль.",
+    "seed": 2071,
+    "jitter_m": 0.008,
+    "frequency": 0.9,
+    "seam_eps": 0.0005
+  },
+
+  "budgets": {
+    "_doc": [
+      "Треугольников на деталь, не больше. Генератор падает при превышении. Ключ — поле budget строки kit2_modules.json.",
+      "Ключ с окончанием _per_m умножается на длину детали: run_m у погонных, stack_h_m у ярусных водостоков, corner_len_m у углов.",
+      "fixture — мелочь (анкеры, воронки, башмак, консоль выноса, пята фронтона, плита ступени) [наша оценка: как обрамление]."
+    ],
+    "window": 400,
+    "door": 600,
+    "surround": 200,
+    "run_per_m": 150,
+    "corner_len_m": 1.0,
+    "stack": 200,
+    "attachment": 700,
+    "oriel": 1300,
+    "chimney": 500,
+    "fixture": 200
+  },
+
+  "materials_per_module": {
+    "_doc": "Материалов на деталь: 1, у вставок с остеклением — 2. masonry_trim — кладка и детали trim-листа (труба: закопчённый кирпич, горшки на trim-листе); выбирается полем material_rule строки реестра.",
+    "plain": 1,
+    "glazed": 2,
+    "masonry_trim": 2
+  },
+
+  "openings": {
+    "_doc": "Параметры построителей вставок (kit_lib/v2_openings.py). Размер проёма — в строке kit2_modules.json, здесь — устройство. y_* — от лицевой плоскости (минус — вглубь).",
+    "common": {
+      "glass_material": "KF_Glass",
+      "lining_band": "stone_dressed",
+      "glass_offset": 0.004,
+      "plank_gap": 0.006,
+      "jitter": 0.6
+    },
+    "window_sash": {
+      "frame_y": -0.22, "frame_w": 0.075, "frame_d": 0.09,
+      "sash_bar_w": 0.045, "sash_d": 0.05, "meeting_rail_h": 0.05, "upper_sash_forward": 0.025, "lower_sash_back": 0.012,
+      "glazing_bar_w": 0.025, "glazing_bar_d": 0.035, "bottom_rail_scale": 1.5
+    },
+    "window_casement": {
+      "frame_y": -0.10, "frame_w": 0.07, "frame_d": 0.08,
+      "leaf_w": 0.05, "leaf_bottom_w": 0.07, "leaf_d": 0.045, "bars_z": 1, "glazing_bar_w": 0.022, "glazing_bar_d": 0.022,
+      "open_deg": 90.0
+    },
+    "window_arched": {
+      "frame_y": -0.20, "frame_w": 0.06, "frame_d": 0.06,
+      "bars_x": 3, "bars_z": 4, "bar_w": 0.022, "bar_d": 0.03, "bar_arc_inset": 0.03,
+      "arc_segments": 8
+    },
+    "louvre": {
+      "frame_y": -0.12, "frame_w": 0.08, "frame_d": 0.10,
+      "slat_pitch": 0.16, "slat_t": 0.025, "slat_depth": 0.13, "slat_tilt_deg": 40.0,
+      "open_clear_m": 1.3
+    },
+    "door_panel": {
+      "frame_y": -0.26, "frame_w": 0.07, "frame_d": 0.10,
+      "leaf_d": 0.06, "stile_w": 0.13, "mullion_w": 0.10, "rails_z": [0.24, 0.18, 0.13], "rail_mid_ratio": 0.42,
+      "panel_recess": 0.015, "fanlight_h": 0.42, "transom_h": 0.07, "fanlight_bars": 2, "bar_w": 0.03
+    },
+    "door_double": {
+      "frame_y": -0.26, "frame_w": 0.07, "frame_d": 0.10,
+      "leaf_d": 0.06, "stile_w": 0.12, "mullion_w": 0.09, "rails_z": [0.22, 0.17, 0.12], "rail_mid_ratio": 0.42,
+      "panel_recess": 0.015, "meeting_gap": 0.008
+    },
+    "door_plank": {
+      "frame_y": -0.24, "frame_w": 0.07, "frame_d": 0.10,
+      "leaf_d": 0.05, "hinge_w": 0.05, "hinge_len": 0.55, "hinge_t": 0.012, "hinges_z": [0.30, 0.42]
+    },
+    "door_balcony": {
+      "frame_y": -0.24, "frame_w": 0.07, "frame_d": 0.10,
+      "leaf_d": 0.05, "stile_w": 0.08, "rail_top": 0.09, "rail_bottom": 0.16, "kick_h": 0.55, "rail_kick": 0.08,
+      "panes": [2, 4], "glazing_bar_w": 0.022, "glazing_bar_d": 0.03, "meeting_gap": 0.008, "panel_recess": 0.0125
+    },
+    "cart_door": {
+      "leaf_y": -0.20, "leaf_d": 0.08, "meeting_gap": 0.02, "ground_gap": 0.02,
+      "rail_w": 0.12, "rail_d": 0.035, "rails_z": [0.35, 0.45], "brace_inset": 0.10,
+      "hinge_w": 0.06, "hinge_len": 0.70, "hinge_t": 0.012
+    },
+    "gate_open": {
+      "_doc": "Отбойные тумбы у наружных углов проёма: guard_profile — (доля радиуса, доля высоты) снизу вверх, guard_offset_m — центр тумбы от угла проёма (наружу по X, вперёд по Y).",
+      "guard_r": 0.14, "guard_h": 0.55, "guard_sides": 8,
+      "guard_profile": [[1.0, 0.0], [0.92, 0.6], [0.6, 0.92], [0.25, 1.0]],
+      "guard_offset_m": [0.084, 0.098]
+    },
+    "loading": {
+      "_doc": "Створки распахнуты наружу на 180° и лежат на лице стены по бокам проёма: выступ — толщина створки.",
+      "leaf_d": 0.06, "hinge_gap": 0.01, "open_deg": 180.0,
+      "hinge_w": 0.05, "hinge_len": 0.50, "hinge_t": 0.012, "hinges_z": [0.30, 0.40]
+    },
+    "crawl_grate": {
+      "_doc": "Решётка стока откинута на петлях левого края и лежит на лице стены слева от проёма.",
+      "frame_y": -0.03, "frame_w": 0.05, "frame_d": 0.05,
+      "grate_d": 0.035, "bar_w": 0.025, "bar_inset": 0.007, "bars_x": 4, "bars_z": 2, "open_deg": 180.0, "hinge_gap": 0.01
+    },
+    "hatch_frame": {
+      "_doc": "Люк: проём в плоскости XZ (как у стены), +Y — наружу от поверхности (крыши или мостовой). Одевальщик поворачивает на плоскость установки.",
+      "curb_h": {"roof": 0.18, "ground": 0.0},
+      "curb_t": 0.10,
+      "rim_t": 0.03,
+      "lid_d": 0.05, "lid_open_deg": {"roof": 110.0, "ground": 180.0}
+    },
+    "arcade_arch": {
+      "arc_segments": 10, "ring_h": 0.34, "ring_proj": 0.04,
+      "impost_h": 0.20, "impost_proj": 0.06, "impost_ext": 0.10,
+      "keystone_w": 0.30, "keystone_h": 0.46, "keystone_proj": 0.07, "keystone_bottom_ratio": 0.7
+    }
+  },
+
+  "surrounds": {
+    "_doc": "Обрамления (kit_lib/v2_openings.py). Задняя грань — на лицевой плоскости (Y=0): обрамление не заходит в откос и не мерцает с ним.",
+    "common": {"jitter": 1.0},
+    "lintel_stone": {"h": 0.30, "proj": 0.035, "ext": 0.13},
+    "lintel_brick_arch": {"material": "KF_Brick_Red", "rise_ratio": 0.2, "ring_h": 0.24, "proj": 0.025, "arc_segments": 8},
+    "sill_stone": {"h": 0.09, "proj": 0.085, "ext": 0.09, "slope": 0.02},
+    "surround_stone": {"w": 0.17, "proj": 0.04},
+    "hood_mould": {"profile": [[0.0, 0.0], [0.07, 0.0], [0.10, 0.05], [0.14, 0.11], [0.14, 0.17], [0.11, 0.21], [0.0, 0.24]], "ext": 0.10},
+    "keystone": {"w": 0.20, "h": 0.38, "proj": 0.07, "dip": 0.04, "bottom_ratio": 0.76},
+    "sill_flat": {"_doc": "Плоский подоконник для граней линии взгляда (вынос ≤ 0,05 на высоте 1,5–5 м, план).", "h": 0.07, "proj": 0.04, "ext": 0.06, "slope": 0.015},
+    "rust_voussoir": {
+      "_doc": "Рустованная клинчатая перемычка (kit_lib/v2_trims.py): нечётное число клиньев шириной около stone_w по низу, швы сходятся в точку на fan_drop ниже верха проёма; средний клин (замок) выше на key_rise. Материал штукатурки руста — мировая проекция.",
+      "material": "KF_Stucco_Smooth", "h": 0.45, "proj": 0.04, "ext": 0.18, "stone_w": 0.30, "gap": 0.012, "fan_drop": 1.2, "key_rise": 0.06
+    },
+    "shutter_pair": {
+      "_doc": "Ставни декоративного окна (kit_lib/v2_details.py): две филёнчатые створки шириной w/2 распахнуты и лежат на лице стены по бокам проёма; gap — от края проёма до створки. Выступ — толщина створки.",
+      "band": "wood_painted", "leaf_t": 0.035, "gap": 0.03, "stile_w": 0.09, "rail_w": 0.10, "mid_rail_ratio": 0.45, "panel_recess": 0.012
+    }
+  },
+
+  "trims": {
+    "_doc": [
+      "Погонные детали, углы и ярусы (kit_lib/v2_trims.py). Профиль — точки (y, z): y — от лица стены (+ наружу), z — от линии установки.",
+      "Профили — числа v1 (kit_params.json), кроме: заднего края (-0,06 в стену), карниза B (один контур: напуски + слив) и сухариков карниза A (шаг 0,25 вместо 0,125: бюджет 150 треугольников на 1 м).",
+      "band — полоса trim-листа (U вдоль прогона); material — материал с мировой проекцией (box UV). style_material — какой материал стиля подменяет одевальщик (wall | plinth | null).",
+      "segs_per_m — промежуточных сечений на 1 м (на них ложится неровность; торцы стыков не сдвигаются). flat_top — верх ровно на top_m (неровность верх не трогает).",
+      "extras — повторяющиеся детали прогона: профиль (y, z), ширина w по X, шаг pitch (центры на (k + 0,5) · pitch). lines — линии вершинного цвета (vcolor).",
+      "Угол: две половины профиля с усовкой по диагонали; каждая половина доходит по своей грани до corner_leg_m от линии угла и там совпадает с сечением прогона. corner_pad_m — запас ноги за самой дальней точкой профиля.",
+      "limits: flat_max_proj_m — вынос плоских вариантов (линия взгляда, план); shallow_max_proj_m — неглубокий карниз и пристенная полуколонна."
+    ],
+    "common": {"jitter": 0.8, "corner_pad_m": 0.02, "stack_jitter": 0.5},
+    "limits": {"flat_max_proj_m": 0.05, "shallow_max_proj_m": 0.25},
+    "profiles": {
+      "string_course": {"band": "stone_dressed", "style_material": null, "segs_per_m": 2, "flat_top": false, "lines": {}, "extras": [],
+        "pts": [[-0.06, -0.11], [0.03, -0.11], [0.07, -0.07], [0.08, 0.06], [0.06, 0.11], [-0.06, 0.11]]},
+      "string_course_flat": {"band": "stone_dressed", "style_material": null, "segs_per_m": 2, "flat_top": false, "lines": {}, "extras": [],
+        "pts": [[-0.06, -0.10], [0.025, -0.10], [0.04, -0.06], [0.04, 0.06], [0.03, 0.10], [-0.06, 0.10]]},
+      "plinth": {"material": "KF_Ashlar", "style_material": "plinth", "segs_per_m": 2, "flat_top": false, "lines": {"ground": 0.0}, "extras": [],
+        "pts": [[-0.06, 0.0], [0.10, 0.0], [0.10, 0.46], [0.02, 0.60], [-0.06, 0.60]]},
+      "cornice_classic": {"band": "stone_light", "style_material": null, "segs_per_m": 0, "flat_top": false, "lines": {},
+        "pts": [[-0.06, 0.0], [0.04, 0.0], [0.04, 0.07], [0.08, 0.09], [0.13, 0.15], [0.16, 0.20], [0.20, 0.22], [0.20, 0.36], [0.50, 0.36],
+                [0.52, 0.38], [0.52, 0.55], [0.55, 0.57], [0.59, 0.62], [0.61, 0.68], [0.64, 0.71], [0.64, 0.75], [-0.06, 0.78]],
+        "extras": [
+          {"what": "модульоны", "w": 0.11, "pitch": 0.5, "pts": [[0.20, 0.36], [0.47, 0.36], [0.47, 0.31], [0.30, 0.26], [0.20, 0.22]]},
+          {"what": "сухарики", "w": 0.055, "pitch": 0.25, "pts": [[0.12, 0.22], [0.245, 0.22], [0.245, 0.31], [0.12, 0.31]]}
+        ]},
+      "cornice_corbel": {"material": "KF_Brick_Red", "style_material": "wall", "segs_per_m": 0, "flat_top": false, "lines": {},
+        "pts": [[-0.06, 0.0], [0.055, 0.0], [0.055, 0.075], [0.11, 0.075], [0.11, 0.15], [0.165, 0.15], [0.165, 0.445], [0.22, 0.445],
+                [0.22, 0.52], [0.31, 0.52], [0.31, 0.592], [0.27, 0.64], [-0.06, 0.64]],
+        "extras": [
+          {"what": "кирпичные кронштейны", "w": 0.115, "pitch": 0.25, "pts": [[0.10, 0.225], [0.195, 0.225], [0.20, 0.335], [0.20, 0.445], [0.10, 0.445]]}
+        ]},
+      "cornice_shallow": {"band": "stone_light", "style_material": null, "segs_per_m": 0, "flat_top": true, "lines": {}, "extras": [],
+        "pts": [[-0.06, 0.0], [0.04, 0.0], [0.04, 0.06], [0.09, 0.09], [0.13, 0.14], [0.17, 0.19], [0.22, 0.21], [0.22, 0.30], [-0.06, 0.30]]},
+      "parapet": {"material": "KF_Brick_Red", "style_material": "wall", "segs_per_m": 2, "flat_top": false, "lines": {}, "extras": [],
+        "_doc": "Тело (толщина 0,30, лицо вровень с лицом стены) и слив «домиком» с напуском 0,06 — один контур, один материал стены из стиля.",
+        "pts": [[-0.30, 0.0], [0.0, 0.0], [0.0, 0.90], [0.06, 0.90], [0.06, 0.966], [-0.15, 0.991], [-0.36, 0.966], [-0.36, 0.90], [-0.30, 0.90]]},
+      "rust_band": {"material": "KF_Stucco_Smooth", "style_material": null, "segs_per_m": 1, "flat_top": false, "lines": {}, "extras": [],
+        "_doc": "Накладная полоса руста на высоту ряда 0,375: V-шов 0,06 из двух фасок соседних рядов, глубина 0,035.",
+        "pts": [[-0.02, 0.0], [0.0, 0.0], [0.035, 0.03], [0.035, 0.345], [0.0, 0.375], [-0.02, 0.375]]},
+      "beam_iron": {"band": "iron_painted", "style_material": null, "segs_per_m": 1, "flat_top": false, "lines": {"rust": 0.40}, "extras": [],
+        "_doc": "Двутавр-перемычка над открытым первым этажом: полка снизу на всю толщину стены.",
+        "pts": [[-0.50, 0.0], [0.05, 0.0], [0.05, 0.07], [0.03, 0.07], [0.03, 0.33], [0.05, 0.33], [0.05, 0.40], [-0.50, 0.40]]},
+      "jetty_beam": {"band": "wood_raw", "style_material": null, "segs_per_m": 2, "flat_top": false, "lines": {}, "extras": [],
+        "_doc": "Прогон выноса этажа: начало — на лице вынесенной стены на линии этажа, брус под ней.",
+        "pts": [[-0.25, -0.24], [0.05, -0.24], [0.05, 0.0], [-0.25, 0.0]]},
+      "gutter": {"band": "iron_painted", "style_material": null, "segs_per_m": 1, "flat_top": false, "lines": {"rust": 0.01}, "extras": [],
+        "_doc": "Желоб: начало — на кромке свеса кровли (низ), +Y — наружу от свеса.",
+        "pts": [[-0.03, -0.11], [0.10, -0.11], [0.13, -0.07], [0.13, 0.01], [-0.03, 0.01]]},
+      "gable_skew": {"band": "stone_dressed", "style_material": null, "segs_per_m": 0, "flat_top": false, "lines": {}, "extras": [],
+        "_doc": "Слив фронтона: X — вдоль ската, начало — на линии лица фронтона у кромки ската; ширина — стена 0,5 и напуски 0,06.",
+        "pts": [[-0.56, 0.0], [0.06, 0.0], [0.06, 0.12], [-0.56, 0.12]]}
+    },
+    "quoin": {
+      "_doc": "Руст угла ярусом 0,5: камень длинной стороной по одной грани, короткой — по другой; ярусы a и b чередуются. Внутренний угол — L-образный камень.",
+      "band": "stone_dressed", "course_h": 0.5, "long": 0.52, "short": 0.30, "proj": 0.035,
+      "inner_long": 0.36, "inner_short": 0.22, "inner_proj": 0.03, "inner_back": 0.05
+    },
+    "pilaster": {
+      "_doc": "Угловая пилястра ярусами: база, ствол 1 м (без горизонтальных фасок — стыки ярусов не видны), капитель из двух плит (cap_split — доля высоты нижней, cap_top_ratio — вынос верхней от нижней).",
+      "band": "stone_light", "w": 0.42, "proj": 0.06, "shaft_h": 1.0, "base_h": 0.32, "base_proj": 0.11,
+      "cap_h": 0.26, "cap_proj": 0.13, "cap_split": 0.55, "cap_top_ratio": 0.7
+    },
+    "column_iron": {
+      "_doc": [
+        "Чугунная колонна ярусами (профили v1 в ярусах 0,5 + 1 + 0,5; ствол — постоянного радиуса, чтобы ярусы ставились столбиком).",
+        "Отдельная колонна — ось на offset_y перед стеной; полуколонна — ось на лице стены, полукруг (тыл уходит в стену на half_back). lathe — (радиус, высота) снизу вверх."
+      ],
+      "band": "iron_painted", "sides": 12, "offset_y": 0.26, "half_back": 0.02,
+      "tiers": {
+        "base": {"h": 0.5, "plinth": [0.42, 0.22], "lathe": [[0.155, 0.22], [0.155, 0.27], [0.127, 0.31], [0.11, 0.38], [0.11, 0.5]]},
+        "shaft": {"h": 1.0, "lathe": [[0.11, 0.0], [0.11, 0.5], [0.11, 1.0]]},
+        "cap": {"h": 0.5, "lathe": [[0.11, 0.0], [0.11, 0.10], [0.137, 0.12], [0.137, 0.17], [0.11, 0.20], [0.15, 0.365], [0.20, 0.43]], "abacus": [0.44, 0.07]}
+      }
+    }
+  },
+
+  "roof_parts": {
+    "_doc": "Кровельная мелочь. Скаты и фронтоны строит Godot; отсюда — валики конька и ребра, желоб и слив фронтона (профили trims), пята фронтона, плита ступени, трубы.",
+    "roll_cap": {
+      "_doc": "Свинцовый валик: ось вдоль X на center_z над линией конька (ребра); нижняя половина уходит в кровлю.",
+      "ridge": {"band": "iron_painted", "r": 0.11, "center_z": 0.02, "sides": 8},
+      "hip": {"band": "iron_painted", "r": 0.08, "center_z": 0.015, "sides": 8}
+    },
+    "block": {
+      "_doc": "Каменные блоки: box — [x0, y0, z0, x1, y1, z1]. kneeler — пята у подошвы ската фронтона (угол стены, стена 0,5); crow_step — плита одной ступени ступенчатого фронтона (ступень 0,5 и напуск 0,05).",
+      "kneeler": {"band": "stone_dressed", "u_axis": "x", "bevel": "medium", "box": [-0.04, -0.52, 0.0, 0.40, 0.09, 0.35]},
+      "crow_step": {"band": "stone_dressed", "u_axis": "x", "bevel": "small", "box": [-0.05, -0.55, 0.0, 0.55, 0.05, 0.09]}
+    },
+    "chimney": {
+      "_doc": "Труба (числа v1): ствол закопчённого кирпича глубиной d и высотой h, пояс и двойной напуск на trim-листе, горшки на trim-листе (pot_lathe — радиус и высота над верхом напуска); ширина и число горшков — строка реестра.",
+      "material": "KF_Brick_Soot", "band": "stone_dressed", "pot_band": "iron_rust",
+      "d": 0.72, "h": 1.70, "band_z": 1.25, "band_h": 0.10, "band_proj": 0.04,
+      "cap1_h": 0.14, "cap1_proj": 0.06, "cap2_h": 0.10, "cap2_proj": 0.11,
+      "pot_sides": 8, "pot_lathe": [[0.12, -0.02], [0.095, 0.429], [0.125, 0.451], [0.125, 0.55], [0.071, 0.55]]
+    }
+  },
+
+  "details": {
+    "_doc": "Навесное и мелочь (kit_lib/v2_details.py). Числа v1, кроме указанного. Всё — на trim-листе (кроме стекла эркера): один материал на деталь.",
+    "common": {"jitter": 0.6},
+    "oriel": {
+      "_doc": "Гранёный эркер на ступенчатых консолях со свинцовой шатровой крышей. Начало — левый нижний угол отверстия в стене под эркер (ширина x1 - x0, высота body_z1 - body_z0); консоли свисают ниже. Тело — камень trim-листа, грани режутся по высоте на полосы (плотность).",
+      "body_band": "stone_dressed", "frame_band": "wood_painted", "roof_band": "iron_painted",
+      "x0": 0.20, "x1": 1.80, "proj": 0.58, "front_w": 0.90,
+      "body_z0": 0.25, "body_z1": 2.62, "panel_t": 0.14,
+      "win_w_front": 0.62, "win_w_side": 0.34, "win_z0": 0.75, "win_z1": 2.30, "reveal": 0.10,
+      "frame_w": 0.05, "frame_d": 0.05, "transom_h": 0.05,
+      "corbel_tiers": [[0.0, -0.25, 0.10], [-0.25, -0.50, 0.24], [-0.50, -0.80, 0.40]],
+      "corbel_inset_ratio": 0.6, "corbel_back": 0.10, "base_tier_inset": -0.03,
+      "cornice_h": 0.16, "cornice_proj": 0.08, "roof_rise": 0.48, "roof_back": 0.05
+    },
+    "balcony": {
+      "_doc": "Балкон: плиту (глубина из данных уровня, [[entrances]].depth) строит сборщик; здесь решётка на плите и кронштейны под ней. Ширина и глубина — строка реестра. Начало — линия пола на лице стены (верх плиты z = 0), низ плиты — slab_t. bracket_profile — (доля глубины, доля высоты кронштейна вниз от низа плиты).",
+      "band": "iron_painted", "slab_t": 0.12, "bracket_pitch_m": 1.0, "bracket_edge_m": 0.15, "bracket_w": 0.05, "bracket_h": 0.42,
+      "bracket_profile": [[0.0, 0.0], [0.85, 0.0], [0.75, -0.12], [0.35, -0.45], [0.0, -1.0]],
+      "rail_h": 1.0, "rail_w": 0.05, "bottom_rail_z": 0.10, "baluster_w": 0.018, "baluster_pitch": 0.15,
+      "post_w": 0.07, "finial_r": 0.05, "finial_sides": 6, "edge_inset": 0.06,
+      "finial_profile": [[0.5, 0.0], [1.0, 0.8], [0.7, 1.6], [0.0, 2.2]]
+    },
+    "hoist_beam": {
+      "_doc": "Балка тали над погрузочным проёмом: брус с блоком и крюком под дощатым козырьком. Начало — левый верхний угол проёма шириной w (строка реестра), балка по середине. z_base — низ балки над верхом проёма.",
+      "beam_band": "wood_raw", "iron_band": "iron_painted", "rust_band": "iron_rust",
+      "z_base": 0.06, "beam_w": 0.24, "beam_h": 0.30, "beam_len": 1.35, "beam_tail": 0.30,
+      "hanger_t": 0.02, "hanger_w": 0.06, "pulley_from_end": 0.18, "pulley_drop": 0.06,
+      "pulley_r": 0.17, "pulley_w": 0.07, "pulley_hub_ratio": 0.3, "pulley_hub_w": 0.02, "pulley_sides": 10,
+      "rod_w": 0.024, "hook_drop": 0.55, "hook_w": 0.04, "hook_len": 0.12, "hook_reach": 0.08,
+      "hood_w": 1.80, "hood_z_wall": 1.55, "hood_z_eave": 1.05, "hood_proj": 1.55, "hood_t": 0.08, "hood_back": 0.05,
+      "bracket_w": 0.05, "bracket_inset": 0.10
+    },
+    "catwalk": {
+      "_doc": "Решётчатый мостик: настил (полосы по глубине — плотность trim-листа), перила, подкосы к стене. Начало — уровень настила на лице стены; длина — строка реестра.",
+      "deck_band": "iron_rust", "band": "iron_painted",
+      "depth": 0.90, "deck_t": 0.05, "rail_h": 1.0, "mid_rail_z": 0.5, "post_w": 0.05, "post_pitch": 1.0, "rail_w": 0.045,
+      "toe_h": 0.10, "toe_t": 0.012, "toe_drop": 0.04,
+      "strut_w": 0.06, "strut_drop": 0.80, "strut_pitch": 1.0, "strut_reach": 0.85,
+      "wall_plate": [-0.02, 0.04, -0.10], "foot": [0.16, 0.24, 0.03]
+    },
+    "pipe_iron": {
+      "_doc": "Горизонтальная труба вдоль стены: ось на высоте 0 и offset_y от лица, фланец в начале, хомут в середине.",
+      "band": "iron_rust", "strap_band": "iron_painted", "r": 0.09, "offset_y": 0.22, "sides": 10,
+      "flange_r": 0.13, "flange_t": 0.04, "strap_w": 0.05, "strap_h": 0.05
+    },
+    "drainpipe": {
+      "_doc": "Водосточная труба ярусом tier_h (ось на X = 0, offset_y от лица), хомут с ушами на collar_z каждого яруса.",
+      "band": "iron_painted", "r": 0.05, "offset_y": 0.09, "sides": 8, "tier_h": 1.0,
+      "collar_r": 0.062, "collar_h": 0.06, "collar_z": [0.85], "ear_w": 0.16, "ear_h": 0.05
+    },
+    "drainpipe_flat": {
+      "_doc": "Плоский водосток для граней линии взгляда: полутруба вплотную к стене (вынос ≤ 0,05, план), полухомут; тыл уходит в стену на back.",
+      "band": "iron_painted", "r": 0.035, "sides": 8, "tier_h": 1.0, "back": 0.01,
+      "collar_r": 0.042, "collar_h": 0.05, "collar_z": [0.85]
+    },
+    "hopper": {
+      "_doc": "Воронка на верху водостока: ось трубы на X = 0; горловина трубы уходит вниз на neck.",
+      "band": "iron_painted", "w_top": 0.36, "w_bot": 0.16, "h": 0.42, "d_top": 0.22, "d_bot": 0.12,
+      "rim_h": 0.05, "rim_over": 0.02, "neck": 0.15
+    },
+    "shoe": {
+      "_doc": "Башмак водостока у земли: прямой отрезок до h, ниже — отвод наружу под kick_deg длиной kick_len; колено поднято так, что нижняя кромка отвода на земле, стык закрыт хомутом водостока.",
+      "band": "iron_painted", "h": 0.6, "kick_deg": 40.0, "kick_len": 0.32
+    },
+    "tie_plate": {
+      "_doc": "Анкерные шайбы меньше v1 (пробел 11): круглая ⌀ 0,22, крестовая в габарите 0,25. Выступ с бобышкой — 0,045 (линия взгляда ≤ 0,05). boss_profile — (доля boss_r, доля boss_t) от плиты наружу.",
+      "band": "iron_rust", "r": 0.11, "t": 0.015, "sides": 12, "bevel": 0.004,
+      "boss_r": 0.035, "boss_t": 0.03, "boss_sides": 6, "boss_profile": [[1.0, 0.0], [0.85, 0.6], [0.4, 1.0]],
+      "cross_len": 0.30, "cross_w": 0.05
+    },
+    "jetty_corbel": {
+      "_doc": "Ступенчатая каменная консоль под прогоном выноса: начало — лицо нижней стены, z = 0 — низ прогона; ступени к выносу proj (по умолчанию выноса этажа v1).",
+      "band": "stone_dressed", "proj": 0.35, "w": 0.20, "tiers": 3, "tier_h": 0.16, "back": 0.04
+    }
+  },
+
+  "vcolor": {
+    "_doc": [
+      "Вершинный цвет износа (RGBA, 0 — нет износа). Координаты — от начала модуля (низ или верх проёма).",
+      "below: значение у линии ref, плавно к 0 на fade_m вниз; выше линии — 0. in_opening — только в ширине проёма.",
+      "corner: у нижних углов откоса (Y<0), к 0 на радиусе radius_m.",
+      "above: значение у линии ref, плавно к 0 на fade_m вверх; ниже линии — 0.",
+      "Линии модуля: bottom, top, x0, x1 (проём); ground — земля у модулей, которые стоят на земле (цоколь, базы, башмак); rust — линия, под которой у чугуна и железа ржавые потёки (анкеры, балконы, балка тали, водостоки)."
+    ],
+    "rules": [
+      {"channel": "R", "kind": "below", "ref": "bottom", "fade_m": 0.6, "value": 0.8, "in_opening": false},
+      {"channel": "G", "kind": "below", "ref": "bottom", "fade_m": 1.2, "value": 0.7, "in_opening": true},
+      {"channel": "G", "kind": "below", "ref": "top", "fade_m": 1.2, "value": 0.5, "in_opening": true},
+      {"channel": "B", "kind": "corner", "radius_m": 0.35, "value": 0.7},
+      {"channel": "R", "kind": "above", "ref": "ground", "fade_m": 0.6, "value": 0.8},
+      {"channel": "B", "kind": "above", "ref": "ground", "fade_m": 0.4, "value": 0.6},
+      {"channel": "G", "kind": "below", "ref": "rust", "fade_m": 0.6, "value": 0.6, "in_opening": false}
+    ]
+  },
+
+  "export": {
+    "_doc": "Пути — от корня репозитория. Godot заменяет в именах узлов символы node_name_invalid на «_»: манифест пишет готовое имя узла.",
+    "glb": "game/assets/kit_facade/kit_facade.glb",
+    "manifest": "game/assets/kit_facade/kit_manifest.json",
+    "blend": "tools/blender/facade_kit/_build/kit2.blend",
+    "prefix": "KF_",
+    "node_name_invalid": ".:@/\"%",
+    "projection_tol_m": 0.005,
+    "vertex_color": "Color",
+    "copyright": "Собственная работа проекта (см. game/assets/kit_facade/README.md)"
+  },
+
+  "preview": {
+    "_doc": "Каталог вставок render_previews2.py: стена-заглушка KF_Brick_Red с отверстиями под вставки.",
+    "resolution": [1920, 820],
+    "eevee_samples": 32,
+    "gap_m": 1.4,
+    "hole_pad_m": 0.002,
+    "window_sill_m": 0.9,
+    "ground_rect_m": [-5.0, -5.0, 200.0, 20.0],
+    "ortho_margin": 1.04,
+    "hatch_row": {"x0": 1.0, "y": 2.0, "gap": 1.5},
+    "wall_margin_m": 0.6,
+    "wall_h_m": 4.2,
+    "sun_strength": 3.0,
+    "sun_angle_deg": [-55, 0, -30],
+    "camera_euler_deg": [80, 0, 196],
+    "camera_dist_m": 40.0,
+    "world_strength": 0.35,
+    "exposure": 0.0,
+    "catalog": {
+      "_doc": "Каталог деталей (кадр catalog): листы — разделы реестра; детали рядами перед стеной-заглушкой, ряд не шире row_w_m.",
+      "sheets": {"catalog_trims": ["trims"], "catalog_roof_details": ["roof_parts", "details"], "catalog_surrounds": ["surrounds"]},
+      "row_w_m": 26.0, "gap_m": 0.6, "row_gap_m": 0.9, "margin_m": 0.6
+    },
+    "sample_house": {
+      "_doc": [
+        "Образцовый дом (кадр sample_house): этажи levels_m, пролёты bay_m, угол «фасад + левый торец» в начале координат. Правила — как у одевальщика: прогоны серии от ноги угла, руст угла ярусами, обрамления по привязке манифеста.",
+        "Стены — плоскости-заглушки (KF_Brick_Red) с отверстиями. Свет — ночной, как у превью v1: луна, тёмное небо, тёплые фонари."
+      ],
+      "width_m": 9.0, "depth_m": 6.0, "levels_m": [4.5, 3.3, 3.3], "bay_m": 3.0,
+      "plinth": "plinth", "string_course": "string_course", "cornice": "cornice_classic", "parapet": "parapet",
+      "quoin": "quoin", "quoin_from_m": 0.6,
+      "storeys": [
+        {"bays": ["window_tall_1.2x3.0", "door_panel_1.4x2.4", "window_tall_1.2x3.0"], "sill_m": 0.9,
+         "surrounds": {"window_tall_1.2x3.0": ["rust_voussoir", "sill_stone"], "door_panel_1.4x2.4": ["rust_voussoir"]}},
+        {"bays": ["window_sash_1.1x2.1", "door_balcony_1.2x2.4", "window_sash_1.1x2.1"], "sill_m": 0.8,
+         "surrounds": {"window_sash_1.1x2.1": ["hood_mould", "sill_stone", "shutter_pair"], "door_balcony_1.2x2.4": ["hood_mould"]}},
+        {"bays": ["window_sash_1.1x2.1", "window_sash_1.1x2.1", "window_sash_1.1x2.1"], "sill_m": 0.8,
+         "surrounds": {"window_sash_1.1x2.1": ["lintel_stone", "keystone", "sill_flat"]}}
+      ],
+      "balcony": {"module": "balcony_iron_3x1.5", "storey": 1, "bay": 1},
+      "tie_plates": {"module": "tie_plate_cross", "storeys": [1, 2], "z_m": 2.9},
+      "drain": {"x_m": 8.55, "shoe": "drain_shoe", "pipe": "drainpipe_1", "hopper": "drain_hopper"},
+      "chimney": {"module": "chimney_4pot", "at_m": [5.5, -1.2]},
+      "resolution": [1600, 1200], "eevee_samples": 48,
+      "camera_loc": [-9.0, 17.0, 4.0], "camera_target": [3.6, -2.0, 6.6], "lens_mm": 30.0,
+      "night": {"world_color": [0.010, 0.013, 0.022], "moon_strength": 0.5, "moon_color": [0.55, 0.66, 1.0],
+                "moon_angle_deg": [-50, 0, -30], "exposure": 1.5, "lamp_color": [1.0, 0.58, 0.26], "lamp_power_w": 220,
+                "lamps": [[1.5, 2.2, 3.4], [7.5, 2.2, 3.4], [-2.0, -2.0, 3.4]]}
+    }
+  },
+
+  "wear": {
+    "_doc": "Слой износа (план): карта крупной вариации, грязь, атлас декалей. Всё процедурно, без источников. Пути — от корня репозитория.",
+    "out_dir": "game/assets/kit_facade/textures/procedural",
+    "check_dir": "tools/blender/facade_kit/_build/check",
+    "macro": {
+      "_doc": "KF_Macro_rgba.png: мировая карта, повтор tile_m. R — пятна, G — различие зданий, B — потёки, A — маска износа. scale — СКО канала вокруг 0,5; edges — порог smoothstep по нормированному шуму.",
+      "file": "KF_Macro_rgba.png",
+      "px": 512,
+      "tile_m": 6.0,
+      "r": {"lo_m": 0.25, "hi_m": 1.0, "seed": 101, "scale": 0.18},
+      "g": {"lo_m": 2.0, "hi_m": 4.0, "seed": 102, "scale": 0.18},
+      "b": {"x_m": [0.1, 0.3], "y_m": [1.0, 3.0], "seed": 103, "edges": [0.6, 2.0]},
+      "a": {"fine_lo_m": 0.05, "fine_hi_m": 0.2, "seed": 104, "fine_weight": 0.6, "edges": [-1.0, 1.0]},
+      "composite_check": {
+        "_doc": "Тест: карта на нейтральной серой основе: степенной закон с наклоном середины коридора, без выделенного масштаба. macro_light и macro_patch — опорные силы шейдера (план); facade_materials.json их не превышает.",
+        "base_L": 45.0,
+        "base_L_std": 6.0,
+        "base_spectrum": {"lo_m": 0.004, "hi_m": 6.0, "slope": -2.15, "seed": 7},
+        "macro_light": 0.12,
+        "macro_patch": 0.06
+      }
+    },
+    "grime": {
+      "_doc": "Слой 1 — грязь (класс wear): KF_Grime_albedo.png (альфа — разрыв пятен), KF_Grime_normal.jpg. Яркость — бесшовный шум со степенным спектром slope на длинах волн [lo_m; hi_m] м (noise.band_noise).",
+      "albedo_file": "KF_Grime_albedo.png",
+      "normal_file": "KF_Grime_normal.jpg",
+      "jpeg_quality": 92,
+      "px": 1024,
+      "tile_m": 2.0,
+      "spectrum": {"lo_m": 0.004, "hi_m": 2.0, "slope": -2.1, "seed": 301},
+      "L": 30.0,
+      "L_std": 4.5,
+      "chroma": 6.0,
+      "hue_deg": 75.0,
+      "alpha": {"lo_m": 0.1, "hi_m": 0.5, "seed": 302, "dark_weight": 0.3, "edges": [-1.0, 1.0]},
+      "normal_strength": 3.0,
+      "normal_blur_px": 2.0
+    },
+    "decals": {
+      "_doc": "Атлас декалей (план): цвет и нормали atlas_px, ORM orm_px. rect_px = round(size_m × px_per_m) от at_px; рамка pad_px пустая. Альфа — прямая (CHANNEL_PACKED), RGB заполнен и под прозрачной частью. Число размещений на квартал — одевальщик.",
+      "json": "game/data/art/decals.json",
+      "albedo_file": "KF_Decals_albedo.png",
+      "normal_file": "KF_Decals_normal.png",
+      "orm_file": "KF_Decals_orm.png",
+      "atlas_px": 2048,
+      "orm_px": 1024,
+      "px_per_m": 768,
+      "pad_px": 4,
+      "edge_px": 24,
+      "items": {
+        "soot_window":     {"kind": "soot",  "size_m": [1.0, 1.2],  "at_px": [0, 0],       "seed": 401},
+        "rust_drip":       {"kind": "drip",  "size_m": [0.3, 1.2],  "at_px": [768, 0],     "seed": 402},
+        "crack":           {"kind": "crack", "size_m": [0.6, 0.6],  "at_px": [998, 0],     "seed": 403},
+        "plaster_spall":   {"kind": "spall", "size_m": [0.75, 0.6], "at_px": [1459, 0],    "seed": 404},
+        "crack_2":         {"kind": "crack", "size_m": [0.6, 0.6],  "at_px": [998, 461],   "seed": 405},
+        "plaster_spall_2": {"kind": "spall", "size_m": [0.75, 0.6], "at_px": [1459, 461],  "seed": 406},
+        "damp_base":       {"kind": "damp",  "size_m": [1.5, 0.6],  "at_px": [0, 922],     "seed": 407},
+        "moss_base":       {"kind": "moss",  "size_m": [1.0, 0.4],  "at_px": [1152, 922],  "seed": 408},
+        "moss_base_2":     {"kind": "moss",  "size_m": [1.0, 0.4],  "at_px": [1152, 1229], "seed": 409},
+        "damp_base_2":     {"kind": "damp",  "size_m": [1.5, 0.6],  "at_px": [0, 1383],    "seed": 410},
+        "soot_small":      {"kind": "soot",  "size_m": [0.6, 0.6],  "at_px": [1152, 1536], "seed": 411},
+        "rust_drip_short": {"kind": "drip",  "size_m": [0.3, 0.6],  "at_px": [1613, 1536], "seed": 412}
+      },
+      "kinds": {
+        "soot":  {"color": {"L": 33.0, "L_std": 2.5, "chroma": 3.0, "hue_deg": 72.0}, "alpha_max": 0.85,
+                  "roughness": 0.92, "normal_strength": 0.0, "ao": 1.0,
+                  "mottle_m": [0.05, 0.2], "streak_x_m": [0.05, 0.2], "streak_y_m": [0.3, 1.0],
+                  "width": [0.2, 0.45], "rise_gamma": 1.3, "gain": 2.0, "streak_depth": 0.3},
+        "drip":  {"color": {"L": 38.0, "L_std": 3.0, "chroma": 11.0, "hue_deg": 63.0}, "alpha_max": 0.9,
+                  "roughness": 0.8, "normal_strength": 1.5, "ao": 1.0,
+                  "mottle_m": [0.02, 0.08], "streaks": 3, "width_m": [0.012, 0.035], "length": [0.45, 0.95],
+                  "wobble_m": 0.008, "wobble_band_m": [0.3, 1.2],
+                  "x_main": [0.4, 0.6], "x_other": [0.15, 0.85], "drop_len": 1.5, "taper": 0.5, "drop_bulge": 0.8, "fade": 0.4},
+        "crack": {"color": {"L": 31.0, "L_std": 2.0, "chroma": 4.0, "hue_deg": 75.0}, "alpha_max": 1.0,
+                  "roughness": 0.95, "normal_strength": 4.0, "ao": 0.6,
+                  "mottle_m": [0.02, 0.08], "length_m": 0.5, "step_px": 2.0, "turn_rad": 0.12,
+                  "branches": 3, "width_px": 2.5, "halo_px": 7.0, "halo_alpha": 0.35,
+                  "branch_turn_rad": [0.5, 1.1], "start_range": [0.4, 0.6], "core_gain": 1.5},
+        "spall": {"color": {"L": 44.0, "L_std": 3.0, "chroma": 11.0, "hue_deg": 62.0},
+                  "rim_color": {"L": 58.0, "L_std": 2.0, "chroma": 6.0, "hue_deg": 80.0}, "alpha_max": 1.0,
+                  "roughness": 0.9, "normal_strength": 3.0, "ao": 1.0,
+                  "mottle_m": [0.03, 0.12], "radius": 0.7, "jag": 0.22, "jag_m": [0.15, 0.5], "rim_px": 6.0,
+                  "center_range": [0.45, 0.55], "depth_px": 12.0},
+        "damp":  {"color": {"L": 31.0, "L_std": 2.5, "chroma": 5.0, "hue_deg": 76.0}, "alpha_max": 0.85,
+                  "roughness": 0.55, "normal_strength": 0.0, "ao": 1.0,
+                  "mottle_m": [0.05, 0.25], "edge_height": 0.55, "edge_amp": 0.14, "edge_m": [0.1, 0.8],
+                  "soft_px": 10.0},
+        "moss":  {"color": {"L": 36.0, "L_std": 3.0, "chroma": 11.0, "hue_deg": 90.0}, "alpha_max": 1.0,
+                  "roughness": 0.97, "normal_strength": 2.0, "ao": 1.0,
+                  "mottle_m": [0.01, 0.05], "patch_m": [0.03, 0.15], "bias": 2.2, "bias_from": 0.6, "edges": [0.2, 0.7], "bump_m": [0.005, 0.02]}
+      }
+    }
+  }
+}

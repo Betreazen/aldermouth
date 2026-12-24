@@ -1,0 +1,111 @@
+# Проверки проекта на Linux (М6): тот же tools/check.sh, что локально и в хуке.
+# Объекты LFS берутся из кэша: ключ — список OID в HEAD, из сети докачивается только новое
+# (лимит трафика LFS — 10 ГиБ в месяц, весь набор ≈ 0,6 ГиБ).
+# Не здесь: боты по маршрутам и Windows-экспорт (по тегу и вручную).
+# Действия — на Node 24 (сверено по релизам и action.yml 19.12.2026): checkout v7, cache v6,
+# upload-artifact v7; Swatinem/rust-cache@v2 — уже node24, dtolnay/rust-toolchain — составное, без Node.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.7.2"
+  # SHA512-SUMS.txt релиза 4.7.2-stable, строка Godot_v4.7.2-stable_linux.x86_64.zip
+  GODOT_SHA512: 9aa00f7a605200940bce3027a567b782f49bd8e940dd06ae9e987bd65aee1b1467edd56ed84fcdcbdd44354bf613bdbb4e5d2913e925850368e150c59ed54c65
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    name: tools/check.sh (Linux)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout без LFS
+        uses: actions/checkout@v7
+        with:
+          lfs: false
+
+      - name: Список объектов LFS (ключ кэша)
+        run: git lfs ls-files --long | cut -d ' ' -f1 | sort > .lfs-assets-id
+
+      - name: Кэш LFS
+        uses: actions/cache@v6
+        with:
+          path: .git/lfs
+          # v1 — поднять, чтобы сбросить разросшийся кэш (старые объекты из restore-keys копятся)
+          key: lfs-v1-${{ hashFiles('.lfs-assets-id') }}
+          restore-keys: lfs-v1-
+
+      - name: git lfs pull (только недостающее)
+        run: |
+          git lfs install --local
+          git lfs pull
+          du -sh .git/lfs
+
+      # Версия Rust одна на ПК, хук и CI — channel из rust-toolchain.toml (нижняя граница
+      # сборки — rust-version в rust/Cargo.toml)
+      - name: Версия Rust из rust-toolchain.toml
+        run: |
+          v=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
+          test -n "$v" || { echo "нет channel в rust-toolchain.toml"; exit 1; }
+          echo "RUST_TOOLCHAIN=$v" >> "$GITHUB_ENV"
+
+      - name: Rust ${{ env.RUST_TOOLCHAIN }}
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+          components: clippy, rustfmt
+
+      - name: Кэш Cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+
+      - name: Кэш Godot
+        id: godot-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT_VERSION }}-linux-x86_64
+
+      - name: Скачать Godot ${{ env.GODOT_VERSION }}
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: |
+          zip="Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          mkdir -p ~/godot
+          cd ~/godot
+          curl -fsSL --retry 3 -o "$zip" \
+            "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/$zip"
+          echo "${GODOT_SHA512}  $zip" | sha512sum -c -
+          unzip -q "$zip"
+          rm "$zip"
+
+      - name: GODOT в окружение
+        run: |
+          godot="$HOME/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64"
+          chmod +x "$godot"
+          "$godot" --headless --version
+          echo "GODOT=$godot" >> "$GITHUB_ENV"
+
+      - name: tools/check.sh
+        run: bash tools/check.sh
+
+      - name: Отчёт GUT
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: gut-junit
+          path: game/reports/gut-junit.xml
+          if-no-files-found: ignore
+          retention-days: 14

@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/shaders/world_block.gdshader" id="1_5bvub"]
+[ext_resource type="Texture2D" path="res://assets/third_party/polyhaven/textures/weathered_planks/weathered_planks_diff_1k.jpg" id="2_hrib6"]
+[ext_resource type="Texture2D" path="res://assets/third_party/polyhaven/textures/weathered_planks/weathered_planks_arm_1k.jpg" id="3_q2cci"]
+[ext_resource type="Texture2D" path="res://assets/third_party/polyhaven/textures/weathered_planks/weathered_planks_nor_gl_1k.jpg" id="4_lbqea"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_5bvub")
+shader_parameter/side_albedo = ExtResource("2_hrib6")
+shader_parameter/side_normal = ExtResource("4_lbqea")
+shader_parameter/side_arm = ExtResource("3_q2cci")
+shader_parameter/side_tint = Color(0.32, 0.27, 0.24, 1)
+shader_parameter/side_tile_size = 2.0
+shader_parameter/top_albedo = ExtResource("2_hrib6")
+shader_parameter/top_normal = ExtResource("4_lbqea")
+shader_parameter/top_arm = ExtResource("3_q2cci")
+shader_parameter/top_tint = Color(0.38, 0.33, 0.29, 1)
+shader_parameter/top_tile_size = 2.0
+shader_parameter/top_wetness = 0.2

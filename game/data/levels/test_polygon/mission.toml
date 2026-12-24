@@ -1,0 +1,21 @@
+# Миссия полигона: устранить надсмотрщика на террасе и уйти к эвакуации. Исполняет ядро
+# (`stealth_core::mission`), `MissionDirector` показывает задачу и итог.
+id = "test_polygon_main"
+title = "MISSION_TEST_POLYGON_TITLE"
+triggers = []
+
+[[objectives]]
+id = "eliminate_overseer"
+title = "HUD_OBJECTIVE_ELIMINATE"
+kind = "eliminate"
+required = true
+requires = []
+target = "overseer"
+
+[[objectives]]
+id = "extract"
+title = "HUD_OBJECTIVE_EXTRACT"
+kind = "reach"
+required = true
+requires = ["eliminate_overseer"]
+area = "extraction"

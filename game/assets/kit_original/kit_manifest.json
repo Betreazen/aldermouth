@@ -1,0 +1,660 @@
+{
+  "generator": "tools/blender/facade_kit/build_kit.py",
+  "grid": {
+    "module_w": 2.0,
+    "half_w": 1.0,
+    "storey_h": 3.0,
+    "wall_t": 0.4,
+    "building_depth": 6.0
+  },
+  "texel_px_per_m": 1024,
+  "modules": [
+    {
+      "name": "KO_wall_brick_red_2x3",
+      "family": "wall",
+      "tris": 76,
+      "size_m": [
+        2.0,
+        3.0,
+        0.4
+      ],
+      "anchor": "bottom-left-front corner of the bay on the storey line; front face on the wall plane",
+      "materials": [
+        "KO_Brick_Red"
+      ]
+    },
+    {
+      "name": "KO_wall_brick_yellow_2x3",
+      "family": "wall",
+      "tris": 76,
+      "size_m": [
+        2.0,
+        3.0,
+        0.4
+      ],
+      "anchor": "bottom-left-front corner of the bay on the storey line; front face on the wall plane",
+      "materials": [
+        "KO_Brick_Yellow"
+      ]
+    },
+    {
+      "name": "KO_wall_brick_dark_2x3",
+      "family": "wall",
+      "tris": 76,
+      "size_m": [
+        2.0,
+        3.0,
+        0.4
+      ],
+      "anchor": "bottom-left-front corner of the bay on the storey line; front face on the wall plane",
+      "materials": [
+        "KO_Brick_Dark"
+      ]
+    },
+    {
+      "name": "KO_wall_rubble_2x3",
+      "family": "wall",
+      "tris": 76,
+      "size_m": [
+        2.0,
+        3.0,
+        0.4
+      ],
+      "anchor": "bottom-left-front corner of the bay on the storey line; front face on the wall plane",
+      "materials": [
+        "KO_Rubble"
+      ]
+    },
+    {
+      "name": "KO_wall_harl_2x3",
+      "family": "wall",
+      "tris": 76,
+      "size_m": [
+        2.0,
+        3.0,
+        0.4
+      ],
+      "anchor": "bottom-left-front corner of the bay on the storey line; front face on the wall plane",
+      "materials": [
+        "KO_Harl"
+      ]
+    },
+    {
+      "name": "KO_wall_brick_red_1x3",
+      "family": "wall",
+      "tris": 44,
+      "size_m": [
+        1.0,
+        3.0,
+        0.4
+      ],
+      "anchor": "bottom-left-front corner of the bay on the storey line; front face on the wall plane",
+      "materials": [
+        "KO_Brick_Red"
+      ]
+    },
+    {
+      "name": "KO_wall_rusticated_stucco_2x3",
+      "family": "wall",
+      "tris": 316,
+      "size_m": [
+        2.0,
+        3.0,
+        0.4
+      ],
+      "anchor": "bottom-left-front corner of the bay on the storey line; front face on the wall plane",
+      "materials": [
+        "KO_Stucco"
+      ]
+    },
+    {
+      "name": "KO_plinth_2",
+      "family": "wall",
+      "tris": 46,
+      "size_m": [
+        2.0,
+        0.6,
+        0.16
+      ],
+      "anchor": "bottom of the wall at ground level; stands proud of the wall face",
+      "materials": [
+        "KO_Ashlar"
+      ]
+    },
+    {
+      "name": "KO_plinth_corner",
+      "family": "wall",
+      "tris": 32,
+      "size_m": [
+        0.1,
+        0.6,
+        0.1
+      ],
+      "anchor": "the outer corner of the two wall faces (module authored for the front-LEFT corner; rotate in 90 deg steps about the vertical axis for the other corners); ground level",
+      "materials": [
+        "KO_Ashlar"
+      ]
+    },
+    {
+      "name": "KO_window_sash_brick_red_2x3",
+      "family": "window",
+      "tris": 606,
+      "size_m": [
+        2.0,
+        3.0,
+        0.4
+      ],
+      "anchor": "bottom-left-front corner of the bay on the storey line; front face on the wall plane",
+      "materials": [
+        "KO_Brick_Red",
+        "KO_Trim",
+        "KO_Glass"
+      ]
+    },
+    {
+      "name": "KO_window_sash_brick_red_lit_2x3",
+      "family": "window",
+      "tris": 606,
+      "size_m": [
+        2.0,
+        3.0,
+        0.4
+      ],
+      "anchor": "bottom-left-front corner of the bay on the storey line; front face on the wall plane",
+      "materials": [
+        "KO_Brick_Red",
+        "KO_Trim",
+        "KO_Glass_Lit"
+      ]
+    },
+    {
+      "name": "KO_window_sash_stucco_2x3",
+      "family": "window",
+      "tris": 606,
+      "size_m": [
+        2.0,
+        3.0,
+        0.4
+      ],
+      "anchor": "bottom-left-front corner of the bay on the storey line; front face on the wall plane",
+      "materials": [
+        "KO_Stucco",
+        "KO_Trim",
+        "KO_Glass"
+      ]
+    },
+    {
+      "name": "KO_window_tenement_harl_2x3",
+      "family": "window",
+      "tris": 634,
+      "size_m": [
+        2.0,
+        3.0,
+        0.4
+      ],
+      "anchor": "bottom-left-front corner of the bay on the storey line; front face on the wall plane",
+      "materials": [
+        "KO_Harl",
+        "KO_Trim",
+        "KO_Glass"
+      ]
+    },
+    {
+      "name": "KO_window_arched_brick_yellow_2x3",
+      "family": "window",
+      "tris": 749,
+      "size_m": [
+        2.0,
+        3.0,
+        0.4
+      ],
+      "anchor": "bottom-left-front corner of the bay on the storey line; front face on the wall plane",
+      "materials": [
+        "KO_Brick_Yellow",
+        "KO_Brick_Red",
+        "KO_Trim",
+        "KO_Glass"
+      ]
+    },
+    {
+      "name": "KO_door_townhouse_stucco_2x3",
+      "family": "door",
+      "tris": 630,
+      "size_m": [
+        2.0,
+        3.0,
+        0.4
+      ],
+      "anchor": "bottom-left-front corner of the bay on the storey line; front face on the wall plane",
+      "materials": [
+        "KO_Stucco",
+        "KO_Trim",
+        "KO_Glass_Lit"
+      ]
+    },
+    {
+      "name": "KO_door_loading_brick_yellow_2x3",
+      "family": "door",
+      "tris": 388,
+      "size_m": [
+        2.0,
+        3.0,
+        0.4
+      ],
+      "anchor": "bottom-left-front corner of the bay on the storey line; front face on the wall plane",
+      "materials": [
+        "KO_Brick_Yellow",
+        "KO_Wood",
+        "KO_Trim"
+      ]
+    },
+    {
+      "name": "KO_door_cart_brick_yellow_4x3",
+      "family": "door",
+      "tris": 632,
+      "size_m": [
+        4.0,
+        3.0,
+        0.4
+      ],
+      "anchor": "bottom-left-front corner of the bay on the storey line; front face on the wall plane (4 m wide)",
+      "materials": [
+        "KO_Brick_Yellow",
+        "KO_Wood",
+        "KO_Trim"
+      ]
+    },
+    {
+      "name": "KO_hoist_beam",
+      "family": "door",
+      "tris": 228,
+      "size_m": [
+        1.8,
+        2.15,
+        1.55
+      ],
+      "anchor": "same origin as the 2 m x 3 m bay it is attached to (bottom-left on the wall face line); normally the top loading-door bay",
+      "materials": [
+        "KO_Trim",
+        "KO_Slate",
+        "KO_Wood"
+      ]
+    },
+    {
+      "name": "KO_corner_quoins_outer_3",
+      "family": "corner",
+      "tris": 264,
+      "size_m": [
+        0.52,
+        3.0,
+        0.52
+      ],
+      "anchor": "the outer corner of the two wall faces (module authored for the front-LEFT corner; rotate in 90 deg steps about the vertical axis for the other corners)",
+      "materials": [
+        "KO_Trim"
+      ]
+    },
+    {
+      "name": "KO_corner_pilaster_outer_3",
+      "family": "corner",
+      "tris": 176,
+      "size_m": [
+        0.42,
+        3.0,
+        0.42
+      ],
+      "anchor": "the outer corner of the two wall faces (module authored for the front-LEFT corner; rotate in 90 deg steps about the vertical axis for the other corners)",
+      "materials": [
+        "KO_Trim"
+      ]
+    },
+    {
+      "name": "KO_corner_quoins_inner_3",
+      "family": "corner",
+      "tris": 528,
+      "size_m": [
+        0.36,
+        3.0,
+        0.36
+      ],
+      "anchor": "the inner (concave) corner line; front wall along +X, return wall along +Y",
+      "materials": [
+        "KO_Trim"
+      ]
+    },
+    {
+      "name": "KO_column_cast_iron_3",
+      "family": "corner",
+      "tris": 324,
+      "size_m": [
+        0.44,
+        3.0,
+        0.44
+      ],
+      "anchor": "column axis on the module origin X, standing in front of the wall face (axis at +offset_y)",
+      "materials": [
+        "KO_Trim"
+      ]
+    },
+    {
+      "name": "KO_beam_iron_2",
+      "family": "corner",
+      "tris": 124,
+      "size_m": [
+        2.0,
+        0.4,
+        0.4
+      ],
+      "anchor": "bottom-left-front of the beam (beam soffit on the opening head)",
+      "materials": [
+        "KO_Trim"
+      ]
+    },
+    {
+      "name": "KO_string_course_2",
+      "family": "trim",
+      "tris": 56,
+      "size_m": [
+        2.0,
+        0.22,
+        0.14
+      ],
+      "anchor": "storey line on the wall face (profile is centred on it)",
+      "materials": [
+        "KO_Trim"
+      ]
+    },
+    {
+      "name": "KO_string_course_corner",
+      "family": "trim",
+      "tris": 40,
+      "size_m": [
+        0.1,
+        0.22,
+        0.1
+      ],
+      "anchor": "the outer corner of the two wall faces (module authored for the front-LEFT corner; rotate in 90 deg steps about the vertical axis for the other corners); storey line",
+      "materials": [
+        "KO_Trim"
+      ]
+    },
+    {
+      "name": "KO_cornice_classic_2",
+      "family": "trim",
+      "tris": 614,
+      "size_m": [
+        2.0,
+        0.78,
+        0.64
+      ],
+      "anchor": "top of the wall on the wall face line; cornice sits on top of the wall",
+      "materials": [
+        "KO_Trim"
+      ]
+    },
+    {
+      "name": "KO_cornice_classic_corner",
+      "family": "trim",
+      "tris": 128,
+      "size_m": [
+        0.64,
+        0.78,
+        0.64
+      ],
+      "anchor": "the outer corner of the two wall faces (module authored for the front-LEFT corner; rotate in 90 deg steps about the vertical axis for the other corners); top of the wall",
+      "materials": [
+        "KO_Trim"
+      ]
+    },
+    {
+      "name": "KO_cornice_corbel_2",
+      "family": "trim",
+      "tris": 522,
+      "size_m": [
+        2.0,
+        0.6399999999999999,
+        0.71
+      ],
+      "anchor": "top of the wall on the wall face line",
+      "materials": [
+        "KO_Brick_Dark",
+        "KO_Trim"
+      ]
+    },
+    {
+      "name": "KO_cornice_corbel_corner",
+      "family": "trim",
+      "tris": 112,
+      "size_m": [
+        0.31,
+        0.6399999999999999,
+        0.31
+      ],
+      "anchor": "the outer corner of the two wall faces (module authored for the front-LEFT corner; rotate in 90 deg steps about the vertical axis for the other corners); top of the wall",
+      "materials": [
+        "KO_Brick_Dark",
+        "KO_Trim"
+      ]
+    },
+    {
+      "name": "KO_parapet_brick_red_2",
+      "family": "trim",
+      "tris": 106,
+      "size_m": [
+        2.0,
+        1.01,
+        0.3
+      ],
+      "anchor": "bottom-left-front on the wall face line (sits on the cornice top)",
+      "materials": [
+        "KO_Brick_Red",
+        "KO_Trim"
+      ]
+    },
+    {
+      "name": "KO_roof_slate_2",
+      "family": "roof",
+      "tris": 198,
+      "size_m": [
+        2.0,
+        4.544444020226344,
+        3.35
+      ],
+      "anchor": "front eave line at the top of the wall (wall face line); slope rises towards -Y (into the building). Back slope = same module rotated 180 deg about the vertical, origin at (x+2, depth)",
+      "materials": [
+        "KO_Slate",
+        "KO_Trim"
+      ]
+    },
+    {
+      "name": "KO_gable_plain_brick_yellow",
+      "family": "roof",
+      "tris": 192,
+      "size_m": [
+        6.0,
+        4.654444020226343,
+        0.4
+      ],
+      "anchor": "gable wall authored like a facade (front face +Y), X across the building depth, origin at the eave corner on top of the side wall; place with the same rotation as the side wall modules",
+      "materials": [
+        "KO_Brick_Yellow",
+        "KO_Trim"
+      ]
+    },
+    {
+      "name": "KO_gable_plain_brick_red",
+      "family": "roof",
+      "tris": 192,
+      "size_m": [
+        6.0,
+        4.654444020226343,
+        0.4
+      ],
+      "anchor": "gable wall authored like a facade (front face +Y), X across the building depth, origin at the eave corner on top of the side wall; place with the same rotation as the side wall modules",
+      "materials": [
+        "KO_Brick_Red",
+        "KO_Trim"
+      ]
+    },
+    {
+      "name": "KO_gable_crowstep_rubble",
+      "family": "roof",
+      "tris": 580,
+      "size_m": [
+        6.0,
+        4.798444020226343,
+        0.4
+      ],
+      "anchor": "as gable_plain: facade-style gable, origin at the eave corner on top of the side wall",
+      "materials": [
+        "KO_Rubble",
+        "KO_Trim"
+      ]
+    },
+    {
+      "name": "KO_chimney_cluster",
+      "family": "roof",
+      "tris": 480,
+      "size_m": [
+        1.6,
+        2.49,
+        0.72
+      ],
+      "anchor": "bottom-left-front of the stack (sink the base into the roof or onto a gable apex)",
+      "materials": [
+        "KO_Brick_Dark",
+        "KO_Trim"
+      ]
+    },
+    {
+      "name": "KO_oriel_2x3",
+      "family": "detail",
+      "tris": 1206,
+      "size_m": [
+        1.6,
+        4.0600000000000005,
+        0.6599999999999999
+      ],
+      "anchor": "same origin as the 2 m x 3 m bay it is attached to (bottom-left on the wall face line); place in front of a plain wall bay, corbels hang into the storey below",
+      "materials": [
+        "KO_Stucco",
+        "KO_Trim",
+        "KO_Glass"
+      ]
+    },
+    {
+      "name": "KO_jetty_harl_2x3",
+      "family": "detail",
+      "tris": 648,
+      "size_m": [
+        2.0,
+        3.72,
+        0.75
+      ],
+      "anchor": "bottom-left-front on the storey line of the plain wall below; the wall face is pushed to +proj",
+      "materials": [
+        "KO_Harl",
+        "KO_Trim"
+      ]
+    },
+    {
+      "name": "KO_balcony_iron_2",
+      "family": "detail",
+      "tris": 672,
+      "size_m": [
+        2.0,
+        1.42,
+        0.62
+      ],
+      "anchor": "floor line of the storey on the wall face line (slab top at z=0)",
+      "materials": [
+        "KO_Trim"
+      ]
+    },
+    {
+      "name": "KO_drainpipe_3",
+      "family": "detail",
+      "tris": 96,
+      "size_m": [
+        0.12,
+        3.0,
+        0.14
+      ],
+      "anchor": "pipe axis on the module origin X, at the wall face line; stack per 3 m",
+      "materials": [
+        "KO_Trim"
+      ]
+    },
+    {
+      "name": "KO_drain_hopper",
+      "family": "detail",
+      "tris": 116,
+      "size_m": [
+        0.36,
+        0.47,
+        0.22
+      ],
+      "anchor": "centred on the pipe axis X; place on top of the last drainpipe",
+      "materials": [
+        "KO_Trim"
+      ]
+    },
+    {
+      "name": "KO_tie_plate_round",
+      "family": "detail",
+      "tris": 156,
+      "size_m": [
+        0.34,
+        0.34,
+        0.07
+      ],
+      "anchor": "centre of the plate on the wall face (decal-like, 2 cm proud)",
+      "materials": [
+        "KO_Trim"
+      ]
+    },
+    {
+      "name": "KO_tie_plate_cross",
+      "family": "detail",
+      "tris": 120,
+      "size_m": [
+        0.46499999999999997,
+        0.46499999999999997,
+        0.07
+      ],
+      "anchor": "centre of the cross on the wall face",
+      "materials": [
+        "KO_Trim"
+      ]
+    },
+    {
+      "name": "KO_catwalk_iron_2",
+      "family": "detail",
+      "tris": 292,
+      "size_m": [
+        2.0,
+        1.8,
+        0.9
+      ],
+      "anchor": "walking surface level on the wall face line (deck top at z=0); one post per module",
+      "materials": [
+        "KO_Grate",
+        "KO_Trim"
+      ]
+    },
+    {
+      "name": "KO_pipe_iron_2",
+      "family": "detail",
+      "tris": 80,
+      "size_m": [
+        2.0,
+        0.26,
+        0.35
+      ],
+      "anchor": "pipe run start: axis at height 0 on the wall face line, X along the run",
+      "materials": [
+        "KO_Trim"
+      ]
+    }
+  ]
+}

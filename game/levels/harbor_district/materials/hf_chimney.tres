@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/shaders/generated_prop.gdshader" id="1_trxp3"]
+[ext_resource type="Texture2D" path="res://assets/generated/higgsfield/chimney/hf_chimney_diffuse.jpg" id="2_3ctpj"]
+[ext_resource type="Texture2D" path="res://assets/generated/higgsfield/chimney/hf_chimney_normal.jpg" id="3_q6an0"]
+[ext_resource type="Texture2D" path="res://assets/generated/higgsfield/chimney/hf_chimney_orm.jpg" id="4_ponat"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_trxp3")
+shader_parameter/albedo_texture = ExtResource("2_3ctpj")
+shader_parameter/orm_texture = ExtResource("4_ponat")
+shader_parameter/normal_texture = ExtResource("3_q6an0")
+shader_parameter/albedo_boost = 1.6
+shader_parameter/metallic_scale = 1.0
+shader_parameter/roughness_bias = 0.0

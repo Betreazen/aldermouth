@@ -1,0 +1,12 @@
+# Происхождение группы ассетов. Действует на все файлы этой папки и вложенных,
+# пока ниже не встретится свой PROVENANCE.toml. Формат и проверка — tools/check_provenance.sh.
+
+source = "Higgsfield AI (генерация проекта)"
+author = "Betreazen (генерация ИИ)"
+license = "higgsfield-terms"
+date = "2026-12-14"
+ai_generated = true
+tool = "Higgsfield AI (higgsfield CLI 1.2.2): GPT Image 2.5 (концепт-лист, 31265e34-2dfa-4266-be49-77a1fad5d494) -> Hyper3D Rodin Gen-2.5 Fast Image to 3D (3D, 60acee6a-f51d-4e2c-98aa-6c09607f9571)"
+prompt = "Game asset concept sheet for an original 19th-century industrial port city stealth game. Exactly ONE object shown twice, side by side with a wide empty gap between the two views: LEFT a straight front view, RIGHT a three-quarter view from slightly above. Full object visible in both views, not cropped, centred, same scale. Plain flat light-grey seamless background, no floor, no scene, no other objects. Even soft neutral studio lighting, no coloured light, minimal shadows, so the painted materials read as true colours. Painterly hand-crafted look: oil-paint texture, chunky slightly exaggerated proportions, worn edges, soot and grime, salt stains. Use the reference image only for palette and painterly style, not for content. No text, no labels, no logos. Object: a rooftop brick chimney stack cluster: a tall rectangular soot-blackened brick stack with a stone cap band and four terracotta chimney pots of different heights on top, as a standalone object."
+prompt_note = "Промпт концепт-листа; 3D-генерация без промпта, вход — правая половина листа. Источник: <staging>/higgsfield/sheets/sheet_06_chimney.provenance.json, <staging>/higgsfield/models/chimney/rodin_2_5_fast/provenance.json"
+disclosure = "Сгенерировано ИИ (Higgsfield: GPT Image 2.5 и Hyper3D Rodin Gen-2.5 Fast), не ручная работа"

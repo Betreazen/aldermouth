@@ -1,0 +1,9 @@
+# Происхождение группы ассетов. Действует на все файлы этой папки и вложенных,
+# пока ниже не встретится свой PROVENANCE.toml. Формат и проверка — tools/check_provenance.sh.
+
+source = "свой набор, Blender, tools/blender/facade_kit"
+author = "Betreazen"
+license = "proprietary-own"
+date = "2026-12-14"
+ai_generated = false
+note = "Геометрия — собственная (скрипт build_kit.py). Вшитые текстуры получены из CC0-текстур Poly Haven (factory_brick, worn_plaster_wall, roof_slates_02, weathered_planks, rusty_metal_02, dark_brick_wall, stacked_stone_wall, granite_wall, castle_brick_07, metal_grate_rusty, rusty_painted_metal; https://polyhaven.com/license): уменьшены, перекрашены, собраны в trim-лист. См. README.md."

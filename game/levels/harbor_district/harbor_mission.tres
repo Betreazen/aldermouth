@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="MissionDefinition" format=3]
+
+[ext_resource type="Script" path="res://features/mission/mission_definition.gd" id="1_mission"]
+[ext_resource type="Script" path="res://features/mission/objective_definition.gd" id="2_objective"]
+
+[sub_resource type="Resource" id="eliminate"]
+script = ExtResource("2_objective")
+kind = 0
+title_key = &"HUD_OBJECTIVE_ELIMINATE_HARBOR"
+
+[sub_resource type="Resource" id="extract"]
+script = ExtResource("2_objective")
+kind = 1
+title_key = &"HUD_OBJECTIVE_EXTRACT_HARBOR"
+
+[resource]
+script = ExtResource("1_mission")
+objectives = Array[ExtResource("2_objective")]([SubResource("eliminate"), SubResource("extract")])
+completed_key = &"HUD_MISSION_COMPLETE"
+caught_key = &"HUD_MISSION_FAILED_CAUGHT"

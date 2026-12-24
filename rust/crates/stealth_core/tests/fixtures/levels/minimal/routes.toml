@@ -1,0 +1,12 @@
+[[routes]]
+id = "front_door"
+from = [0.0, 0.0, 20.0]
+steps = [
+    { kind = "walk", to = [5.0, 0.0, 9.0] },
+    { kind = "walk", to = [5.0, 0.0, 4.0] },
+]
+
+[[sightlines]]
+from = [0.0, 1.6, 20.0]
+to = [5.0, 1.6, 4.0]
+visible = false

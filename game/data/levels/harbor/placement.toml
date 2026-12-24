@@ -1,0 +1,23 @@
+# Расстановка «Солёной гавани». Полностью —.
+# Сейчас только то, на что уже ссылаются здания: ключ от двери рыбного склада.
+guards = []
+bells = []
+search_points = []
+conversations = []
+checkpoints = []
+safes = []
+refuges = []
+hazards = []
+masking_sources = []
+hide_spots = []
+
+# лежит на столе мастера в конторе рыбного склада (этаж 2): «сначала дверь, потом ключ».
+[[pickups]]
+id = "k1_foreman_desk"
+kind = "key"
+position = [22.0, 5.9, 27.0]
+
+[[keys]]
+id = "k1"
+holder = { place = "k1_foreman_desk" }
+opens = ["fish_warehouse.d3"]

@@ -1,0 +1,53 @@
+# Лампы: числа света, от которых зависит стелс, по id пресета лампы. Их читают и рендер
+# (светильник PropFixture при загрузке уровня), и ядро («тьма»): картинка и правило не расходятся.
+# Id совпадает с именем ресурса LampPreset (вид: цвет, туман, блик, смещение) и с `preset` в
+# lights.toml уровня. Расстояния затухания картинки — в пресете графики (data/settings/graphics_presets.cfg).
+#
+#   reach        — дальность света, м
+#   energy       — сила света (энергия источника)
+#   attenuation  — показатель затухания с расстоянием: 1 — физичное, больше — резче
+
+# --- Набор уровня (features/level_kit/lamp_presets/) ----------------------------------------------
+
+[presets.street_lamp]
+reach = 12.0
+energy = 7.5
+attenuation = 1.2
+
+[presets.wall_lantern]
+reach = 9.0
+energy = 4.5
+attenuation = 1.2
+
+# --- Замороженная гавань harbor_district (levels/harbor_district/lighting/) -------------------------
+
+[presets.gas_lamp]
+reach = 12.0
+energy = 8.0
+attenuation = 1.2
+
+[presets.gate]
+reach = 14.0
+energy = 7.0
+attenuation = 1.1
+
+# Терраса цели: самый яркий ориентир.
+[presets.terrace]
+reach = 18.0
+energy = 16.0
+attenuation = 1.0
+
+[presets.terrace_side]
+reach = 10.0
+energy = 7.0
+attenuation = 1.1
+
+[presets.ship_lantern]
+reach = 9.0
+energy = 3.0
+attenuation = 1.2
+
+[presets.clock]
+reach = 6.0
+energy = 2.0
+attenuation = 1.0

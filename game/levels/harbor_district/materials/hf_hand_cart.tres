@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/shaders/generated_prop.gdshader" id="1_xdooe"]
+[ext_resource type="Texture2D" path="res://assets/generated/higgsfield/hand_cart/hf_hand_cart_diffuse.jpg" id="2_u77s0"]
+[ext_resource type="Texture2D" path="res://assets/generated/higgsfield/hand_cart/hf_hand_cart_normal.jpg" id="3_ta7q8"]
+[ext_resource type="Texture2D" path="res://assets/generated/higgsfield/hand_cart/hf_hand_cart_orm.jpg" id="4_i8mfe"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_xdooe")
+shader_parameter/albedo_texture = ExtResource("2_u77s0")
+shader_parameter/orm_texture = ExtResource("4_i8mfe")
+shader_parameter/normal_texture = ExtResource("3_ta7q8")
+shader_parameter/albedo_boost = 2.0
+shader_parameter/metallic_scale = 1.0
+shader_parameter/roughness_bias = 0.0

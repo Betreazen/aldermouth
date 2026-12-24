@@ -1,0 +1,27 @@
+bells = []
+search_points = []
+conversations = []
+checkpoints = []
+safes = []
+refuges = []
+hazards = []
+masking_sources = []
+hide_spots = []
+
+[[guards]]
+id = "fish_cutter"
+archetype = "guard"
+room = "warehouse.hall"
+kind = "post"
+conversations = []
+points = [{ position = [5.0, 0.0, 4.0], wait = 0.0, facing = [0.0, -1.0] }]
+
+[[pickups]]
+id = "k1_nail"
+kind = "key"
+position = [1.0, 4.0, 1.0]
+
+[[keys]]
+id = "k1"
+holder = { place = "k1_nail" }
+opens = ["warehouse.d1"]

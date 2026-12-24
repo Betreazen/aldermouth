@@ -1,0 +1,74 @@
+# Восприятие: профили наблюдателей и профили целей.
+# Подозрение — шкала 0..1. gain — сколько подозрения в секунду даёт полностью видимая цель.
+
+[profiles.guard.vision]
+near_range = 9.0              # ближний конус: дальность
+near_half_angle_deg = 50.0    # ближний конус: полуугол
+near_gain = 1.1
+far_range = 22.0              # дальний конус: дальность
+far_half_angle_deg = 24.0     # дальний конус: полуугол (узкий)
+far_gain = 0.55               # на ближней границе дальнего конуса; к краю падает до 0
+peripheral_range = 1.0        # «чувствует спиной» вплотную
+peripheral_gain = 0.25
+wide_range = 15.0             # широкая периферия: пока для метрик уровня; зрение — с переносом
+wide_half_angle_deg = 75.0    # широкая периферия: полуугол
+
+[profiles.guard.hearing]
+sensitivity = 1.0             # множитель к радиусу шумов
+gain = 0.25                   # подозрение от шума у самого источника
+minor_cap = 0.6               # потолок подозрения от минорных звуков (ниже alert_threshold)
+refocus_interval = 1.5        # минорный звук переключает внимание не чаще (если не громче прошлого), с
+minor_search_extension = 5.0  # минорный звук продлевает идущий поиск на столько секунд
+movement_edge_gain = 0.6      # доля gain у края радиуса от шума движения героя (шаг, подкат)
+
+[profiles.guard.awareness]
+calm_threshold = 0.05         # ниже — успокаивается
+suspicious_threshold = 0.2    # выше — идёт проверять
+alert_threshold = 1.0         # тревога
+decay_delay = 2.0             # пауза перед тем, как подозрение начнёт падать
+decay_rate = 0.15             # скорость падения подозрения, ед./с
+lose_target_time = 2.5        # без контакта столько секунд — переходит к поиску
+search_duration = 20.0
+post_search_suspicion = 0.35
+
+# Цель миссии: рассеянный вельможа, видит и слышит хуже охраны.
+[profiles.noble.vision]
+near_range = 7.0
+near_half_angle_deg = 45.0
+near_gain = 0.8
+far_range = 14.0
+far_half_angle_deg = 20.0
+far_gain = 0.3
+peripheral_range = 1.0
+peripheral_gain = 0.4
+wide_range = 10.0             # ближний 7 < широкая периферия 10 < дальний 14
+wide_half_angle_deg = 70.0    #
+
+[profiles.noble.hearing]
+sensitivity = 0.7
+gain = 0.35
+minor_cap = 0.6
+refocus_interval = 1.5
+minor_search_extension = 5.0
+movement_edge_gain = 0.6
+
+[profiles.noble.awareness]
+calm_threshold = 0.05
+suspicious_threshold = 0.25
+alert_threshold = 1.0
+decay_delay = 2.0
+decay_rate = 0.12
+lose_target_time = 2.0
+search_duration = 10.0
+post_search_suspicion = 0.3
+
+# Цели восприятия. samples — веса точек-меток по именам узлов в сцене.
+[targets.player]
+kind = "intruder"
+discovery_visibility = 0.0
+samples = { Head = 0.4, Chest = 0.4, Feet = 0.2 }
+
+[targets.body]
+kind = "body"
+discovery_visibility = 0.5    # тело замечено, если видна хотя бы половина
+samples = { Head = 0.25, Torso = 0.5, Legs = 0.25 }   # тело лежит, точки вдоль тела

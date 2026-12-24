@@ -1,0 +1,25 @@
+This is the standard FREE version of the the Modular Character Outfits - Fantasy, which only contains 
+a portion of the models. Get all remaining outfits and separate parts by buying the Source version. 
+
+You can get the other versions from the website https://quaternius.com
+
+-------------------------------------------------------
+License:
+CC0 1.0 Universal (CC0 1.0) 
+Public Domain Dedication
+https://creativecommons.org/publicdomain/zero/1.0/
+
+------------------------------------------------------
+Models by @Quaternius
+Consider supporting me on Patreon!
+
+https://www.patreon.com/quaternius
+
+-------------------------------------------------------
+Join the Discord Server:
+https://discord.gg/vJqnRUYRfT
+
+-------------------------------------------------------
+Source: https://quaternius.com/packs/modularcharacteroutfitsfantasy.html (license on page: CC0 1.0, checked 2026-12-14)
+Downloaded: Standard (free) version from https://quaternius.itch.io/modular-character-outfits-fantasy, no login.
+Pruned on download: FBX/OBJ/Unity/Blend duplicates removed, glTF/GLB kept.

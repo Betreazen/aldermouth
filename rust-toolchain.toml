@@ -1,0 +1,8 @@
+# Одна версия Rust для ПК, хука и CI: иначе clippy разных версий даёт разные предупреждения
+# (CI на 1.94 упал на nonminimal_bool, которого 1.100 не видит). Обновлять осознанно, одним
+# коммитом: версия здесь → локально `rustup show` → полный tools/check.sh.
+# Нижняя граница для сборки (gdext) — rust-version в rust/Cargo.toml.
+[toolchain]
+channel = "1.100.1"
+components = ["clippy", "rustfmt"]
+profile = "minimal"

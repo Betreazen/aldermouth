@@ -1,0 +1,11 @@
+id = "minimal_main"
+title = "MISSION_MINIMAL_TITLE"
+triggers = []
+
+[[objectives]]
+id = "extract"
+title = "HUD_OBJECTIVE_EXTRACT"
+kind = "reach"
+required = true
+requires = []
+area = "extraction"

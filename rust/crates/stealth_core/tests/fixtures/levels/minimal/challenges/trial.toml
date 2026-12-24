@@ -1,0 +1,34 @@
+# Испытание фикстуры: устранить охранника за 30 с без телепорта, не подняв его
+# внимания; запасная цель — дойти до своей области.
+id = "trial"
+title = "CHALLENGE_TRIAL_TITLE"
+seed = 7
+start = { position = [2.0, 0.0, 18.0], facing = [0.0, -1.0] }
+areas = [{ id = "dock", min = [10.0, 0.0, 10.0], max = [12.0, 3.0, 12.0] }]
+triggers = []
+fail = [{ when = "awareness", level = "suspicious" }, { when = "blink_outcome", outcome = "fall" }]
+
+[[objectives]]
+id = "kill"
+title = "HUD_OBJECTIVE_ELIMINATE"
+kind = "eliminate"
+required = true
+requires = []
+target = "fish_cutter"
+
+[[objectives]]
+id = "dock"
+title = "HUD_OBJECTIVE_EXTRACT"
+kind = "reach"
+required = false
+requires = []
+area = "dock"
+
+[limits]
+time_s = 30.0
+blinks = 0
+wasted_presses = 3
+
+[score]
+base = 1000.0
+terms = [{ metric = "time_s", k = -10.0 }, { metric = "wasted_presses", k = -200.0 }]

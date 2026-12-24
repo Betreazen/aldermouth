@@ -1,0 +1,30 @@
+[workspace]
+resolver = "3"
+members = ["crates/stealth_core", "crates/stealth_godot"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.94"
+version = "0.1.0"
+publish = false
+
+[workspace.dependencies]
+glam = "0.30"
+serde = { version = "1", features = ["derive"] }
+# Сохранения и трек: числа переживают запись и чтение без потерь.
+serde_json = { version = "1", features = ["float_roundtrip"] }
+toml = "0.9"
+thiserror = "2"
+godot = { version = "=0.5.5", features = ["api-4-7"] }
+# Только dev-зависимость stealth_core: бенчмарк такта ядра. Без rayon и
+# plotters: анализ однопоточный, графиков нет — их не смотрим.
+criterion = { version = "0.8", default-features = false, features = ["cargo_bench_support"] }
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.dev.package."*"]
+opt-level = 2

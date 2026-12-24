@@ -1,0 +1,10 @@
+# Происхождение группы ассетов. Действует на все файлы этой папки и вложенных,
+# пока ниже не встретится свой PROVENANCE.toml. Формат и проверка — tools/check_provenance.sh.
+
+source = "Poly Haven"
+url = "https://polyhaven.com/a/Lantern_01"
+author = "Rajil Jose Macatangay"
+license = "CC0-1.0"
+license_file = "LICENSE.txt"
+date = "2026-12-14"
+ai_generated = false

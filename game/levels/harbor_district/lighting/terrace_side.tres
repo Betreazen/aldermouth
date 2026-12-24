@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LampPreset" format=3]
+
+[ext_resource type="Script" path="res://features/level_kit/lamp_preset.gd" id="1_dd2f6"]
+
+[resource]
+script = ExtResource("1_dd2f6")
+color = Color(1, 0.66, 0.36, 1)
+energy = 7.0
+fog_energy = 2.0
+attenuation = 1.1
+fade_length = 0.0
+shadow_fade_begin = 60.0

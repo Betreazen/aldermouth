@@ -1,0 +1,8 @@
+Asset: Large Castle Door (large_castle_door)
+Source: https://polyhaven.com/a/large_castle_door
+Type: model (glTF), resolution 2k, downloaded 2026-12-14 via api.polyhaven.com
+Authors: Tina
+License: CC0 1.0 Universal (public domain dedication)
+https://polyhaven.com/license  -  https://creativecommons.org/publicdomain/zero/1.0/
+Attribution not required (credit to Poly Haven and the authors is appreciated).
+Removed: nothing besides formats not downloaded (.blend, .fbx, .usd, DX normals, displacement).

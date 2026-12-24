@@ -1,0 +1,61 @@
+# Крытая галерея двора крана: мост на столбах между этажами 2
+# рыбного и таможенного складов. Пол 5,0, крыша 7,5. Концы — открытые проёмы во всю ширину.
+# По галерее ходит `GalleryPatrol`. В число интерьеров не входит.
+id = "crane_gallery"
+enterable = true
+footprint = { min = [10.0, 13.0], max = [12.5, 19.0] }
+ground = 5.0
+interior = "res://levels/harbor/interiors/crane_gallery.tscn"
+shell = { style = "warehouse", material = "planks", wall_thickness = 0.5 }
+roof = { kind = "flat", height = 7.5, surface = "metal" }
+doors = []
+voids = []
+stairs = []
+ladders = []
+water = []
+dormers = []
+
+[[levels]]
+index = 1
+elevation = 5.0
+height = 2.5
+
+# Северный конец — к погрузочному проёму таможенного склада.
+[[entrances]]
+id = "crane_gallery.north"
+kind = "opening"
+level = 1
+side = "north"
+base = [11.25, 5.0, 13.0]
+size = [2.5, 2.5]
+leads_to = "crane_gallery.walk"
+
+# Южный конец — к погрузочному проёму рыбного склада.
+[[entrances]]
+id = "crane_gallery.south"
+kind = "opening"
+level = 1
+side = "south"
+base = [11.25, 5.0, 19.0]
+size = [2.5, 2.5]
+leads_to = "crane_gallery.walk"
+
+[[rooms]]
+id = "crane_gallery.walk"
+level = 1
+floor_y = 5.0
+rect = { min = [10.0, 13.0], max = [12.5, 19.0] }
+surface = "wood"
+
+# Столбы посередине двора крана: концы галереи лежат на стенах складов.
+[[blocks]]
+id = "crane_gallery.post_w"
+min = [10.0, 0.0, 15.85]
+max = [10.3, 5.0, 16.15]
+surface = "wood"
+
+[[blocks]]
+id = "crane_gallery.post_e"
+min = [12.2, 0.0, 15.85]
+max = [12.5, 5.0, 16.15]
+surface = "wood"

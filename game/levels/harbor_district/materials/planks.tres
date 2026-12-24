@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materials/shaders/world_block.gdshader" id="1_js6ep"]
+[ext_resource type="Texture2D" path="res://levels/harbor_district/materials/puddle_noise.tres" id="2_otphn"]
+[ext_resource type="Texture2D" path="res://assets/third_party/polyhaven/textures/weathered_planks/weathered_planks_diff_1k.jpg" id="3_bjq3g"]
+[ext_resource type="Texture2D" path="res://assets/third_party/polyhaven/textures/weathered_planks/weathered_planks_arm_1k.jpg" id="4_51mam"]
+[ext_resource type="Texture2D" path="res://assets/third_party/polyhaven/textures/weathered_planks/weathered_planks_nor_gl_1k.jpg" id="5_gb68u"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_js6ep")
+shader_parameter/side_albedo = ExtResource("3_bjq3g")
+shader_parameter/side_normal = ExtResource("5_gb68u")
+shader_parameter/side_arm = ExtResource("4_51mam")
+shader_parameter/side_tint = Color(0.7, 0.62, 0.55, 1)
+shader_parameter/side_tile_size = 2.0
+shader_parameter/top_albedo = ExtResource("3_bjq3g")
+shader_parameter/top_normal = ExtResource("5_gb68u")
+shader_parameter/top_arm = ExtResource("4_51mam")
+shader_parameter/top_tint = Color(0.7, 0.62, 0.55, 1)
+shader_parameter/top_tile_size = 2.0
+shader_parameter/top_wetness = 0.3
+shader_parameter/puddle_noise = ExtResource("2_otphn")
+shader_parameter/puddle_amount = 0.1
+shader_parameter/puddle_size = 23.0

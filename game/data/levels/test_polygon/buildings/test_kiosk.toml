@@ -1,0 +1,72 @@
+# Киоск на цоколе 0,75: скатная крыша (конёк вдоль x на 6,25) и люкарна над окном чердака. Верх
+# люкарны — вровень с коньком: над подоконником ниша, край для телепорта — подоконник.
+# Внутрь — дверь по ступеням цоколя; на чердак — только через люкарну.
+id = "test_kiosk"
+enterable = true
+footprint = { min = [26.0, -30.0], max = [32.0, -25.0] }
+ground = 0.75
+interior = "res://levels/test_polygon/interiors/test_kiosk.tscn"
+shell = { style = "test", material = "wood", wall_thickness = 0.5 }
+roof = { kind = "pitched", height = 6.25, surface = "slate" }
+voids = []
+stairs = []
+ladders = []
+blocks = []
+water = []
+
+[[levels]]
+index = 1
+elevation = 0.75
+height = 2.5
+
+[[levels]]
+index = 2
+elevation = 3.25
+height = 3.0
+
+[[entrances]]
+id = "test_kiosk.v1"
+kind = "door"
+level = 1
+side = "south"
+base = [29.0, 0.75, -25.0]
+size = [1.2, 2.1]
+leads_to = "test_kiosk.shop"
+door = "test_kiosk.d1"
+
+# Окно чердака в люкарне северного ската: подоконник 0,6 над полом чердака.
+[[entrances]]
+id = "test_kiosk.v2"
+kind = "window"
+level = 2
+side = "north"
+base = [29.0, 3.85, -30.0]
+size = [1.0, 1.3]
+leads_to = "test_kiosk.attic"
+
+[[doors]]
+id = "test_kiosk.d1"
+base = [29.0, 0.75, -25.0]
+size = [1.2, 2.1]
+facing = "south"
+
+[[rooms]]
+id = "test_kiosk.shop"
+level = 1
+floor_y = 0.75
+rect = { min = [26.0, -30.0], max = [32.0, -25.0] }
+surface = "wood"
+
+[[rooms]]
+id = "test_kiosk.attic"
+level = 2
+floor_y = 3.25
+rect = { min = [26.0, -30.0], max = [32.0, -25.0] }
+surface = "wood"
+
+[[dormers]]
+id = "test_kiosk.dormer"
+entrance = "test_kiosk.v2"
+width = 2.0
+height = 3.0
+depth = 1.0

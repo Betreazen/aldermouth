@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/world/ladder.gd" id="1_ladder"]
+
+[node name="Ladder" type="Area3D"]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_ladder")
+width = 0.6
+depth = 0.3

@@ -1,0 +1,9 @@
+# Происхождение группы ассетов. Действует на все файлы этой папки и вложенных,
+# пока ниже не встретится свой PROVENANCE.toml. Формат и проверка — tools/check_provenance.sh.
+
+source = "свой набор v2, Blender, tools/blender/facade_kit/build_kit2.py"
+author = "Betreazen"
+license = "proprietary-own"
+date = "2026-12-15"
+ai_generated = false
+note = "Геометрия — собственная, процедурная (build_kit2.py по kit2_params.json и kit2_modules.json). В kit_facade.glb текстур нет: материалы — именованные заглушки, Godot подменяет их по имени. Текстуры набора v2 — обработка CC0-текстур Poly Haven (https://polyhaven.com/license) и собственные процедурные; при их добавлении источники перечисляются в этом примечании."

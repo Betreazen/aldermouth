@@ -1,0 +1,265 @@
+# Тестовый дом: подвал и три этажа, будка на крыше (частичный этаж 4),
+# галерея внутри этажа 1, атриум до этажа 3 под сплошной крышей, двери (обычная, запертые, балконная,
+# на крышу), окна с нишей, лаз из колодца люка, ковёр, лестницы open и service.
+# Пятно 18 × 14; в локальных осях интерьера (от северо-западного угла) — x 0…18, z 0…14.
+id = "test_house"
+enterable = true
+footprint = { min = [0.0, -32.0], max = [18.0, -18.0] }
+ground = 0.0
+interior = "res://levels/test_polygon/interiors/test_house.tscn"
+shell = { style = "test", material = "plaster", wall_thickness = 0.5 }
+roof = { kind = "flat", height = 10.5, surface = "slate" }
+blocks = []
+water = []
+dormers = []
+
+[[levels]]
+index = 0
+elevation = -3.0
+height = 3.0
+
+[[levels]]
+index = 1
+elevation = 0.0
+height = 4.5
+
+[[levels]]
+index = 2
+elevation = 4.5
+height = 3.0
+
+[[levels]]
+index = 3
+elevation = 7.5
+height = 3.0
+
+# Будка над служебной лестницей: этаж 4 на отметке крыши, только в северо-восточном углу.
+[[levels]]
+index = 4
+elevation = 10.5
+height = 3.0
+footprint = { min = [12.0, -32.0], max = [18.0, -24.0] }
+
+# --- Входы ------------------------------------------------------------------------------------
+
+[[entrances]]
+id = "test_house.v1"
+kind = "door"
+level = 1
+side = "south"
+base = [6.0, 0.0, -18.0]
+size = [1.6, 2.4]
+leads_to = "test_house.hall"
+door = "test_house.d1"
+
+# Окно-вход с нишей: стена 0,5, подоконник 0,9 над полом зала.
+[[entrances]]
+id = "test_house.v2"
+kind = "window"
+level = 1
+side = "west"
+base = [0.0, 0.9, -26.5]
+size = [1.0, 1.4]
+leads_to = "test_house.hall"
+
+# Лаз из колодца люка в подвал: проём 0,9 × 1,3 (окно-лаз).
+[[entrances]]
+id = "test_house.v3"
+kind = "crawl"
+level = 0
+side = "west"
+base = [0.0, -3.0, -25.0]
+size = [0.9, 1.3]
+leads_to = "test_house.cellar"
+
+[[entrances]]
+id = "test_house.v5"
+kind = "balcony"
+level = 2
+side = "south"
+base = [10.0, 4.5, -18.0]
+size = [1.2, 2.2]
+leads_to = "test_house.landing"
+door = "test_house.d5"
+depth = 1.5
+
+# Окно кабинета на восток: второй путь в укрытие цели.
+[[entrances]]
+id = "test_house.v6"
+kind = "window"
+level = 2
+side = "east"
+base = [18.0, 5.4, -22.0]
+size = [1.0, 1.4]
+leads_to = "test_house.study"
+
+# Дверь будки на крышу: охрана выходит на крышу только здесь.
+[[entrances]]
+id = "test_house.v7"
+kind = "door"
+level = 4
+side = "west"
+base = [12.0, 10.5, -28.0]
+size = [1.2, 2.2]
+leads_to = "test_house.booth"
+door = "test_house.d4"
+
+# Окно чердака у пожарной лестницы: на лестнице у него площадка.
+[[entrances]]
+id = "test_house.v8"
+kind = "window"
+level = 3
+side = "east"
+base = [18.0, 8.4, -26.0]
+size = [1.0, 1.4]
+leads_to = "test_house.attic"
+
+# --- Двери ------------------------------------------------------------------------------------
+
+[[doors]]
+id = "test_house.d1"
+base = [6.0, 0.0, -18.0]
+size = [1.6, 2.4]
+facing = "south"
+
+# Внутренняя дверь зала в гостиную, заперта: ключ у охранника дома.
+[[doors]]
+id = "test_house.d2"
+base = [12.0, 0.0, -22.0]
+size = [1.2, 2.2]
+facing = "east"
+key = "k_parlor"
+
+# Дверь кабинета — укрытия цели: ключ у цели.
+[[doors]]
+id = "test_house.d3"
+base = [12.0, 4.5, -22.0]
+size = [1.2, 2.2]
+facing = "east"
+key = "k_study"
+
+[[doors]]
+id = "test_house.d4"
+base = [12.0, 10.5, -28.0]
+size = [1.2, 2.2]
+facing = "west"
+
+[[doors]]
+id = "test_house.d5"
+base = [10.0, 4.5, -18.0]
+size = [1.2, 2.2]
+facing = "south"
+
+# --- Комнаты ----------------------------------------------------------------------------------
+
+[[rooms]]
+id = "test_house.cellar"
+level = 0
+floor_y = -3.0
+rect = { min = [0.0, -32.0], max = [18.0, -18.0] }
+surface = "stone"
+
+[[rooms]]
+id = "test_house.hall"
+level = 1
+floor_y = 0.0
+rect = { min = [0.0, -32.0], max = [12.0, -18.0] }
+surface = "wood"
+
+# Галерея вдоль северной стены зала, на 2,5 внутри этажа 1.
+[[rooms]]
+id = "test_house.gallery"
+level = 1
+floor_y = 2.5
+rect = { min = [0.0, -32.0], max = [12.0, -29.0] }
+surface = "wood"
+
+[[rooms]]
+id = "test_house.parlor"
+level = 1
+floor_y = 0.0
+rect = { min = [12.0, -32.0], max = [18.0, -18.0] }
+surface = "carpet"
+
+[[rooms]]
+id = "test_house.landing"
+level = 2
+floor_y = 4.5
+rect = { min = [0.0, -32.0], max = [12.0, -18.0] }
+surface = "wood"
+
+[[rooms]]
+id = "test_house.study"
+level = 2
+floor_y = 4.5
+rect = { min = [12.0, -32.0], max = [18.0, -18.0] }
+surface = "wood"
+
+[[rooms]]
+id = "test_house.attic"
+level = 3
+floor_y = 7.5
+rect = { min = [0.0, -32.0], max = [18.0, -18.0] }
+surface = "wood"
+
+[[rooms]]
+id = "test_house.booth"
+level = 4
+floor_y = 10.5
+rect = { min = [12.0, -32.0], max = [18.0, -24.0] }
+surface = "wood"
+
+# --- Пустоты ----------------------------------------------------------------------------------
+
+# Атриум от зала до потолка этажа 3, крыша над ним сплошная (фонарь убран по живой проверке владельца).
+[[voids]]
+id = "test_house.atrium"
+rect = { min = [5.0, -27.0], max = [9.0, -23.0] }
+from_level = 1
+to_level = 3
+
+# --- Лестницы ---------------------------------------------------------------------------------
+
+[[stairs]]
+id = "test_house.s0"
+kind = "open"
+from_level = 0
+to_level = 1
+bottom = [16.5, -3.0, -25.0]
+top = [16.5, 0.0, -20.5]
+
+[[stairs]]
+id = "test_house.s1"
+kind = "open"
+from_level = 1
+to_level = 2
+bottom = [1.5, 0.0, -20.0]
+top = [1.5, 4.5, -26.0]
+
+[[stairs]]
+id = "test_house.s2"
+kind = "open"
+from_level = 2
+to_level = 3
+bottom = [3.5, 4.5, -23.5]
+top = [3.5, 7.5, -28.0]
+
+[[stairs]]
+id = "test_house.s3"
+kind = "service"
+from_level = 3
+to_level = 4
+bottom = [16.5, 7.5, -25.0]
+top = [16.5, 10.5, -29.5]
+
+# --- Лестницы руками --------------------------------------------------------------------------
+
+# Пожарная лестница на восточной стене: с земли на крышу, площадка у окна чердака.
+[[ladders]]
+id = "test_house.fire_escape"
+kind = "fire_escape"
+bottom = [18.3, 0.0, -21.0]
+top = [18.3, 10.5, -21.0]
+facing = "east"
+surface = "metal"
+landings = ["test_house.v8"]
